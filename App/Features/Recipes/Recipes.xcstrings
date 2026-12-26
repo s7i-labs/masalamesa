@@ -397,6 +397,114 @@
         }
       }
     },
+    "readyClose" : {
+      "comment" : "Button that closes the sheet. Only its cross shows",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "readyFish" : {
+      "comment" : "Button under a step, and the title of the sheet it opens",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is the fish ready?"
+          }
+        }
+      }
+    },
+    "readyFishText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside. Or when it’s opaque and separates easily with a fork."
+          }
+        }
+      }
+    },
+    "readyGroundMeatText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside, for ground beef, pork or lamb."
+          }
+        }
+      }
+    },
+    "readyMeat" : {
+      "comment" : "Button under a step, and the title of the sheet it opens",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is the meat ready?"
+          }
+        }
+      }
+    },
+    "readyPoultryText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside, for chicken, turkey and other poultry, ground or not."
+          }
+        }
+      }
+    },
+    "readySource" : {
+      "comment" : "Small, at the end of the sheet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the FDA’s safe cooking temperatures."
+          }
+        }
+      }
+    },
+    "readyTemperature" : {
+      "comment" : "The temperature inside at which meat or fish is ready, large",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(degrees)lld°F"
+          }
+        }
+      }
+    },
+    "readyWholeCutText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside, for steaks, chops and roasts. Then let the meat rest for 3 minutes."
+          }
+        }
+      }
+    },
     "removeFavorite" : {
       "comment" : "Button on a recipe that’s a favorite. Only its filled heart shows.",
       "extractionState" : "manual",

@@ -58,14 +58,13 @@ struct CookingView: View {
 
     private func card(_ step: Int, _ deck: CookingDeck, _ session: CookingSession) -> some View {
         SwipeCard(canPutOff: deck.canPutOff) { swipe($0, session) } content: {
-            StepCard(recipe: recipe, index: step, deck: deck)
+            StepCard(
+                recipe: recipe, index: step, deck: deck,
+                spoken: spoken(recipe.steps[step], isPrep: step < deck.prepCount, deck), isOnCard: $isOnCard
+            )
         }
         // A new card starts in the middle, wherever the last one went.
         .id(session.swipes)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(spoken(recipe.steps[step], isPrep: step < deck.prepCount, deck)))
-        .accessibilityIdentifier("step")
-        .accessibilityFocused($isOnCard)
         // On an iPad, a card as tall as the screen would be mostly empty.
         .frame(maxHeight: size.isAccessibilitySize ? .infinity : 560)
         .padding(.horizontal, 20)
@@ -146,11 +145,16 @@ private struct StepCard: View {
     let recipe: Recipe
     let index: Int
     let deck: CookingDeck
+    let spoken: String
+    let isOnCard: AccessibilityFocusState<Bool>.Binding
     @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.verticalSizeClass) private var height
 
     var body: some View {
         let step = recipe.steps[index]
         let ingredients = recipe.ingredients(for: step)
+        // The question stays in sight at the bottom, unless the step needs that room.
+        let scrollsAll = size.isAccessibilitySize || height == .compact
         VStack(alignment: .leading, spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -173,17 +177,33 @@ private struct StepCard: View {
                         }
                     }
                     if size.isAccessibilitySize { progress }
-                    Text(deck.canPutOff ? .Cooking.swipeBoth : .Cooking.swipeDone)
-                        .font(.footnote)
-                        .foregroundStyle(.inkSoft)
-                        .accessibilityHidden(true)
+                    // The buttons say the same, and the step needs the room at the largest sizes.
+                    if !size.isAccessibilitySize {
+                        Text(deck.canPutOff ? .Cooking.swipeBoth : .Cooking.swipeDone)
+                            .font(.footnote)
+                            .foregroundStyle(.inkSoft)
+                    }
                 }
                 .padding(22)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(spoken))
+                .accessibilityIdentifier("step")
+                .accessibilityFocused(isOnCard)
+                if scrollsAll { question(step) }
             }
             .scrollBounceBehavior(.basedOnSize)
             // At the largest sizes the amounts can start below the edge, so it shows that there's more.
             .scrollIndicatorsFlash(onAppear: true)
+            if !scrollsAll { question(step) }
+        }
+    }
+
+    @ViewBuilder private func question(_ step: Recipe.Step) -> some View {
+        if let ready = step.ready {
+            ReadyButton(ready: ready)
+                .padding([.horizontal, .bottom], 22)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

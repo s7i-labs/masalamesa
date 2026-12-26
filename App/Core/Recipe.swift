@@ -34,6 +34,25 @@ nonisolated struct Recipe: Decodable, Identifiable, Equatable {
         let uses: [String]
         /// Starts by itself when this step is swiped away as done.
         let timer: StepTimer?
+        /// Offers "Is the meat ready?". On the step after the cooking, as that's the card on top when someone wonders.
+        let ready: Ready?
+    }
+
+    /// When meat or fish is ready. The FDA's temperatures, read on 26 December 2026:
+    /// https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling
+    enum Ready: String, Decodable, CaseIterable {
+        case poultry, groundMeat
+        /// Of beef, pork, veal or lamb. It also rests for 3 minutes.
+        case wholeCut
+        case fish
+
+        var fahrenheit: Int {
+            switch self {
+            case .poultry: 165
+            case .groundMeat: 160
+            case .wholeCut, .fish: 145
+            }
+        }
     }
 
     struct StepTimer: Decodable, Equatable {

@@ -85,10 +85,11 @@
       }
     },
     {
-      "text": "Once the meat is at 160°F, stir in the peas.",
+      "text": "Stir in the peas.",
       "uses": [
         "peas"
-      ]
+      ],
+      "ready": "groundMeat"
     },
     {
       "text": "Pile it onto the buns.",

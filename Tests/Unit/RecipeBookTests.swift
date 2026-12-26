@@ -36,6 +36,21 @@ struct RecipeBookTests {
         #expect(unused.isEmpty, "No step uses \(unused)")
     }
 
+    /// The steps don't say the temperature, so the question has to be there. Cooked or tinned meat is fine without.
+    @Test(arguments: RecipeBook.recipes) func rawMeatHasItsTemperature(_ recipe: Recipe) {
+        let safe = ["stock", "broth", "cooked", "canned", "smoked", "lard", "gelatin", "sauce"]
+        let raw = recipe.ingredients.filter { ingredient in
+            !Set(ingredient.contains).isDisjoint(with: [.beef, .pork, .meat, .fish])
+                && !safe.contains { ingredient.name.lowercased().contains($0) }
+        }
+        #expect(raw.isEmpty || recipe.cook.contains { $0.ready != nil }, "No step has `ready` for \(raw.map(\.name))")
+    }
+
+    /// As on the FDA's page. See docs/recipes.md.
+    @Test func theTemperaturesAreTheFDAs() {
+        #expect(Recipe.Ready.allCases.map(\.fahrenheit) == [165, 160, 145, 145])
+    }
+
     @Test func aStepHasToSayWhatItUses() {
         let text = Data(#"{"text": "Grate the cheddar."}"#.utf8)
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(Recipe.Step.self, from: text) }

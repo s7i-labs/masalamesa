@@ -137,6 +137,7 @@ struct RecipeDetailView: View {
                         }
                     }
                     .accessibilityElement(children: .combine)
+                    if let ready = step.ready { ReadyButton(ready: ready) }
                 }
             }
         }

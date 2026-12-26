@@ -14,6 +14,8 @@ struct SwipeCard<Content: View>: View {
 
     var body: some View {
         content
+            // Or a swipe that starts on a button would also press it.
+            .disabled(isSwiping == true || isLeaving)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.paperRaised)
             .overlay(alignment: .top) { stamp }

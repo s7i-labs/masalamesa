@@ -14,6 +14,7 @@ One file for each recipe, in `App/Features/Recipes/Book/`. Nothing else needs to
 | `cook` | steps that must stay in order |
 | `uses` | on every step, even as `[]`: the names of the ingredients it handles, written as in `ingredients`. Its card shows how much of each. If two steps each use part of something, list it as two ingredients, such as "butter for the sauce" and "butter for the top" |
 | `timer` | on a step, if it needs one. It starts by itself when the step is swiped away as done, so write the step as the thing that starts the wait: "Put it in the oven" |
+| `ready` | `poultry`, `groundMeat`, `wholeCut` or `fish`, on the step after the one that cooks it. Adds "Is the meat ready?", which opens the temperature. Don't write temperatures for meat in the steps |
 
 ## `contains` decides the labels
 
@@ -36,8 +37,9 @@ rennet in cheese, lard in refried beans and flour tortillas, nuts in mole.
 Only from fda.gov (`fact_sources` in app.toml). The temperatures, read on 25 December 2026 at
 [Safe Food Handling](https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling): poultry 165°F, ground meat
 160°F, whole cuts of beef, pork and lamb 145°F and 3 minutes' rest, fish 145°F, egg dishes 160°F, leftovers 165°F. Food goes
-in the refrigerator within 2 hours. A recipe with raw meat says the temperature
-it's ready at, in the cooking step itself.
+in the refrigerator within 2 hours. A recipe with raw meat or fish has a step with
+`ready`, and the temperatures are in `App/Core/Recipe.swift`. The page doesn't say where to put the thermometer, so neither
+do we.
 
 ## Only steps that make the dish
 

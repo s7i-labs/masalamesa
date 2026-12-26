@@ -74,7 +74,7 @@
   ],
   "cook": [
     {
-      "text": "Cook the chicken in a hot pan, turning once. It’s ready at 165°F inside.",
+      "text": "Cook the chicken in a hot pan, turning once.",
       "uses": [
         "boneless chicken thighs"
       ],
@@ -90,7 +90,8 @@
         "flour tortillas",
         "grated Monterey Jack",
         "red onion"
-      ]
+      ],
+      "ready": "poultry"
     },
     {
       "text": "Crisp the quesadillas in a dry pan, turning once.",

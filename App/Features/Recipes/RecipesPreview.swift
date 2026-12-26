@@ -10,6 +10,7 @@
                     AnyView(RecipesView(showsFavorites: true))
                 },
                 PreviewScene(name: "recipe", hasSample: false) { _ in AnyView(NavigationStack { Self.detail }) },
+                PreviewScene(name: "recipe-ready", hasSample: false) { _ in AnyView(ReadySheet(ready: .wholeCut)) },
             ]
         }
 

@@ -43,6 +43,20 @@ final class CookingJourneyTests: Journey {
         _ = find(app.staticTexts["No favorites yet"])
     }
 
+    func testTheMeatQuestionOpensAndSwipingAcrossItDoesNot() {
+        launch(["-screen", "cooking-meat"])
+        let question = app.buttons["Is the meat ready?"]
+        find(question).tap()
+        _ = find(app.staticTexts["165°F"])
+        find(app.navigationBars.buttons["Close"].firstMatch).tap()
+        XCTAssertTrue(app.staticTexts["165°F"].waitForNonExistence(timeout: 5))
+
+        let start = find(question).coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 260, dy: 0)))
+        _ = find(card("Crisp the quesadillas"))
+        XCTAssertFalse(app.staticTexts["165°F"].exists)
+    }
+
     private enum Side { case left, right }
 
     private func swipe(_ text: String, to side: Side) {
