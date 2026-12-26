@@ -1,0 +1,147 @@
+# XcodeGen makes the Xcode project from this, so the project isn't checked in. New files need no entry here.
+name: MasalaMesa
+options:
+  createIntermediateGroups: true
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    DEVELOPMENT_TEAM: AU6U6DSQK8
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Wording lives in String Catalogs. Swift gets a checked name for each key.
+    LOCALIZATION_PREFERS_STRING_CATALOGS: true
+    STRING_CATALOG_GENERATE_SYMBOLS: true
+    SWIFT_EMIT_LOC_STRINGS: true
+    # iPhone only. iPad (2) can be added later, but not removed after release.
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  MasalaMesa:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [AppIcon.icon]
+      # Layers for the glass icon, edited in Icon Composer. One file to Xcode, not a folder.
+      - path: App/AppIcon.icon
+        type: file
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.s7i.masalamesa
+        # Xcode makes CFBundleName from this, and Shortcuts shows it. Files and the module keep the plain name.
+        PRODUCT_NAME: >-
+          Masala Mesa
+        PRODUCT_MODULE_NAME: MasalaMesa
+        EXECUTABLE_NAME: MasalaMesa
+        WRAPPER_NAME: MasalaMesa.app
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_CFBundleDisplayName: >-
+          Masala Mesa
+        # No encryption beyond what iOS provides, so uploads skip the export compliance question.
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  # The few tests that need an iPhone. See docs/testing.md.
+  SimulatorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/Simulator, Tests/Support.swift]
+    dependencies:
+      - target: MasalaMesa
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.s7i.masalamesa.tests
+        GENERATE_INFOPLIST_FILE: true
+
+  # The app's own code as a framework for the Mac, only so that unit tests need no simulator. Never shipped.
+  OnMac:
+    type: framework
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [AppIcon.icon]
+      # Stand-ins for files that can't load on a Mac. Exclude the real one above. Most apps need none.
+      - path: Tests/OnMac
+        optional: true
+    settings:
+      base: &onMac
+        SUPPORTS_MACCATALYST: true
+        MACOSX_DEPLOYMENT_TARGET: "26.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: true
+        # Signed to run on this Mac only.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        PRODUCT_BUNDLE_IDENTIFIER: dev.s7i.masalamesa.onmac
+        # Tests say `@testable import MasalaMesa` in every layer.
+        PRODUCT_NAME: MasalaMesa
+        PRODUCT_MODULE_NAME: MasalaMesa
+        SKIP_INSTALL: true
+
+  UnitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/Unit, Tests/Support.swift]
+    dependencies:
+      - target: OnMac
+    settings:
+      base:
+        <<: *onMac
+        PRODUCT_BUNDLE_IDENTIFIER: dev.s7i.masalamesa.unittests
+        PRODUCT_NAME: UnitTests
+        PRODUCT_MODULE_NAME: UnitTests
+
+  # Journeys through the running app, for release candidates.
+  EndToEndTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/EndToEnd]
+    dependencies:
+      - target: MasalaMesa
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.s7i.masalamesa.endtoend
+        GENERATE_INFOPLIST_FILE: true
+        TEST_TARGET_NAME: MasalaMesa
+        # XCTest's own classes don't allow it.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+
+schemes:
+  App:
+    build:
+      targets:
+        MasalaMesa: all
+        SimulatorTests: [test]
+    test:
+      targets: [SimulatorTests]
+  Unit:
+    build:
+      targets:
+        OnMac: all
+        UnitTests: [test]
+    test:
+      targets: [UnitTests]
+      # The same language, region and time zone on every Mac.
+      commandLineArguments:
+        "-AppleLanguages (en)": true
+        "-AppleLocale en_US": true
+      environmentVariables:
+        TZ: America/Los_Angeles
+  EndToEnd:
+    build:
+      targets:
+        MasalaMesa: all
+        EndToEndTests: [test]
+    test:
+      targets: [EndToEndTests]

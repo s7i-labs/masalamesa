@@ -1,0 +1,5 @@
+# Two branches can both add entries: kit/setup-git installs the driver that merges these by key.
+*.xcstrings merge=json
+*.json merge=json
+# One feature per line, so keep the lines of both.
+App/Shell/AllFeatures.swift merge=union

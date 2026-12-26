@@ -1,0 +1,330 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "common.cancel" : {
+      "comment" : "Button that closes a question or a screen and changes nothing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "common.delete" : {
+      "comment" : "Button that confirms deleting something.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "common.ok" : {
+      "comment" : "Button that closes a message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "deleteAll" : {
+      "comment" : "Button in Settings. It asks before deleting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all data"
+          }
+        }
+      }
+    },
+    "deleteAll.failed" : {
+      "comment" : "Title of a message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data couldn’t be deleted"
+          }
+        }
+      }
+    },
+    "deleteAll.failedMessage" : {
+      "comment" : "Message after deleting everything failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was deleted. Restart your iPhone and try again."
+          }
+        }
+      }
+    },
+    "deleteAll.message" : {
+      "comment" : "Message under the question that asks before deleting everything.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This deletes everything you’ve saved in this app and resets its settings. You can’t undo it."
+          }
+        }
+      }
+    },
+    "deleteAll.question" : {
+      "comment" : "Question before deleting everything.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all data?"
+          }
+        }
+      }
+    },
+    "editor.discard" : {
+      "comment" : "Button that closes an editor without saving.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard changes"
+          }
+        }
+      }
+    },
+    "editor.discardQuestion" : {
+      "comment" : "Question when someone cancels an editor after changing something.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard your changes?"
+          }
+        }
+      }
+    },
+    "editor.keep" : {
+      "comment" : "Button that goes back to the editor.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep editing"
+          }
+        }
+      }
+    },
+    "editor.save" : {
+      "comment" : "Button that saves what’s in an editor and closes it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "problem.contact" : {
+      "comment" : "Link that starts an email to support, on the screen shown when saved data can’t be opened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email us"
+          }
+        }
+      }
+    },
+    "problem.deleteNote" : {
+      "comment" : "Under the Delete all data button, on the screen shown when saved data can’t be opened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If nothing else helps, you can delete what’s saved and start again."
+          }
+        }
+      }
+    },
+    "problem.message" : {
+      "comment" : "On the screen shown when saved data can’t be opened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s still on this iPhone, and nothing was deleted. Close the app and open it again. If this keeps happening, restart your iPhone."
+          }
+        }
+      }
+    },
+    "problem.title" : {
+      "comment" : "Heading of the screen shown when saved data can’t be opened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data couldn’t be opened"
+          }
+        }
+      }
+    },
+    "save.failed" : {
+      "comment" : "Title of a message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your change couldn’t be saved"
+          }
+        }
+      }
+    },
+    "save.failedMessage" : {
+      "comment" : "Message after saving or deleting something failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your iPhone may be out of storage. Make some room and try again."
+          }
+        }
+      }
+    },
+    "settings.copy" : {
+      "comment" : "Button in Settings. It makes a text file and asks where to put it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save a copy of your data"
+          }
+        }
+      }
+    },
+    "settings.copyFailed" : {
+      "comment" : "Title of a message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The copy couldn’t be made"
+          }
+        }
+      }
+    },
+    "settings.copyFailedMessage" : {
+      "comment" : "Message after saving a copy failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data is still in the app. Try again, or choose another place for the copy."
+          }
+        }
+      }
+    },
+    "settings.dataNote" : {
+      "comment" : "Under the buttons for saving a copy and deleting everything.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data is only on this iPhone. We can’t see it or bring it back."
+          }
+        }
+      }
+    },
+    "settings.off" : {
+      "comment" : "A setting that is turned off, in the saved copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "settings.on" : {
+      "comment" : "A setting that is turned on, in the saved copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "settings.policy" : {
+      "comment" : "Link in Settings to a page on our website.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        }
+      }
+    },
+    "settings.title" : {
+      "comment" : "Title of the Settings screen, its tab, and a heading in the saved copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "settings.version" : {
+      "comment" : "Label in Settings. The app’s version is beside it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

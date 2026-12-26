@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Writes App/Core/Feature.swift from [features] in app.toml, so that Swift knows each feature by name.
+
+    kit/features            writes the file
+    kit/features --check    fails if it isn't what app.toml says. kit/rules runs this
+
+In app.toml:   timer = "building"    then in Swift:   static var flag: Feature? { .timer }
+A name that isn't in app.toml doesn't compile. Exit: 0 fine, 1 stale or a wrong entry, 2 couldn't run.
+"""
+import re
+import sys
+
+from config import FAILED, OK, load, stop
+
+STAGES = ("building", "ready")
+TAKEN = {"all", "name", "isReady", "init", "self", "Type", "default", "case", "class", "enum", "func", "import", "in", "let",
+         "return", "static", "struct", "switch", "true", "false", "nil", "var", "where", "while", "for", "if", "else", "is", "as", "do", "repeat"}
+
+
+def swift(features):
+    """The file's text. Raises ValueError for the first entry that can't be used."""
+    for name, stage in features.items():
+        if not re.fullmatch(r"[a-z][A-Za-z0-9]*", name) or name in TAKEN:
+            raise ValueError(f'"{name}" can\'t be a name in Swift. Use letters and digits, such as calendarImport')
+        if stage not in STAGES: raise ValueError(f'{name} is "{stage}": use {" or ".join(STAGES)}')
+    names = sorted(features)
+    lines = [f'    static let {name} = Feature(name: "{name}", isReady: {str(features[name] == "ready").lower()})' for name in names]
+    return "\n".join([
+        "/// Unfinished and just-finished features, from [features] in app.toml. Made by `kit/features`: don't edit it here.",
+        "nonisolated struct Feature: Hashable {",
+        "    let name: String",
+        "    let isReady: Bool",
+        "",
+        *lines, *([""] if lines else []),
+        f"    static let all: [Feature] = [{', '.join('.' + name for name in names)}]",
+        "}", ""])
+
+
+def main():
+    if set(sys.argv[1:]) - {"--check"}:
+        print(__doc__)
+        return OK if "--help" in sys.argv or "-h" in sys.argv else 2
+    app = load()
+    path = app["root"] / "App/Core/Feature.swift"
+    try: text = swift(app["features"])
+    except ValueError as problem: stop(f"app.toml, [features]: {problem}", FAILED)
+    if path.exists() and path.read_text() == text: return OK
+    if "--check" in sys.argv: stop("App/Core/Feature.swift isn't what app.toml says. Run kit/features", FAILED)
+    path.write_text(text)
+    print("wrote App/Core/Feature.swift")
+    return OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,4 @@
+--swiftversion 6.0
+--exclude build
+# The same order whatever the app is called.
+--importgrouping testable-last

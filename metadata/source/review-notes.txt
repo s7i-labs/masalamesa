@@ -1,0 +1,19 @@
+FILL IN: what the app is, in two sentences. Say what it doesn't do, if someone might wonder.
+
+SIGNING IN
+There is no account or sign-in, and nothing is for sale. Everything can be used right away.
+
+GETTING STARTED
+1. Tap + and type a title.
+2. Pick a date and tap Save. It appears in the list, with what's coming first.
+
+MAIN SCREENS
+• List: tap something to change it, or swipe to delete it.
+• Settings: save a copy of everything as a text file, delete everything, and read the privacy policy.
+FILL IN: one line for each other screen, with the taps that lead to it. Mark the ones that wait for a feature.
+
+PRIVACY
+What people enter is saved only on their iPhone. We have no server and collect no data. It leaves the iPhone only when they save a copy or back up the iPhone.
+
+PERMISSIONS
+Nothing is asked for when the app opens.

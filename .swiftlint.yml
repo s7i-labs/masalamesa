@@ -1,0 +1,31 @@
+excluded:
+  - build
+# SwiftFormat owns trailing commas.
+disabled_rules:
+  - trailing_comma
+custom_rules:
+  hardcoded_text:
+    name: "Hard-coded text"
+    message: "Put the wording in the feature's String Catalog and use its generated name, such as Text(.settingsTitle)"
+    severity: error
+    included: 'App/.*\.swift'
+    # Made-up content, only for screenshots and tests.
+    excluded: 'App/.*Preview\.swift'
+    # Views and modifiers that show their first argument, and String(localized:). Values alone, "\(name)", are fine.
+    regex: '(?:\b(?:Text|Button|Label|Toggle|TextField|SecureField|Picker|DatePicker|Menu|Link|NavigationLink|Section|Stepper|Slider|ProgressView|LabeledContent|ContentUnavailableView|GroupBox|DisclosureGroup|ShareLink|Tab|IntentDialog)\(|\.(?:navigationTitle|navigationSubtitle|alert|confirmationDialog|badge|help|accessibility(?:Label|Hint|Value))\(|\b(?:localized|title|text|prompt|dialog|message|label): ?|LocalizedString(?:Key|Resource) = )\s*(?:verbatim: )?"(?!")(?![a-z][A-Za-z]*(?:\.[A-Za-z]+)+")(?:[^"\\\n]|\\\([^\n)]*\)+)*?[A-Za-z]{2}'
+  english_phrase:
+    name: "Words in code"
+    message: "Put wording in a String Catalog. If nobody sees this, or it has to be a literal, disable the rule and say why"
+    severity: error
+    included: 'App/.*\.swift'
+    excluded: 'App/.*Preview\.swift'
+    match_kinds: [string]
+    # Two words or more in one literal, except in what only a crash report or a log shows.
+    regex: '(?<!(?:fatalError|assertionFailure|preconditionFailure|\.error|\.warning|\.debug|\.info)\("[^"\n]{0,200})[A-Za-z][a-z’'']+[,.!?…]? [A-Za-z]+'
+  silent_failure:
+    name: "Failure nobody hears of"
+    message: "Catch it and record an AppEvent.failed. If failing is harmless, disable the rule and say why"
+    severity: error
+    included: 'App/.*\.swift'
+    match_kinds: [keyword]
+    regex: '\btry\?'

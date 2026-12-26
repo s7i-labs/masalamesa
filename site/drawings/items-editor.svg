@@ -1,0 +1,20 @@
+<svg viewBox="0 0 440 956">
+  <rect class="d-page" width="440" height="956"/>
+  <rect class="d-soft" x="28" y="110" width="64" height="14" rx="7"/>
+  <rect class="d-accent" x="340" y="98" width="72" height="38" rx="19"/>
+  <rect class="d-text" x="28" y="176" width="156" height="26" rx="13"/>
+  <g class="d-card">
+    <rect x="24" y="236" width="392" height="84" rx="20"/>
+    <rect x="24" y="340" width="392" height="388" rx="20"/>
+  </g>
+  <rect class="d-text" x="48" y="271" width="236" height="14" rx="7"/>
+  <rect class="d-text" x="48" y="372" width="120" height="14" rx="7"/>
+  <g class="d-soft">
+    <circle cx="70" cy="436" r="9"/><circle cx="120" cy="436" r="9"/><circle cx="170" cy="436" r="9"/><circle cx="220" cy="436" r="9"/><circle cx="270" cy="436" r="9"/><circle cx="320" cy="436" r="9"/><circle cx="370" cy="436" r="9"/>
+    <circle cx="70" cy="498" r="9"/><circle cx="120" cy="498" r="9"/><circle cx="170" cy="498" r="9"/><circle cx="270" cy="498" r="9"/><circle cx="320" cy="498" r="9"/><circle cx="370" cy="498" r="9"/>
+    <circle cx="70" cy="560" r="9"/><circle cx="120" cy="560" r="9"/><circle cx="170" cy="560" r="9"/><circle cx="220" cy="560" r="9"/><circle cx="270" cy="560" r="9"/><circle cx="320" cy="560" r="9"/><circle cx="370" cy="560" r="9"/>
+    <circle cx="70" cy="622" r="9"/><circle cx="120" cy="622" r="9"/><circle cx="170" cy="622" r="9"/><circle cx="220" cy="622" r="9"/><circle cx="270" cy="622" r="9"/><circle cx="320" cy="622" r="9"/><circle cx="370" cy="622" r="9"/>
+    <circle cx="70" cy="684" r="9"/><circle cx="120" cy="684" r="9"/>
+  </g>
+  <circle class="d-accent" cx="220" cy="498" r="24"/>
+</svg>

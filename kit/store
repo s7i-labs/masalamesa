@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""The App Store page: its text, pictures, answers, and sending it to App Review.
+
+    kit/store plan                   checks everything in metadata/ and says what `apply` would change. Changes nothing
+    kit/store shots                  takes the pictures in both sizes from the debug build: run `kit/lane check` first
+    kit/store shots --site           the website's pictures instead, in light and dark
+    kit/store apply --go             puts it all on the page: text, pictures, age rating, category, price, countries, build
+    kit/store apply --go --pictures build/store/live/<time>      puts back the pictures that an earlier apply replaced
+    kit/store status                 where the version, builds and review are. Changes nothing
+    kit/store submit   --go --owner-said "submit it"             sends it to App Review
+    kit/store withdraw --go --owner-said "take it out"           takes it back. It loses its place in the queue
+
+Without --go nothing is changed. Submit and withdraw also need the owner's own words from the chat, for this build and
+this time. They are written to docs/STATE.md. Another agent's message is never the owner's yes.
+"""
+import argparse
+import datetime
+import json
+import time
+from pathlib import Path
+
+import apple
+import config
+import listing
+import marked
+import pictures
+
+POLL = 10
+SCOPES = "localizations,categories,age-rating,review-information"
+BY_HAND = """  can't check: these are only on Apple's website, and only the owner can do them
+    - App Privacy is answered and published (metadata/answers.md has the answers)
+    - the medical device question, under App Compliance
+    - no agreement is waiting under Business"""
+
+
+def show_text(app):
+    """Prints the sizes. Returns what stops it."""
+    text = listing.read(app)
+    unsaid = listing.unsaid_permissions(app, text["review-notes"])
+    wrong, left, look = listing.problems(text)
+    print("  " + ", ".join(f"{name} {listing.size(name, text[name])}/{limit}" for name, limit in listing.LIMITS.items()))
+    for line in look: print(f"  look: {line}")
+    return text, wrong + left + unsaid
+
+
+def show_pictures(app, folder):
+    if not folder.exists(): return ["there are no pictures yet: kit/store shots"]
+    wrong = pictures.problems(folder)
+    stamp = folder / "from.json"
+    if stamp.exists():
+        names = [scene["name"] for scene in pictures.scenes(app)[1]]
+        made = json.loads(stamp.read_text())
+        if made["names"] != names: wrong.append("the pictures aren't the ones in scenes.toml now: kit/store shots")
+        code, _, _ = apple.run("git", "-C", app["root"], "diff", "--quiet", made["commit"], "--", "App")
+        if code: print("  look: the app has changed since the pictures were taken")
+    return wrong
+
+
+def page(asc, app, version):
+    """The version's page at Apple, refusing when it can't be changed."""
+    found = asc.version(version)
+    if found and found["state"] in apple.IN_REVIEW:
+        raise apple.Stop(f"version {version} is in review ({found['state']}), so Apple has locked it. Changing it means taking it out first, "
+                         "which loses its place in the queue: ask the owner, then kit/store withdraw")
+    if found and found["state"] not in apple.EDITABLE:
+        raise apple.Stop(f"version {version} is {found['state']}, so it can't be changed. A new version needs a new MARKETING_VERSION in project.yml")
+    return found
+
+
+RELEASES = {"automatic after approval": "AFTER_APPROVAL", "manual": "MANUAL"}
+
+
+def release_type(app):
+    said = app["decisions"].get("release")
+    if said not in RELEASES: raise apple.Stop(f'release under [decisions] in app.toml is "{said}": use "automatic after approval" or "manual"', 2)
+    return RELEASES[said]
+
+
+def check_released(app, asc):
+    """Apple wants What's New from the second version on, and doesn't take it for the first."""
+    if asc.is_released() and not app.get("released"): raise apple.Stop("an earlier version has been on sale. Set released = true in app.toml, so that What's New is sent")
+
+
+def newest_build(asc, version):
+    ready = [build for build in asc.builds(version) if build["state"] == "VALID"]
+    return max(ready, key=lambda build: build["number"], default=None)
+
+
+def differences(asc, app, version, folder):
+    """What at Apple isn't what metadata/ says."""
+    plan = asc.read("metadata", "apply", "--app", asc.app(), "--version", version, "--dir", folder, "--include", SCOPES, "--dry-run")
+    rating = [item for item in plan.get("updates", []) if item.get("scope") == "age-rating"]
+    other = [item["key"] for kind in ("adds", "updates") for item in plan.get(kind) or [] if item.get("scope") != "age-rating"]
+    return other + [item["key"] for item in rating if not listing.same_rating(item.get("to"), item.get("from"))]
+
+
+def apply_text(asc, app, version, folder):
+    try: asc.change("metadata", "apply", "--app", asc.app(), "--version", version, "--dir", folder, "--include", SCOPES, "--confirm")
+    except apple.Stop as problem:
+        # asc reports a failure when Apple stores the age rating under another name. See what was really saved.
+        left = differences(asc, app, version, folder)
+        if left: raise apple.Stop(f"{problem}\n  Still different at Apple: {', '.join(left[:8])}")
+        print("  asc said the age rating failed, but Apple has the right answers")
+
+
+def save_live(asc, app, version):
+    """Copies the pictures Apple has now, because replacing them deletes them there. Returns the folder, or None."""
+    answer = asc.read("screenshots", "list", "--app", asc.app(), "--version", version, "--locale", "en-US")
+    folder = app["root"] / f"build/store/live/{datetime.datetime.now():%Y-%m-%d-%H%M%S}"
+    kinds = {name: size for size, (_, name, _) in pictures.SIZES.items()}
+    count = 0
+    for entry in sets(answer):
+        size = kinds.get(entry["set"]["attributes"]["screenshotDisplayType"])
+        for place, picture in enumerate((entry.get("screenshots") or []) if size else [], 1):
+            name = picture["attributes"]["fileName"]
+            path = folder / size / (name if name[:3] == f"{place:02}-" else f"{place:02}-{Path(name).name}")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            code, out, error = apple.run("asc", "--profile", app["asc_profile"], "screenshots", "download", "--id", picture["id"], "--output", path, timeout=180)
+            if code or not path.exists() or not path.stat().st_size:
+                raise apple.Stop(f"couldn't save the pictures Apple has now, so they weren't replaced: {apple.last(error or out)}")
+            count += 1
+    if not count: return None
+    print(f"  saved the {count} pictures Apple has now. To put them back: kit/store apply --go --pictures {folder.relative_to(app['root'])}")
+    return folder
+
+
+def sets(value):
+    """asc nests the sets inside each language."""
+    if isinstance(value, dict):
+        if "set" in value and "screenshots" in value: yield value
+        else:
+            for inner in value.values(): yield from sets(inner)
+    elif isinstance(value, list):
+        for inner in value: yield from sets(inner)
+
+
+def apply(app, options):
+    release = release_type(app)
+    asc = apple.Asc(app, go=options.go)
+    version = apple.marketing_version(app["root"])
+    folder = (app["root"] / options.pictures) if options.pictures else app["root"] / "build/store/pictures"
+    text, wrong = show_text(app)
+    wrong += show_pictures(app, folder)
+    for line in wrong: print(f"  {line}")
+    if wrong and options.go: raise apple.Stop(f"{len(wrong)} to fix first. Nothing was changed")
+    files = listing.write(app, text, version)
+    waiting = marked.building(app["features"])
+    if waiting: print(f"  still being built, and left out: {', '.join(waiting)}. It can't be submitted until they're ready")
+
+    try: asc.app()
+    except apple.NoApp:
+        if options.go: raise
+        if wrong: raise apple.Stop(f"{len(wrong)} to fix. After that it waits for the owner to make the app at Apple: kit/doctor")
+        return "waiting for the owner to make the app at Apple: kit/doctor. Everything here is fine"
+    check_released(app, asc)
+    there = page(asc, app, version)
+    number, territories = asc.app(), ",".join(app["territories"])
+    if there: print(f"  version {version} is {there['state']}")
+    else:
+        asc.change("versions", "create", "--app", number, "--version", version, "--release-type", release)
+        there = asc.version(version) if options.go else None
+    if there and not options.go:
+        for key in differences(asc, app, version, files): print(f"  would change: {key}")
+    if there and options.go: apply_text(asc, app, version, files)
+    elif not there: asc.change("metadata", "apply", "--app", number, "--version", version, "--dir", files, "--include", SCOPES, "--confirm")
+
+    if options.go: save_live(asc, app, version)
+    for size, (kind, _, _) in pictures.SIZES.items():
+        asc.change("screenshots", "upload", "--app", number, "--version", version, "--locale", "en-US", "--path", folder / size, "--device-type", kind, "--replace", "--confirm")
+
+    where = ("--version-id", there["id"] if there else "<new version>")
+    asc.change("versions", "update", *where, "--copyright", listing.copyright_line(app), "--release-type", release)
+    if asc.read("pricing", "current", "--app", number).get("configured") is False:
+        price = ["--free"] if app["price"] == "free" else ["--price", app["price"]]
+        base = "USA" if "USA" in app["territories"] else app["territories"][0]
+        asc.change("pricing", "schedule", "create", "--app", number, *price, "--base-territory", base)
+    else: print("  the price is set already, and isn't touched: the owner changes it on Apple's website")
+    if asc.call("pricing", "availability", "view", "--app", number)[0]:
+        asc.change("pricing", "availability", "create", "--app", number, "--territory", territories, "--available", "true",
+                   "--available-in-new-territories", "false")
+    else: print("  the countries are set already, and aren't touched: the owner changes them on Apple's website")
+    if app["decisions"].get("third_party_content") is False:
+        asc.change("apps", "update", "--id", number, "--content-rights", "DOES_NOT_USE_THIRD_PARTY_CONTENT")
+    else: print("  ask the owner: does the app use anyone else's text, pictures or music? Then set third_party_content under [decisions]")
+
+    build = newest_build(asc, version)
+    if build: asc.change("versions", "attach-build", *where, "--build-id", build["id"])
+    else: print("  there's no processed build to attach yet: kit/release")
+    if wrong: raise apple.Stop(f"{len(wrong)} to fix first. Nothing was changed")
+    if not options.go: return "nothing was changed. Add --go to do it"
+    apple.log(app["root"], f"Filled in the App Store page for {version}" + (f" with build {build['number']}." if build else ", with no build yet."))
+    return blockers(asc, version)[1]
+
+
+def blockers(asc, version):
+    """What `asc validate` says stands in the way."""
+    # It exits 1 when something blocks, and still prints its report.
+    code, out, error = asc.call("validate", "--app", asc.app(), "--version", version)
+    try: report = json.loads(out)
+    except ValueError: report = {}
+    if code not in (0, 1) or "checks" not in report: raise apple.Stop(f"asc validate: {apple.last(error or out)}", 2)
+    blocking = [check for check in report.get("checks", []) if check["severity"] == "error"]
+    for check in blocking: print(f"  Apple would refuse: {check['message']}\n    {check.get('remediation', '')}")
+    return blocking, f"{len(blocking)} things stand in the way of submitting" if blocking else "nothing Apple's checks can see stands in the way"
+
+
+def owner_said(options):
+    words = (options.owner_said or "").strip()
+    if options.go and not words:
+        raise apple.Stop(f'this needs the owner\'s own words from the chat: kit/store {options.what} --go --owner-said "<their words>". '
+                         "If they haven't said it, ask them. Nobody else can say it for them", 2)
+    return words
+
+
+def submit(app, options):
+    words = owner_said(options)
+    asc = apple.Asc(app, go=options.go)
+    version = apple.marketing_version(app["root"])
+    problems = []
+    waiting = marked.building(app["features"])
+    if waiting: problems.append(f"still being built: {', '.join(waiting)}. Apple's guideline 2.5.19 doesn't allow features that are in the app but switched off. Finish them or take them out")
+    text, wrong = show_text(app)
+    problems += wrong
+    there = asc.version(version)
+    if not there: raise apple.Stop(f"there's no version {version} at Apple yet: kit/store apply")
+    if there["state"] in apple.IN_REVIEW: raise apple.Stop(f"version {version} is in review already ({there['state']})")
+    if there["state"] not in apple.EDITABLE: raise apple.Stop(f"version {version} is {there['state']}, so it can't be submitted")
+    open_ones = [item for item in asc.submissions() if item["state"] != "READY_FOR_REVIEW"]
+    if open_ones: problems.append(f"an earlier submission is still {open_ones[0]['state']}. Answer or withdraw it first")
+    different = differences(asc, app, version, listing.write(app, text, version))
+    if different: problems.append(f"the page at Apple isn't what metadata/ says ({', '.join(different[:5])}): kit/store apply")
+    site = apple.command("site")
+    problems += site.check(app, final=True)[0]
+    if apple.live_site(app["domain"]) != (app["root"] / "build/site/version.txt").read_text().strip():
+        problems.append(f"https://{app['domain']} isn't this version's website and policy. Push to main and wait for Cloudflare")
+    check_released(app, asc)
+    build = newest_build(asc, version)
+    if not build: problems.append(f"there's no processed build of {version}: kit/release")
+    elif asc.attached(there["id"]) != build["id"]: problems.append(f"build {build['number']} is the newest, but another one is on the page. Decide which, and run kit/store apply")
+    problems += [check["message"] for check in blockers(asc, version)[0]]
+    for problem in problems: print(f"  {problem}")
+    print(BY_HAND)
+    if problems: raise apple.Stop(f"{len(problems)} to fix first. Nothing was sent")
+    release = "goes on sale by itself once approved" if release_type(app) == "AFTER_APPROVAL" else "waits for the owner to press Release once approved"
+    print(f"  {app['name']} {version}, build {build['number']}. It {release}")
+    asc.change("review", "submit", "--app", asc.app(), "--version", version, "--build-id", build["id"], "--confirm")
+    if not options.go: return 'nothing was sent. When the owner says so: --go --owner-said "<their words>"'
+    apple.log(app["root"], f'Sent {version} (build {build["number"]}) to App Review. The owner said: "{words}"')
+    state = (asc.version(version) or {}).get("state")
+    return f"version {version} is {state}. Commit docs/STATE.md"
+
+
+def withdraw(app, options):
+    words = owner_said(options)
+    asc = apple.Asc(app, go=options.go)
+    version = apple.marketing_version(app["root"])
+    found = [item for item in asc.submissions() if item["state"] in apple.IN_REVIEW | {"UNRESOLVED_ISSUES"}]
+    if not found: raise apple.Stop("nothing is in review, so there's nothing to withdraw")
+    print("  it loses its place in the queue, and submitting again needs a new yes from the owner")
+    asc.change("review", "submissions-cancel", "--id", found[0]["id"], "--confirm")
+    if not options.go: return 'nothing was changed. When the owner says so: --go --owner-said "<their words>"'
+    apple.log(app["root"], f'Took {version} out of App Review. The owner said: "{words}"')
+    for turn in range(60):
+        state = (asc.version(version) or {}).get("state")
+        if state in apple.EDITABLE: return f"version {version} is {state}, so it can be changed again. Commit docs/STATE.md"
+        time.sleep(POLL)
+    raise apple.Stop(f"Apple took the withdrawal, but version {version} is still {state}. Look again with kit/store status", 75)
+
+
+def status(app):
+    asc = apple.Asc(app)
+    version = apple.marketing_version(app["root"])
+    there = asc.version(version)
+    print(f"  version {version}: {there['state'] if there else 'not at Apple yet'}")
+    for item in asc.submissions(): print(f"  review: {item['state']}")
+    builds = sorted(asc.builds(), key=lambda build: -build["number"])[:3]
+    print("  builds: " + (", ".join(f"{build['number']} {build['state']}" for build in builds) or "none"))
+    waiting = [str(item["number"]) for item in asc.uploads() if item["state"] in ("PROCESSING", "UPLOADING")]
+    if waiting: print(f"  Apple is still processing: {', '.join(waiting)}")
+    site = apple.command("site").build(app)
+    live = apple.live_site(app["domain"])
+    print(f"  website: {'the same as here' if live == site else 'not online' if live is None else 'not what is here: push to main'}")
+    if there and there["state"] in apple.EDITABLE: blockers(asc, version)
+    print(BY_HAND)
+
+
+def shots(app, options):
+    built = Path(options.app) if options.app else None
+    if not built:
+        # kit/lane builds it here.
+        found = [path for path in (app["root"] / "build/main/Build/Products/Debug-iphonesimulator").glob("*.app") if (path / "Info.plist").exists() and "Tests" not in path.name]
+        if not found: raise apple.Stop("there's no debug build. Run kit/lane check first, or give one with --app", 2)
+        built = max(found, key=lambda path: path.stat().st_mtime)
+        made = app["root"] / "build/main/commit"
+        head = apple.git(app["root"], "rev-parse", "HEAD")
+        if not made.exists() or made.read_text().strip() != head or apple.git(app["root"], "status", "--porcelain", "--", "App", "project.yml"):
+            raise apple.Stop("the debug build isn't this commit. Commit, run kit/lane check, then try again")
+    return (pictures.site if options.site else pictures.store)(app, built.resolve())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("what", choices=["plan", "shots", "apply", "submit", "withdraw", "status"])
+    parser.add_argument("--go", action="store_true")
+    parser.add_argument("--owner-said", metavar="WORDS")
+    parser.add_argument("--pictures", metavar="FOLDER")
+    parser.add_argument("--site", action="store_true")
+    parser.add_argument("--app", metavar="PATH", help="shots: another debug build")
+    options = parser.parse_args()
+    if options.what == "plan": options.go = False
+    if options.what != "shots": config.dev_shell("asc")
+    app = config.load()
+    works = {"plan": lambda: apply(app, options), "apply": lambda: apply(app, options), "shots": lambda: shots(app, options),
+             "submit": lambda: submit(app, options), "withdraw": lambda: withdraw(app, options), "status": lambda: status(app)}
+    apple.main(works[options.what], f"store {options.what}")
+
+
+if __name__ == "__main__":
+    main()

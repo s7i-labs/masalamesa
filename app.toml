@@ -1,0 +1,57 @@
+# This app's settings. The scripts in kit/ read them. Nothing secret goes here.
+# Names, IDs and colours were also written into files when the app was made: changing them here isn't enough.
+# Set released = true once a version is on sale. Price and countries are only sent to Apple the first time.
+
+name = "Masala Mesa"
+module = "MasalaMesa"
+slug = "masalamesa"
+tagline = "Indian-Mexican home cooking"
+bundle_id = "dev.s7i.masalamesa"
+team_id = "AU6U6DSQK8"
+company = "S7I Labs LLC"
+domain = "masalamesa.s7i.dev"
+support_email = "admin@s7i.dev"
+github = "s7i-labs/masalamesa"
+min_ios = "26.0"
+simulator = "iPhone 18 Pro"
+asc_profile = "s7i"
+category = "FOOD_AND_DRINK"
+price = "free"
+territories = ["USA"]
+modules = []
+released = false
+
+# What the owner decided. Read it before you build. Change one here and in docs/STATE.md, with the date.
+[decisions]
+who = "Families who cook Indian, Mexican and American food together, and mix them"
+tester = "internal group"
+data = "on this device only: favorites, the cooking step and running timers. No accounts, sync or AI"
+network = false
+packages = []
+permissions = ["alarms: so that kitchen timers ring when the phone is locked. Asked at the first timer"]
+fact_sources = ["fda.gov"]
+third_party_content = false
+regulated = false
+adults_only = false
+languages = ["en"]
+roles = []
+quiet_states = []
+never_hidden = []
+top_features = ["recipes that just work", "built-in timers", "swipe through the prep", "timers that start themselves", "favorites"]
+imports = []
+release = "automatic after approval"
+
+# "building" (debug builds only, mentioned nowhere) or "ready". The app, listing, pictures and website all go by this.
+[features]
+
+[colors]
+paper = ["FBF4E6", "1A1420"]
+paper_raised = ["FFFDF8", "271F30"]
+ink = ["2A1B2E", "F7EEDF"]
+ink_soft = ["65525F", "C9B8C0"]
+hairline = ["E3D3B8", "43374A"]
+field = ["2E2A72", "2A2660"]
+on_field = ["FFFFFF", "FBF4E6"]
+on_field_soft = ["F6D9A0", "F0CF95"]
+accent = ["37308A", "F2B04C"]
+danger = ["B3261E", "FF9A90"]

@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Runs before each shell command Claude wants to run.
+
+Stops builds and simulators outside kit/lane, which is how two agents end up fighting over one Mac. Asks the owner before
+a command that changes something outside this Mac. It's a reminder, and a script can hide a command from it. So asc is also
+read-only here (ASC_READ_ONLY in settings.json), and only kit/ lifts that, for --go.
+"""
+import json
+import re
+import sys
+
+# Only a command that is run, not one that's searched for or written about.
+STARTS = re.compile(r"[;&|\n(]+|\b(?:then|do|exec|time|command)\b")
+BEFORE = r"\s*(?:\w+=\S*\s+)*"
+BUILDS = re.compile(BEFORE + r"(?:/usr/bin/)?(?:xcodebuild\s+(?!-version|-list|-show)|(?:xcrun\s+)?simctl\s+(?:boot|shutdown|erase|delete|create|install|launch)\b)")
+# Looked for anywhere in the command. Asking once too often is better than missing one behind quotes or another command.
+SENDS = re.compile(r"kit/\w+.*\s--go\b|--go\b.*kit/\w+|ASC_READ_ONLY|--read-only\s*=?\s*(?:false|0)|\bwrangler\b.*\b(?:deploy|publish|delete|rollback|secret)\b"
+                   r"|\bnpm\b.*\bdeploy\b|\bgh\s+(?:repo|release|pr|api|secret)\s+(?!view|list|status|diff|checks)|\baltool\b|\bnotarytool\b", re.S)
+
+
+def verdict(command):
+    parts = STARTS.split(command)
+    if any(BUILDS.match(part) for part in parts):
+        return "deny", "Use kit/lane (quick, check, shots, e2e, run or hold). It queues, so agents don't share a simulator."
+    if SENDS.search(command):
+        return "ask", "This changes something at Apple, GitHub or Cloudflare."
+    return None
+
+
+if __name__ == "__main__":
+    found = verdict(json.load(sys.stdin).get("tool_input", {}).get("command", ""))
+    if found:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": found[0], "permissionDecisionReason": found[1]}}))
