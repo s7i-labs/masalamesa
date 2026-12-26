@@ -58,9 +58,21 @@ struct CookingView: View {
         }
         // A new card starts in the middle, wherever the last one went.
         .id(session.swipes)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(spoken(recipe.steps[step], isPrep: step < deck.prepCount, deck)))
+        .accessibilityIdentifier("step")
         .accessibilityFocused($isOnCard)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
+    }
+
+    /// The whole card in one go, the step itself first.
+    private func spoken(_ step: Recipe.Step, isPrep: Bool, _ deck: CookingDeck) -> String {
+        let progress: LocalizedStringResource = isPrep
+            ? .Cooking.prepStep(done: deck.doneCount, total: deck.total)
+            : .Cooking.cookStep(done: deck.doneCount, total: deck.total)
+        let timer = step.timer.map { [$0.label, String(localized: .Cooking.timerStarts)] } ?? []
+        return ([step.text] + timer + [String(localized: progress)]).joined(separator: "\n")
     }
 
     /// The same as swiping, for whoever can't or doesn't want to.
@@ -157,7 +169,6 @@ private struct StepCard: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .accessibilityElement(children: .combine)
     }
 
     /// Below the step at the largest sizes, where the step needs the room at the top.

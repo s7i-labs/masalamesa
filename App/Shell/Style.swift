@@ -1,8 +1,9 @@
 import SwiftUI
 
 extension Color {
-    init(_ pair: ColorPair) {
-        self.init(uiColor: UIColor { look in
+    /// SwiftUI can ask for the colour on any thread. If this belonged to the main one, the app would sometimes crash.
+    nonisolated init(_ pair: ColorPair) {
+        self.init(uiColor: UIColor { @Sendable look in
             let hex = look.userInterfaceStyle == .dark ? pair.dark : pair.light
             let part = { (shift: UInt32) in CGFloat((hex >> shift) & 0xFF) / 255 }
             return UIColor(red: part(16), green: part(8), blue: part(0), alpha: 1)

@@ -5,6 +5,7 @@ struct RecipeDetailView: View {
     let recipe: Recipe
     @Environment(AppModel.self) private var app
     @Environment(\.modelContext) private var context
+    @Environment(\.dynamicTypeSize) private var size
     @Query private var favorites: [Favorite]
     @Query private var sessions: [CookingSession]
     @State private var isCooking = false
@@ -56,6 +57,8 @@ struct RecipeDetailView: View {
                 .padding(.vertical, 10)
             }
             .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("bottom-bar")
             .background(.paper)
         }
         .fullScreenCover(isPresented: $isCooking) { CookingView(recipe: recipe) }
@@ -70,12 +73,9 @@ struct RecipeDetailView: View {
                 .foregroundStyle(.ink)
                 .accessibilityAddTraits(.isHeader)
             Text(recipe.summary).foregroundStyle(.inkSoft)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 20) { facts }
-                VStack(alignment: .leading, spacing: 8) { facts }
-            }
-            .font(.headline)
-            .foregroundStyle(.ink)
+            factsLayout { facts }
+                .font(.headline)
+                .foregroundStyle(.ink)
             if recipe.sample {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: "info.circle").accessibilityHidden(true)
@@ -88,6 +88,11 @@ struct RecipeDetailView: View {
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.inkSoft) }
             }
         }
+    }
+
+    private var factsLayout: AnyLayout {
+        size.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 20))
     }
 
     @ViewBuilder private var facts: some View {
@@ -143,16 +148,23 @@ struct RecipeDetailView: View {
     }
 }
 
+extension Recipe.StepTimer {
+    /// Such as "Paneer, 8 min".
+    var label: String {
+        let time = Duration.seconds(minutes * 60)
+        return String(localized: .Recipes.timer(
+            name: name, time: time.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+        ))
+    }
+}
+
 /// A timer that a step brings with it, such as "Paneer, 8 min".
 struct StepTimerLabel: View {
     let timer: Recipe.StepTimer
 
     var body: some View {
-        let time = Duration.seconds(timer.minutes * 60)
         Label {
-            Text(.Recipes.timer(
-                name: timer.name, time: time.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
-            ))
+            Text(timer.label)
         } icon: {
             Image(systemName: "timer")
         }

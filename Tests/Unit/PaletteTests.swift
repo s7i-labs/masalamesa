@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 import Testing
 @testable import MasalaMesa
 
@@ -27,6 +27,18 @@ struct PaletteTests {
             #expect(Self.contrast(colors[0].light, colors[1].light) >= 4.5, "\(name), light")
             #expect(Self.contrast(colors[0].dark, colors[1].dark) >= 4.5, "\(name), dark")
         }
+    }
+
+    /// SwiftUI works some colours out away from the main thread, and that once crashed the app.
+    @Test func coloursCanBeReadOnAnyThread() async {
+        let ink = UIColor(Color(Palette.ink))
+        let red = await Task.detached {
+            var red: CGFloat = 0
+            ink.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+                .getRed(&red, green: nil, blue: nil, alpha: nil)
+            return red
+        }.value
+        #expect(abs(red - 0x1B / 255) < 0.01)
     }
 
     @Test func theSumIsRight() {

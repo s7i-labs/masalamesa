@@ -35,6 +35,8 @@ struct TimerBar: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("bottom-bar")
             .sheet(isPresented: $showsAll) { TimersSheet() }
         }
     }

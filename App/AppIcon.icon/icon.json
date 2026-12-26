@@ -3,17 +3,13 @@
     {
       "layers" : [
         {
-          "image-name" : "mark.svg",
-          "name" : "mark"
-        },
-        {
           "glass" : false,
-          "image-name" : "field.svg",
-          "name" : "field"
+          "image-name" : "seal.png",
+          "name" : "seal"
         }
       ],
       "shadow" : {
-        "kind" : "neutral",
+        "kind" : "none",
         "opacity" : 0.5
       },
       "translucency" : {

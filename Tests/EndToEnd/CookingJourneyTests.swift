@@ -45,6 +45,7 @@ final class CookingJourneyTests: Journey {
     }
 
     private func card(_ text: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == 'step' AND label CONTAINS %@", text)).firstMatch
     }
 }

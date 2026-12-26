@@ -39,12 +39,20 @@ final class ScenesTests: Journey {
         var found: [String] = []
         // It says that ordinary SwiftUI text only partly follows the text size. The largest size is checked for cut-off
         // text instead, and `kit/lane shots` shows it.
+        // Text that has scrolled under a pinned bar is covered, so it looks faint or cut off. The bar's own is checked.
+        let pinned = app.otherElements.matching(identifier: "bottom-bar").firstMatch
         try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { issue in
             // It misjudges text on the glass of iOS's own bars.
             let bars = [self.app.navigationBars.firstMatch, self.app.tabBars.firstMatch].filter(\.exists)
             let isInBar = issue.element.map { element in bars.contains { $0.frame.intersects(element.frame) } } ?? false
-            if !(isInBar && issue.auditType == .contrast) {
-                found.append("\(screen): \(issue.compactDescription), \(issue.element?.description ?? "somewhere")")
+            let isCovered = issue.element.map { element in
+                pinned.exists && pinned.frame.intersects(element.frame)
+                    && !pinned.descendants(matching: .any)[element.label].exists
+            } ?? false
+            let isAboutLooks = issue.auditType == .contrast || issue.auditType == .textClipped
+            if !(isInBar && issue.auditType == .contrast), !(isCovered && isAboutLooks) {
+                let place = issue.element?.description ?? "somewhere: \(issue.detailedDescription)"
+                found.append("\(screen): \(issue.compactDescription), \(place)")
             }
             return true
         }

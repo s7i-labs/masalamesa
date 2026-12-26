@@ -4,8 +4,9 @@
 Newest first: the date, their words, and what it replaces. The day-one answers are in app.toml under [decisions].
 
 - 25 December 2026: "I really like the molcajete too if you need another option". It's the app icon and a recipe drawing.
-  It replaces the taco and marigold from the seal in docs/brand.jpg, which turned to clutter at Home Screen size. Then sent docs/icon-options.jpg: the icon is
-  drawn after its option 2, until there's an original of 1024 pixels.
+  It replaces the taco and marigold from the seal in docs/brand.jpg, which turned to clutter at Home Screen size. Then sent docs/icon-options.jpg: then
+  the finished seal, which is the icon. "Maybe just drop all black dots from the icon": done. The website has a plainer
+  drawing of it.
 - 25 December 2026: sent docs/brand.jpg, docs/mood.jpg and Sherito the tiger. They decide the look. They replace the
   colours picked on day one.
 - 25 December 2026: "Yes for timer permissions". Alarms are asked for at the first timer.

@@ -58,10 +58,9 @@ struct RecipesView: View {
     }
 
     private var choice: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) { choices }
-            VStack(alignment: .leading, spacing: 10) { choices }
-        }
+        let layout = size.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        return layout { choices }
     }
 
     @ViewBuilder private var choices: some View {
@@ -165,10 +164,8 @@ struct RecipeTime: View {
     let minutes: Int
 
     var body: some View {
-        let time = Duration.seconds(minutes * 60)
         Label {
-            Text(time.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))
-                .accessibilityLabel(Text(time.formatted(.units(allowed: [.hours, .minutes], width: .wide))))
+            Text(Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))
         } icon: {
             Image(systemName: "clock").accessibilityHidden(true)
         }
