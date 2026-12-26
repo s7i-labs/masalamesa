@@ -29,7 +29,7 @@ Newest first: the date, their words, and what it replaces. The day-one answers a
 - 25 December 2026: "Let's get started on Masala Mesa", with the ID dev.s7i.masalamesa.
 
 ## Now
-- 26 December 2026: the app is in App Store Connect, with an internal group and two testers. No build yet. Nothing is on
+- 26 December 2026: the app is in App Store Connect, with an internal group and two testers, who have build 1. Nothing is on
   GitHub or on the website yet: `kit/doctor` lists what's next.
 
 - The first round is built: recipes, swiping, timers, favorites, on iPhone and iPad.
@@ -44,3 +44,5 @@ Newest first: the date, their words, and what it replaces. The day-one answers a
 - 26 December 2026: cards list their amounts. The accessibility check failed now and then on the recipe list: text showed
   between the timer bar and the tab bar (fixed), and the check couldn't name rows below the edge (contrast is now checked first).
 - 26 December 2026: looked at on iPad, and the journeys work there too: they looked for the tabs where an iPhone has them.
+- 2026-12-26 11:45: Uploaded build 1 of 1.0 (df21ae72e) to TestFlight.
+- 2026-12-26 11:47: Build 1 is with testers (Internal), notes added.
