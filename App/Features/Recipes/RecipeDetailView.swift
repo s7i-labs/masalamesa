@@ -118,10 +118,7 @@ struct RecipeDetailView: View {
     private var ingredients: some View {
         RecipeSection(title: .Recipes.ingredients) {
             ForEach(Array(recipe.ingredients.enumerated()), id: \.offset) { _, ingredient in
-                // swiftlint:disable:next hardcoded_text - only the recipe's own words
-                Text("\(Text(ingredient.amount).bold()) \(ingredient.name)")
-                    .foregroundStyle(.ink)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                IngredientLine(ingredient: ingredient)
             }
         }
     }
@@ -153,6 +150,18 @@ extension Recipe.StepTimer {
         return String(localized: .Recipes.timer(
             name: name, time: time.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
         ))
+    }
+}
+
+/// How much of what, such as "3 tbsp butter".
+struct IngredientLine: View {
+    let ingredient: Recipe.Ingredient
+
+    var body: some View {
+        // swiftlint:disable:next hardcoded_text - only the recipe's own words
+        Text("\(Text(ingredient.amount).bold()) \(ingredient.name)")
+            .foregroundStyle(.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

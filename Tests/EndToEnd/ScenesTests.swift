@@ -30,18 +30,22 @@ final class ScenesTests: Journey {
             wait(for: [shown], timeout: 15)
             // Waits until nothing moves.
             app.activate()
-            return try problems(on: "\(name), \(look)")
+            // Contrast first and alone. The rest changes the text size, and then a list lets go of the rows below the
+            // edge, so that a finding about one can't say where it is.
+            return try [.contrast, .all.subtracting([.contrast, .dynamicType])].flatMap {
+                try problems(on: "\(name), \(look)", $0)
+            }
         }
     }
 
     /// What Apple's check finds wrong with the screen, leaving out what it's known to get wrong.
-    private func problems(on screen: String) throws -> [String] {
+    private func problems(on screen: String, _ types: XCUIAccessibilityAuditType) throws -> [String] {
         var found: [String] = []
         // It says that ordinary SwiftUI text only partly follows the text size. The largest size is checked for cut-off
         // text instead, and `kit/lane shots` shows it.
         // Text that has scrolled under a pinned bar is covered, so it looks faint or cut off. The bar's own is checked.
         let pinned = app.otherElements.matching(identifier: "bottom-bar").firstMatch
-        try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { issue in
+        try app.performAccessibilityAudit(for: types) { issue in
             // It misjudges text on the glass of iOS's own bars.
             let bars = [self.app.navigationBars.firstMatch, self.app.tabBars.firstMatch].filter(\.exists)
             let isInBar = issue.element.map { element in bars.contains { $0.frame.intersects(element.frame) } } ?? false

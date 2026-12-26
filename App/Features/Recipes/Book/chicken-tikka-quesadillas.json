@@ -27,7 +27,7 @@
       "contains": []
     },
     {
-      "amount": "2 cups",
+      "amount": "2 cups (8 oz)",
       "name": "grated Monterey Jack",
       "contains": [
         "milk"
@@ -48,38 +48,61 @@
   ],
   "prep": [
     {
-      "text": "Slice the red onion."
+      "text": "Slice the red onion.",
+      "uses": [
+        "red onion"
+      ]
     },
     {
-      "text": "Grate the cheese."
+      "text": "Grate the cheese.",
+      "uses": [
+        "grated Monterey Jack"
+      ]
     },
     {
       "text": "Mix the chicken with the yogurt and spices, and put it in the refrigerator.",
+      "uses": [
+        "boneless chicken thighs",
+        "plain yogurt",
+        "tikka spice mix"
+      ],
       "timer": {
         "name": "Marinade",
         "minutes": 15
       }
     },
     {
-      "text": "Wash your hands, and everything the raw chicken touched."
+      "text": "Wash your hands, and everything the raw chicken touched.",
+      "uses": []
     }
   ],
   "cook": [
     {
       "text": "Cook the chicken in a hot pan, turning once.",
+      "uses": [
+        "boneless chicken thighs"
+      ],
       "timer": {
         "name": "Chicken",
         "minutes": 12
       }
     },
     {
-      "text": "Check the thickest piece with a food thermometer. It’s ready at 165°F."
+      "text": "Check the thickest piece with a food thermometer. It’s ready at 165°F.",
+      "uses": []
     },
     {
-      "text": "Slice the chicken, and fill the tortillas with it, the cheese and the onion."
+      "text": "Slice the chicken, and fill the tortillas with it, the cheese and the onion.",
+      "uses": [
+        "boneless chicken thighs",
+        "flour tortillas",
+        "grated Monterey Jack",
+        "red onion"
+      ]
     },
     {
       "text": "Crisp the quesadillas in a dry pan, turning once.",
+      "uses": [],
       "timer": {
         "name": "Quesadillas",
         "minutes": 6

@@ -54,35 +54,63 @@
   ],
   "prep": [
     {
-      "text": "Cut the paneer into bite-size cubes."
+      "text": "Cut the paneer into bite-size cubes.",
+      "uses": [
+        "paneer"
+      ]
     },
     {
-      "text": "Shred the cabbage and chop the cilantro."
+      "text": "Shred the cabbage and chop the cilantro.",
+      "uses": [
+        "shredded cabbage",
+        "cilantro leaves"
+      ]
     },
     {
       "text": "Stir the yogurt and spices together, and coat the paneer.",
+      "uses": [
+        "plain yogurt",
+        "garam masala",
+        "chile powder",
+        "paneer"
+      ],
       "timer": {
         "name": "Marinade",
         "minutes": 15
       }
     },
     {
-      "text": "Toss the cabbage with lime juice and salt."
+      "text": "Toss the cabbage and cilantro with lime juice and salt.",
+      "uses": [
+        "shredded cabbage",
+        "cilantro leaves",
+        "limes"
+      ]
     }
   ],
   "cook": [
     {
       "text": "Spread the paneer on a tray and put it under a hot broiler.",
+      "uses": [
+        "paneer"
+      ],
       "timer": {
         "name": "Paneer",
         "minutes": 8
       }
     },
     {
-      "text": "Warm the tortillas on a dry tawa or comal."
+      "text": "Warm the tortillas on a dry tawa or comal.",
+      "uses": [
+        "corn tortillas"
+      ]
     },
     {
-      "text": "Fill the tortillas with paneer and slaw."
+      "text": "Fill the tortillas with paneer and slaw.",
+      "uses": [
+        "corn tortillas",
+        "paneer"
+      ]
     }
   ]
 }

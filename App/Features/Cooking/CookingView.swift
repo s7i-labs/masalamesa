@@ -78,7 +78,8 @@ struct CookingView: View {
             ? .Cooking.prepStep(done: deck.doneCount, total: deck.total)
             : .Cooking.cookStep(done: deck.doneCount, total: deck.total)
         let timer = step.timer.map { [$0.label, String(localized: .Cooking.timerStarts)] } ?? []
-        return ([step.text] + timer + [String(localized: progress)]).joined(separator: "\n")
+        let amounts = recipe.ingredients(for: step).map { "\($0.amount) \($0.name)" }
+        return ([step.text] + amounts + timer + [String(localized: progress)]).joined(separator: "\n")
     }
 
     /// The same as swiping, for whoever can't or doesn't want to.
@@ -149,6 +150,7 @@ private struct StepCard: View {
 
     var body: some View {
         let step = recipe.steps[index]
+        let ingredients = recipe.ingredients(for: step)
         VStack(alignment: .leading, spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -158,6 +160,12 @@ private struct StepCard: View {
                         .font(size.isAccessibilitySize ? .title.bold() : .largeTitle.bold())
                         .fontDesign(.serif)
                         .foregroundStyle(.ink)
+                    if !ingredients.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(ingredients, id: \.name) { IngredientLine(ingredient: $0) }
+                        }
+                        .font(.title3)
+                    }
                     if let timer = step.timer {
                         VStack(alignment: .leading, spacing: 4) {
                             StepTimerLabel(timer: timer).font(.headline).foregroundStyle(.ink)
@@ -174,6 +182,8 @@ private struct StepCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
+            // At the largest sizes the amounts can start below the edge, so it shows that there's more.
+            .scrollIndicatorsFlash(onAppear: true)
         }
     }
 

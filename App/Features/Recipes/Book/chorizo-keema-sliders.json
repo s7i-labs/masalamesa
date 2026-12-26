@@ -49,15 +49,24 @@
   ],
   "prep": [
     {
-      "text": "Dice the onion."
+      "text": "Dice the onion.",
+      "uses": [
+        "onion"
+      ]
     },
     {
-      "text": "Split the buns."
+      "text": "Split the buns.",
+      "uses": [
+        "slider buns"
+      ]
     }
   ],
   "cook": [
     {
       "text": "Cook the onion until soft.",
+      "uses": [
+        "onion"
+      ],
       "timer": {
         "name": "Onion",
         "minutes": 6
@@ -65,16 +74,27 @@
     },
     {
       "text": "Add the chorizo, beef and garam masala, and break it all up as it browns.",
+      "uses": [
+        "fresh pork chorizo",
+        "ground beef",
+        "garam masala"
+      ],
       "timer": {
         "name": "Keema",
         "minutes": 12
       }
     },
     {
-      "text": "Stir in the peas. Check that the meat has reached 160°F."
+      "text": "Stir in the peas. Check that the meat has reached 160°F.",
+      "uses": [
+        "peas"
+      ]
     },
     {
-      "text": "Pile it onto the buns."
+      "text": "Pile it onto the buns.",
+      "uses": [
+        "slider buns"
+      ]
     }
   ]
 }

@@ -42,6 +42,8 @@ struct TimerBar: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity)
+            // Down to the screen's edge, or half-covered text shows between this and the tab bar.
+            .background(.paper)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("bottom-bar")
             .sheet(isPresented: $showsAll) { TimersSheet() }

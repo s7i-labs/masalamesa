@@ -22,7 +22,7 @@
       ]
     },
     {
-      "amount": "3 cups",
+      "amount": "3 cups (12 oz)",
       "name": "grated cheddar",
       "contains": [
         "milk"
@@ -62,38 +62,64 @@
   ],
   "prep": [
     {
-      "text": "Grate the cheddar."
+      "text": "Grate the cheddar.",
+      "uses": [
+        "grated cheddar"
+      ]
     },
     {
-      "text": "Slice the green chiles thinly."
+      "text": "Slice the green chiles thinly.",
+      "uses": [
+        "green chiles"
+      ]
     },
     {
-      "text": "Turn the oven on to 375°F."
+      "text": "Turn the oven on to 375°F.",
+      "uses": []
     }
   ],
   "cook": [
     {
       "text": "Boil the macaroni in salted water, and stop just before it’s soft.",
+      "uses": [
+        "elbow macaroni"
+      ],
       "timer": {
         "name": "Macaroni",
         "minutes": 7
       }
     },
     {
-      "text": "Melt the butter, then stir in the flour and turmeric."
+      "text": "Melt the butter, then stir in the flour and turmeric.",
+      "uses": [
+        "butter",
+        "all-purpose flour",
+        "turmeric"
+      ]
     },
     {
       "text": "Whisk in the milk and simmer until it thickens.",
+      "uses": [
+        "whole milk"
+      ],
       "timer": {
         "name": "Sauce",
         "minutes": 5
       }
     },
     {
-      "text": "Take it off the heat. Stir in the cheese, chiles and macaroni."
+      "text": "Take it off the heat. Stir in the cheese, chiles and macaroni.",
+      "uses": [
+        "grated cheddar",
+        "green chiles",
+        "elbow macaroni"
+      ]
     },
     {
       "text": "Top with breadcrumbs and put it in the oven.",
+      "uses": [
+        "breadcrumbs"
+      ],
       "timer": {
         "name": "Bake",
         "minutes": 20

@@ -50,38 +50,66 @@
   ],
   "prep": [
     {
-      "text": "Drain and rinse the beans."
+      "text": "Drain and rinse the beans.",
+      "uses": [
+        "kidney beans"
+      ]
     },
     {
-      "text": "Dice the onion."
+      "text": "Dice the onion.",
+      "uses": [
+        "large onion"
+      ]
     },
     {
-      "text": "Mince the garlic, ginger and chipotle."
+      "text": "Mince the garlic, ginger and chipotle.",
+      "uses": [
+        "garlic",
+        "fresh ginger",
+        "chipotle in adobo"
+      ]
     }
   ],
   "cook": [
     {
-      "text": "Warm the oil and let the cumin seeds sizzle."
+      "text": "Warm the oil and let the cumin seeds sizzle.",
+      "uses": [
+        "neutral oil",
+        "cumin seeds"
+      ]
     },
     {
       "text": "Add the onion and cook until golden, stirring now and then.",
+      "uses": [
+        "large onion"
+      ],
       "timer": {
         "name": "Onions",
         "minutes": 10
       }
     },
     {
-      "text": "Stir in the garlic, ginger and chipotle."
+      "text": "Stir in the garlic, ginger and chipotle.",
+      "uses": [
+        "garlic",
+        "fresh ginger",
+        "chipotle in adobo"
+      ]
     },
     {
       "text": "Add the tomatoes and beans, and simmer with the lid half on.",
+      "uses": [
+        "crushed tomatoes",
+        "kidney beans"
+      ],
       "timer": {
         "name": "Chili",
         "minutes": 25
       }
     },
     {
-      "text": "Taste for salt, and serve."
+      "text": "Taste for salt, and serve.",
+      "uses": []
     }
   ]
 }

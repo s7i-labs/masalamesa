@@ -29,6 +29,9 @@ nonisolated struct Recipe: Decodable, Identifiable, Equatable {
 
     struct Step: Decodable, Equatable {
         let text: String
+        /// The names of the ingredients it handles, so that its card can say how much of each.
+        /// Needed for each step, even if it's empty. So a forgotten amount can't go unnoticed.
+        let uses: [String]
         /// Starts by itself when this step is swiped away as done.
         let timer: StepTimer?
     }
@@ -40,6 +43,11 @@ nonisolated struct Recipe: Decodable, Identifiable, Equatable {
 
     var steps: [Step] {
         prep + cook
+    }
+
+    /// What a step needs, in the order the step names it.
+    func ingredients(for step: Step) -> [Ingredient] {
+        step.uses.compactMap { name in ingredients.first { $0.name == name } }
     }
 
     var labels: Labels {

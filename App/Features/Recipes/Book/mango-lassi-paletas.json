@@ -41,28 +41,45 @@
   ],
   "prep": [
     {
-      "text": "Chop the pistachios."
+      "text": "Chop the pistachios.",
+      "uses": [
+        "pistachios"
+      ]
     },
     {
-      "text": "Peel and cube the mango."
+      "text": "Peel and cube the mango.",
+      "uses": [
+        "ripe mango"
+      ]
     }
   ],
   "cook": [
     {
-      "text": "Blend the mango, yogurt, honey and cardamom until smooth."
+      "text": "Blend the mango, yogurt, honey and cardamom until smooth.",
+      "uses": [
+        "ripe mango",
+        "plain yogurt",
+        "honey",
+        "ground cardamom"
+      ]
     },
     {
-      "text": "Stir in the pistachios and pour into molds."
+      "text": "Stir in the pistachios and pour into molds.",
+      "uses": [
+        "pistachios"
+      ]
     },
     {
       "text": "Put the molds in the freezer.",
+      "uses": [],
       "timer": {
         "name": "Paletas",
         "minutes": 360
       }
     },
     {
-      "text": "Dip each mold in warm water to loosen it."
+      "text": "Dip each mold in warm water to loosen it.",
+      "uses": []
     }
   ]
 }

@@ -8,6 +8,8 @@ final class CookingJourneyTests: Journey {
         _ = find(app.buttons["Remove from favorites"])
         find(app.buttons["Start cooking"]).tap()
 
+        // The card says how much.
+        _ = find(card("3 cups (12 oz) grated cheddar"))
         // One put off, by swiping, and the rest done.
         swipe("Grate the cheddar", to: .left)
         swipe("Slice the green chiles", to: .right)

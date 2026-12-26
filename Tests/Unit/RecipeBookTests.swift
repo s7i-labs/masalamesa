@@ -23,6 +23,24 @@ struct RecipeBookTests {
         }
     }
 
+    /// A card said "Grate the cheddar" without saying how much.
+    @Test(arguments: RecipeBook.recipes) func everyStepCanSayHowMuch(_ recipe: Recipe) {
+        let names = recipe.ingredients.map(\.name)
+        #expect(Set(names).count == names.count, "Two ingredients have the same name")
+        #expect(recipe.ingredients.allSatisfy { !$0.amount.trimmed.isEmpty })
+        for step in recipe.steps {
+            #expect(recipe.ingredients(for: step).map(\.name) == step.uses, "Not an ingredient: \(step.text)")
+            #expect(Set(step.uses).count == step.uses.count, "Named twice: \(step.text)")
+        }
+        let unused = Set(names).subtracting(recipe.steps.flatMap(\.uses))
+        #expect(unused.isEmpty, "No step uses \(unused)")
+    }
+
+    @Test func aStepHasToSayWhatItUses() {
+        let text = Data(#"{"text": "Grate the cheddar."}"#.utf8)
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(Recipe.Step.self, from: text) }
+    }
+
     /// Catches a forgotten `contains` for the plainest words. It can't know everything: read the packet.
     @Test(arguments: RecipeBook.recipes) func plainWordsHaveTheirAllergen(_ recipe: Recipe) {
         let words: [Contained: String] = [

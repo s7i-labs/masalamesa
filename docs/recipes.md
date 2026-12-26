@@ -12,6 +12,7 @@ One file for each recipe, in `App/Features/Recipes/Book/`. Nothing else needs to
 | `ingredients` | `amount`, `name` and `contains`, in the order they're used |
 | `prep` | steps that can be done in any order. These cards can be put off |
 | `cook` | steps that must stay in order |
+| `uses` | on every step, even as `[]`: the names of the ingredients it handles, written as in `ingredients`. Its card shows how much of each. If two steps each use part of something, list it as two ingredients, such as "butter for the sauce" and "butter for the top" |
 | `timer` | on a step, if it needs one. It starts by itself when the step is swiped away as done, so write the step as the thing that starts the wait: "Put it in the oven" |
 
 ## `contains` decides the labels
