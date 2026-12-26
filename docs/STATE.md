@@ -3,6 +3,7 @@
 ## The owner decided
 Newest first: the date, their words, and what it replaces. The day-one answers are in app.toml under [decisions].
 
+- 26 December 2026: "Create and push": the private repo s7i-labs/masalamesa. The website stays unpublished.
 - 26 December 2026: "Update to newer logo", with a molcajete on fire, on cream. It's the icon and on the website, and replaces
   the seal. Only the grain of the paper behind it was evened out.
 - 26 December 2026: "just get private testflight running", with a second internal tester.
@@ -29,8 +30,8 @@ Newest first: the date, their words, and what it replaces. The day-one answers a
 - 25 December 2026: "Let's get started on Masala Mesa", with the ID dev.s7i.masalamesa.
 
 ## Now
-- 26 December 2026: the app is in App Store Connect, with an internal group and two testers, who have build 1. Nothing is on
-  GitHub or on the website yet: `kit/doctor` lists what's next.
+- 26 December 2026: the app is in App Store Connect, with an internal group and two testers, who have build 1. The code is on
+  GitHub, private. The website isn't published: `kit/doctor` lists what's next.
 
 - The first round is built: recipes, swiping, timers, favorites, on iPhone and iPad.
 
