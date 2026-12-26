@@ -92,7 +92,8 @@ struct CookingFeatureTests {
         let context = try app.context()
         #expect(app.startCooking(recipe, in: context))
         let session = try #require(context.fetch(FetchDescriptor<CookingSession>()).first)
-        for swipe in [Swipe.done, .done, .later] { #expect(app.swipe(swipe, recipe, session, in: context)) }
+        for _ in recipe.prep { #expect(app.swipe(.later, recipe, session, in: context)) }
+        #expect(session.swipes == "lll" && recipe.prep.contains { $0.timer != nil })
         #expect(try context.fetchCount(FetchDescriptor<KitchenTimer>()) == 0)
     }
 

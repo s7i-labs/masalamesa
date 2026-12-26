@@ -3,6 +3,8 @@
 ## The owner decided
 Newest first: the date, their words, and what it replaces. The day-one answers are in app.toml under [decisions].
 
+- 26 December 2026: "Remove these patronizing screens. We're a recipe app". No cards about washing hands or checking with a
+  thermometer. Temperatures stay, inside the cooking step.
 - 26 December 2026: "Show measurements on this screen. How much cheddar should I grate?" Each card lists the amounts its
   step uses.
 - 26 December 2026: "Setup the App Store Connect. Create the app and add me as a private TestFlight tester".

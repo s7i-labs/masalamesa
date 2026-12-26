@@ -36,4 +36,9 @@ rennet in cheese, lard in refried beans and flour tortillas, nuts in mole.
 Only from fda.gov (`fact_sources` in app.toml). The temperatures, read on 25 December 2026 at
 [Safe Food Handling](https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling): poultry 165°F, ground meat
 160°F, whole cuts of beef, pork and lamb 145°F and 3 minutes' rest, fish 145°F, egg dishes 160°F, leftovers 165°F. Food goes
-in the refrigerator within 2 hours. A recipe with raw meat says which temperature to check for.
+in the refrigerator within 2 hours. A recipe with raw meat says the temperature
+it's ready at, in the cooking step itself.
+
+## Only steps that make the dish
+
+No cards about washing hands, cleaning up or how to use a thermometer. The app is a recipe, not a lesson.

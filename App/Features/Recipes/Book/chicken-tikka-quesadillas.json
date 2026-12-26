@@ -70,15 +70,11 @@
         "name": "Marinade",
         "minutes": 15
       }
-    },
-    {
-      "text": "Wash your hands, and everything the raw chicken touched.",
-      "uses": []
     }
   ],
   "cook": [
     {
-      "text": "Cook the chicken in a hot pan, turning once.",
+      "text": "Cook the chicken in a hot pan, turning once. It’s ready at 165°F inside.",
       "uses": [
         "boneless chicken thighs"
       ],
@@ -86,10 +82,6 @@
         "name": "Chicken",
         "minutes": 12
       }
-    },
-    {
-      "text": "Check the thickest piece with a food thermometer. It’s ready at 165°F.",
-      "uses": []
     },
     {
       "text": "Slice the chicken, and fill the tortillas with it, the cheese and the onion.",
