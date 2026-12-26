@@ -17,8 +17,8 @@ struct SwipeCard<Content: View>: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.paperRaised)
             .overlay(alignment: .top) { stamp }
-            .clipShape(.rect(cornerRadius: 28))
-            .overlay { RoundedRectangle(cornerRadius: 28).strokeBorder(.hairline, lineWidth: 2) }
+            .clipShape(.rect(cornerRadius: 20))
+            .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(.hairline) }
             .background { nextCard }
             .rotationEffect(reducesMotion ? .zero : .degrees(moved / width * 10), anchor: .bottom)
             .offset(x: moved)
@@ -29,7 +29,7 @@ struct SwipeCard<Content: View>: View {
 
     /// An edge below, so that it looks like a stack.
     private var nextCard: some View {
-        RoundedRectangle(cornerRadius: 28)
+        RoundedRectangle(cornerRadius: 20)
             .fill(.hairline)
             .padding(.horizontal, 14)
             .offset(y: 8)
@@ -43,10 +43,10 @@ struct SwipeCard<Content: View>: View {
             let isDone = swipe == .done
             Label(isDone ? .Cooking.done : .Cooking.later, systemImage: isDone ? "checkmark" : "arrow.left")
                 .font(.title2.bold())
-                .foregroundStyle(.masa)
+                .foregroundStyle(isDone ? Color.masa : .paper)
                 .padding(.horizontal, 22)
                 .padding(.vertical, 12)
-                .background(isDone ? Color.coriander : .deepIndigo, in: .capsule)
+                .background(isDone ? Color.chile : .ink, in: .capsule)
                 .padding(.top, 14)
                 .accessibilityHidden(true)
         }

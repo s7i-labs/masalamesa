@@ -159,99 +159,21 @@ enum Motif {
     }
 }
 
-/// Cut-paper flags on a string, the brand's papel picado with block-print colours.
-struct Bunting: View {
-    @Environment(\.colorScheme) private var look
-
-    var body: some View {
-        // Indigo flags would vanish on the dark paper, which is indigo too.
-        let colors: [Color] = [.saffron, .chile, look == .dark ? .coriander : .deepIndigo, .marigold]
-        Canvas { canvas, size in
-            let count = max(3, Int((size.width / 74).rounded()))
-            let step = size.width / CGFloat(count)
-            for index in 0 ..< count {
-                let color = colors[index % colors.count]
-                let place = CGRect(x: step * CGFloat(index) + 3, y: 7, width: step - 6, height: size.height - 9)
-                canvas.fill(Self.flag(in: place), with: .color(color), style: FillStyle(eoFill: true))
-            }
-            let string = Path { path in
-                path.move(to: CGPoint(x: 0, y: 6))
-                path.addLine(to: CGPoint(x: size.width, y: 6))
-            }
-            canvas.stroke(string, with: .color(.inkSoft), lineWidth: 2)
-        }
-        .frame(height: 58)
-        .accessibilityHidden(true)
-    }
-
-    /// The holes are real: what's behind shows through.
-    private static func flag(in place: CGRect) -> Path {
-        Path { path in
-            let scallops = 5
-            let radius = place.width / CGFloat(scallops) / 2
-            path.move(to: CGPoint(x: place.minX, y: place.minY))
-            path.addLine(to: CGPoint(x: place.maxX, y: place.minY))
-            path.addLine(to: CGPoint(x: place.maxX, y: place.maxY - radius))
-            for index in 0 ..< scallops {
-                path.addArc(
-                    center: CGPoint(x: place.maxX - radius * CGFloat(2 * index + 1), y: place.maxY - radius),
-                    radius: radius, startAngle: .zero, endAngle: .degrees(180), clockwise: false
-                )
-            }
-            path.closeSubpath()
-            let middle = CGPoint(x: place.midX, y: place.midY - radius / 2)
-            let reach = min(place.width, place.height) * 0.27
-            for petal in 0 ..< 8 {
-                let turn = CGAffineTransform(translationX: middle.x, y: middle.y).rotated(by: .pi / 4 * CGFloat(petal))
-                path.addEllipse(
-                    in: CGRect(x: -reach * 0.17, y: -reach, width: reach * 0.34, height: reach * 0.68), transform: turn
-                )
-            }
-            for x in [place.minX + 7, place.maxX - 7] {
-                for y in [middle.y - reach, middle.y, middle.y + reach] {
-                    path.addEllipse(in: CGRect(x: x - 2, y: y - 2, width: 4, height: 4))
-                }
-            }
-        }
-    }
-}
-
-/// A recipe's picture: its own drawing in a block-print repeat, with marigolds and leaves between.
-struct RecipeArt: View {
+/// A recipe's one small drawing. No pattern and no coloured ground: the words are what people came for.
+struct RecipeMark: View {
     let look: Recipe.Look
-    var tile: CGFloat = 76
+    var side: CGFloat = 52
 
     var body: some View {
         Canvas { canvas, size in
-            canvas.fill(Path(CGRect(origin: .zero, size: size)), with: .color(ground))
-            let columns = Int(size.width / tile) + 2
-            let rows = Int(size.height / (tile * 0.62)) + 2
-            for row in 0 ..< rows {
-                for column in 0 ..< columns {
-                    let shift: CGFloat = row.isMultiple(of: 2) ? 0 : 0.5
-                    let place = CGPoint(x: (CGFloat(column) + shift) * tile, y: (CGFloat(row) + 0.4) * tile * 0.62)
-                    let turned = Angle.degrees(row.isMultiple(of: 2) ? -12 : 14)
-                    main.draw(in: canvas, at: place, size: tile * 0.3, turned: turned)
-                    let between = CGPoint(x: place.x + tile / 2, y: place.y)
-                    let other = (row + column).isMultiple(of: 2) ? others.0 : others.1
-                    other.draw(in: canvas, at: between, size: tile * 0.15, turned: .degrees(Double(column) * 50))
-                }
-            }
+            let middle = CGPoint(x: size.width / 2, y: size.height / 2)
+            motif.draw(in: canvas, at: middle, size: side * 0.42)
         }
+        .frame(width: side, height: side)
         .accessibilityHidden(true)
     }
 
-    private var ground: Color {
-        switch look {
-        case .marigold: .deepIndigo
-        case .chile, .coriander: .masa
-        case .taco: .chile
-        case .samosa: .coriander
-        case .molcajete: .chile
-        }
-    }
-
-    private var main: Motif {
+    private var motif: Motif {
         switch look {
         case .marigold: .marigold
         case .chile: .chile
@@ -261,19 +183,9 @@ struct RecipeArt: View {
         case .coriander: .leaf
         }
     }
-
-    private var others: (Motif, Motif) {
-        switch look {
-        case .marigold: (.leaf, .chile)
-        case .taco: (.marigold, .marigold)
-        case .samosa, .molcajete: (.marigold, .chile)
-        case .chile: (.marigold, .leaf)
-        case .coriander: (.marigold, .chile)
-        }
-    }
 }
 
-/// The brand's tiger, for the happy moments and the empty ones. Never in the way of cooking.
+/// The brand's tiger, only for a finished dish. Seen everywhere, he'd be wallpaper.
 struct Sherito: View {
     @ScaledMetric(relativeTo: .largeTitle) private var height = 190
 

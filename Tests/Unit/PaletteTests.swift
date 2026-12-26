@@ -17,8 +17,8 @@ struct PaletteTests {
         ("onField on field", [Palette.onField, Palette.field]),
         ("onFieldSoft on field", [Palette.onFieldSoft, Palette.field]),
         ("masa on chile", [Palette.masa, Palette.chile]),
-        ("masa on coriander", [Palette.masa, Palette.coriander]),
-        ("masa on indigo", [Palette.masa, Palette.indigo]),
+        ("ink on hairline, a quiet button", [Palette.ink, Palette.hairline]),
+        ("paper on ink, what's chosen", [Palette.paper, Palette.ink]),
         ("white on pickerTint", [ColorPair(light: 0xFFFFFF, dark: 0xFFFFFF), Palette.pickerTint]),
     ]
 

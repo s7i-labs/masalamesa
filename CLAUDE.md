@@ -42,7 +42,8 @@ says. On a new clone, run `kit/setup-git` once.
   rename or remove anything saved: add a schema version.
 - An unfinished feature is `"building"` in app.toml. Take the flag out once the feature has been in a release.
 - All wording is in String Catalogs, with a comment for translators. The recipes are files: docs/recipes.md.
-- The look follows docs/brand.jpg and docs/mood.jpg. Leave out what the app doesn't do, such as delivery and ratings.
+- The look takes its colours and type from docs/brand.jpg, with restraint: plain paper, one strong colour (chile) for the
+  main action, one small drawing per recipe, and Sherito only when a dish is finished. No patterns, bunting or borders for show.
 - Text has WCAG AA contrast, targets are 44 points, VoiceOver names everything, and the largest text works. Colour is
   never the only sign.
 

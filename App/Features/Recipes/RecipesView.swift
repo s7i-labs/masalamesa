@@ -13,13 +13,11 @@ struct RecipesView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Bunting().padding(.horizontal, -20)
                     keepCooking
                     choice
                     recipes
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 20)
+                .padding(20)
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
             }
@@ -57,6 +55,12 @@ struct RecipesView: View {
         }
     }
 
+    /// As many as fit, but the largest text needs the whole width.
+    private var columns: [GridItem] {
+        size.isAccessibilitySize
+            ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 320), spacing: 12, alignment: .top)]
+    }
+
     private var choice: some View {
         let layout = size.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
@@ -64,10 +68,10 @@ struct RecipesView: View {
     }
 
     @ViewBuilder private var choices: some View {
-        ChoiceButton(title: .Recipes.all, symbol: "square.grid.2x2", isChosen: !showsFavorites) {
+        ChoiceButton(title: .Recipes.all, isChosen: !showsFavorites) {
             showsFavorites = false
         }
-        ChoiceButton(title: .Recipes.favorites, symbol: "heart.fill", isChosen: showsFavorites) {
+        ChoiceButton(title: .Recipes.favorites, isChosen: showsFavorites) {
             showsFavorites = true
         }
     }
@@ -76,16 +80,9 @@ struct RecipesView: View {
         let loved = Set(favorites.map(\.recipeID))
         let shown = RecipeBook.recipes.filter { !showsFavorites || loved.contains($0.id) }
         if shown.isEmpty {
-            VStack(spacing: 10) {
-                Sherito()
-                Text(.Recipes.noFavorites).font(.title2.bold()).fontDesign(.serif).foregroundStyle(.ink)
-                Text(.Recipes.noFavoritesText).foregroundStyle(.inkSoft)
-            }
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 20)
+            Placeholder(title: .Recipes.noFavorites, symbol: "heart", text: .Recipes.noFavoritesText)
         } else {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 290), spacing: 18, alignment: .top)], spacing: 18) {
+            LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(shown) { recipe in
                     NavigationLink(value: recipe.id) {
                         RecipeCard(recipe: recipe, isFavorite: loved.contains(recipe.id))
@@ -99,20 +96,18 @@ struct RecipesView: View {
 
 private struct ChoiceButton: View {
     let title: LocalizedStringResource
-    let symbol: String
     let isChosen: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(systemName: symbol) }
+            Text(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isChosen ? Color.masa : .ink)
+                .foregroundStyle(isChosen ? Color.paper : .ink)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .frame(minHeight: 44)
-                .background(isChosen ? Color.coriander : .paperRaised, in: .capsule)
-                .overlay { Capsule().strokeBorder(isChosen ? Color.coriander : .hairline) }
+                .background(isChosen ? Color.ink : .paperRaised, in: .capsule)
                 .contentShape(.capsule)
         }
         .buttonStyle(.plain)
@@ -124,10 +119,12 @@ private struct RecipeCard: View {
     let recipe: Recipe
     let isFavorite: Bool
 
+    @Environment(\.dynamicTypeSize) private var size
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            RecipeArt(look: recipe.look).frame(height: 116)
-            VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .top, spacing: 14) {
+            if !size.isAccessibilitySize { RecipeMark(look: recipe.look) }
+            VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(recipe.title)
                         .font(.title3.bold())
@@ -136,27 +133,34 @@ private struct RecipeCard: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if isFavorite {
                         Image(systemName: "heart.fill")
-                            .foregroundStyle(.danger)
+                            .foregroundStyle(.accent)
                             .accessibilityLabel(.Recipes.favorite)
                     }
                 }
                 Text(recipe.summary).font(.subheadline).foregroundStyle(.inkSoft)
-                RecipeTime(minutes: recipe.minutes).font(.subheadline.weight(.semibold)).foregroundStyle(.ink)
-                Text(recipe.labels.facts.map { String(localized: $0) }.joined(separator: " · "))
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.accent)
-                Text(recipe.labels.allergenLine).font(.footnote).foregroundStyle(.inkSoft)
-                if recipe.sample { SampleMark() }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(facts).foregroundStyle(.ink)
+                    Text(recipe.labels.allergenLine).foregroundStyle(.ink)
+                }
+                .font(.footnote)
+                // Never cut short: someone may not eat what the end of the line names.
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
             }
-            .padding(16)
         }
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.paperRaised)
-        .clipShape(.rect(cornerRadius: 22))
-        .overlay { RoundedRectangle(cornerRadius: 22).strokeBorder(.hairline) }
-        .contentShape(.rect(cornerRadius: 22))
+        .background(.paperRaised, in: .rect(cornerRadius: 16))
+        .contentShape(.rect(cornerRadius: 16))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+    }
+
+    /// Such as "40 min · Vegetarian · Has gluten", in one quiet line.
+    private var facts: String {
+        let sample = recipe.sample ? [String(localized: .Recipes.sample)] : []
+        return ([RecipeTime.words(recipe.minutes)] + recipe.labels.facts.map { String(localized: $0) } + sample)
+            .joined(separator: " · ")
     }
 }
 
@@ -165,20 +169,13 @@ struct RecipeTime: View {
 
     var body: some View {
         Label {
-            Text(Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))
+            Text(Self.words(minutes))
         } icon: {
             Image(systemName: "clock").accessibilityHidden(true)
         }
     }
-}
 
-struct SampleMark: View {
-    var body: some View {
-        Text(.Recipes.sample)
-            .font(.caption.bold())
-            .foregroundStyle(.ink)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
-            .overlay { Capsule().strokeBorder(.inkSoft) }
+    static func words(_ minutes: Int) -> String {
+        Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 }

@@ -9,6 +9,8 @@ struct CookingView: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var sessions: [CookingSession]
     @Environment(\.dynamicTypeSize) private var size
+    /// Compact on an iPhone held sideways: the buttons go beside the card, as the step needs the height.
+    @Environment(\.verticalSizeClass) private var height
     @AccessibilityFocusState private var isOnCard: Bool
     @State private var didFail = false
 
@@ -20,7 +22,8 @@ struct CookingView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
+            let layout = height == .compact ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            layout {
                 if let session = sessions.first {
                     let deck = CookingDeck(recipe, session)
                     if let step = deck.current {
@@ -31,8 +34,8 @@ struct CookingView: View {
                     }
                 }
             }
-            .frame(maxWidth: 660)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: height == .compact ? .infinity : 660)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(.paper)
             .navigationTitle(recipe.title)
             .navigationBarTitleDisplayMode(.inline)
@@ -46,6 +49,7 @@ struct CookingView: View {
                 }
             }
             .timerBar()
+            .tint(.ink)
         }
         .onAppear { keeper.isCooking = true }
         .onDisappear { keeper.isCooking = false }
@@ -62,6 +66,8 @@ struct CookingView: View {
         .accessibilityLabel(Text(spoken(recipe.steps[step], isPrep: step < deck.prepCount, deck)))
         .accessibilityIdentifier("step")
         .accessibilityFocused($isOnCard)
+        // On an iPad, a card as tall as the screen would be mostly empty.
+        .frame(maxHeight: size.isAccessibilitySize ? .infinity : 560)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
     }
@@ -78,9 +84,10 @@ struct CookingView: View {
     /// The same as swiping, for whoever can't or doesn't want to.
     private func buttons(_ deck: CookingDeck, _ session: CookingSession) -> some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { choices(deck, session) }
+            if height != .compact { HStack(spacing: 12) { choices(deck, session) } }
             VStack(spacing: 8) { choices(deck, session) }
         }
+        .frame(maxWidth: height == .compact ? 190 : nil)
         .padding(.horizontal, 20)
         .padding(.bottom, 10)
     }
@@ -88,10 +95,10 @@ struct CookingView: View {
     @ViewBuilder private func choices(_ deck: CookingDeck, _ session: CookingSession) -> some View {
         if deck.canPutOff {
             Button { swipe(.later, session) } label: { choice(.Cooking.later, "arrow.left") }
-                .buttonStyle(MainButtonStyle(fill: .deepIndigo))
+                .buttonStyle(MainButtonStyle(isQuiet: true))
         }
         Button { swipe(.done, session) } label: { choice(.Cooking.done, "checkmark") }
-            .buttonStyle(MainButtonStyle(fill: .coriander))
+            .buttonStyle(MainButtonStyle())
     }
 
     /// Without its picture at the largest sizes, so that both buttons fit side by side and the step keeps its room.
@@ -102,7 +109,6 @@ struct CookingView: View {
     private func finished(_ session: CookingSession) -> some View {
         ScrollView {
             VStack(spacing: 18) {
-                Bunting()
                 Sherito()
                 Text(.Cooking.finished)
                     .font(.largeTitle.bold())
@@ -144,17 +150,17 @@ private struct StepCard: View {
     var body: some View {
         let step = recipe.steps[index]
         VStack(alignment: .leading, spacing: 0) {
-            if !size.isAccessibilitySize { RecipeArt(look: recipe.look, tile: 74).frame(height: 128) }
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if !size.isAccessibilitySize { progress }
                     Text(step.text)
-                        .font(.title.bold())
+                        // Large, to be read from across the counter.
+                        .font(size.isAccessibilitySize ? .title.bold() : .largeTitle.bold())
                         .fontDesign(.serif)
                         .foregroundStyle(.ink)
                     if let timer = step.timer {
                         VStack(alignment: .leading, spacing: 4) {
-                            StepTimerLabel(timer: timer).font(.headline).foregroundStyle(.accent)
+                            StepTimerLabel(timer: timer).font(.headline).foregroundStyle(.ink)
                             Text(.Cooking.timerStarts).font(.subheadline).foregroundStyle(.inkSoft)
                         }
                     }

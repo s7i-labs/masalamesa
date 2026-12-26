@@ -3,8 +3,11 @@
 ## The owner decided
 Newest first: the date, their words, and what it replaces. The day-one answers are in app.toml under [decisions].
 
+- 26 December 2026: "Setup the App Store Connect. Create the app and add me as a private TestFlight tester".
+- 26 December 2026: "This looks like a caricature. A design language doesn't you use every element in every screen". Bunting,
+  patterns and outlines are gone, and there's one strong colour. docs/brand.jpg gives colours and type, not decoration.
 - 25 December 2026: "I really like the molcajete too if you need another option". It's the app icon and a recipe drawing.
-  It replaces the taco and marigold from the seal in docs/brand.jpg, which turned to clutter at Home Screen size. Then sent docs/icon-options.jpg: then
+  It replaces the taco and marigold from the seal in docs/brand.jpg, which turned to clutter at Home Screen size. Then sent docs/icon-options.jpg, then
   the finished seal, which is the icon. "Maybe just drop all black dots from the icon": done. The website has a plainer
   drawing of it.
 - 25 December 2026: sent docs/brand.jpg, docs/mood.jpg and Sherito the tiger. They decide the look. They replace the
@@ -26,3 +29,5 @@ Newest first: the date, their words, and what it replaces. The day-one answers a
 - The owner: whether the pictures in docs/ and Sherito are ours to publish. `third_party_content = false` says they are.
 
 ## Log
+- 26 December 2026: alarms never asked for permission, as Xcode ignored the reason as a build setting. It's in Info.plist
+  now, with a test. The simulator (iOS 27.2) can't show Apple's question, so ringing is unproven until a real iPhone does.

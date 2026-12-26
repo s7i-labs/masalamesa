@@ -161,19 +161,19 @@ struct Placeholder: View {
 
 /// The one thing most people came to the screen to do.
 struct MainButtonStyle: ButtonStyle {
-    var fill = Color.chile
+    /// For the other of two equal choices.
+    var isQuiet = false
     @Environment(\.dynamicTypeSize) private var size
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
             .multilineTextAlignment(.center)
-            .foregroundStyle(.masa)
+            .foregroundStyle(isQuiet ? Color.ink : .masa)
             .padding(.horizontal, size.isAccessibilitySize ? 8 : 20)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, minHeight: 52)
-            .background(fill, in: .rect(cornerRadius: 18))
-            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(.saffron, lineWidth: 1.5) }
+            .background(isQuiet ? Color.hairline : .chile, in: .rect(cornerRadius: 14))
             .opacity(configuration.isPressed ? 0.8 : 1)
             .contentShape(.rect)
     }
@@ -185,7 +185,7 @@ struct QuietButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .multilineTextAlignment(.center)
-            .foregroundStyle(.accent)
+            .foregroundStyle(.ink)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .frame(minWidth: 44, minHeight: 44)

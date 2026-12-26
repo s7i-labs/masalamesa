@@ -17,19 +17,19 @@ nonisolated struct ColorPair: Equatable {
 
 nonisolated enum Palette {
     /// Behind everything.
-    static let paper = ColorPair(light: 0xFFF6E5, dark: 0x1B223D)
+    static let paper = ColorPair(light: 0xFAF6EF, dark: 0x12151F)
     /// Rows and cards.
-    static let paperRaised = ColorPair(light: 0xFFFCF6, dark: 0x273052)
+    static let paperRaised = ColorPair(light: 0xFFFFFF, dark: 0x1E2230)
     /// Text on paper.
     static let ink = ColorPair(light: 0x1B223D, dark: 0xFFF6E5)
-    static let inkSoft = ColorPair(light: 0x525873, dark: 0xC5CADD)
-    static let hairline = ColorPair(light: 0xE8D9BC, dark: 0x3E4870)
+    static let inkSoft = ColorPair(light: 0x5B5F70, dark: 0xB9BDCB)
+    static let hairline = ColorPair(light: 0xE4DED3, dark: 0x343A4D)
     /// Large coloured areas, and the app's icon. Dark in both modes.
     static let field = ColorPair(light: 0x1B223D, dark: 0x36416B)
     static let onField = ColorPair(light: 0xFFFFFF, dark: 0xFFF6E5)
     static let onFieldSoft = ColorPair(light: 0xFFD98A, dark: 0xFFDC96)
-    /// Buttons and links on paper.
-    static let accent = ColorPair(light: 0x247545, dark: 0xFFB72B)
+    /// Buttons and links on paper: the chile, and the only strong colour on most screens.
+    static let accent = ColorPair(light: 0xB3261E, dark: 0xFFA08F)
     /// Behind white: a switch's knob, or the chosen day in a date picker. The dark accent is too light for that.
     static let pickerTint = accent.mixed(with: field, by: 0.6)
     // The brand's colours, from docs/brand.jpg. Marigold and saffron are too light for text on paper: only draw with

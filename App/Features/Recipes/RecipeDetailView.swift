@@ -20,10 +20,7 @@ struct RecipeDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                RecipeArt(look: recipe.look, tile: 92)
-                    .frame(height: 150)
-                    .clipShape(.rect(cornerRadius: 24))
+            VStack(alignment: .leading, spacing: 32) {
                 heading
                 labels
                 ingredients
@@ -67,6 +64,7 @@ struct RecipeDetailView: View {
 
     private var heading: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if !size.isAccessibilitySize { RecipeMark(look: recipe.look, side: 64) }
             Text(recipe.title)
                 .font(.largeTitle.bold())
                 .fontDesign(.serif)
@@ -85,7 +83,7 @@ struct RecipeDetailView: View {
                 .foregroundStyle(.ink)
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.inkSoft) }
+                .background(.paperRaised, in: .rect(cornerRadius: 14))
             }
         }
     }
@@ -106,7 +104,7 @@ struct RecipeDetailView: View {
         RecipeSection(title: .Recipes.allergens) {
             Text(recipe.labels.facts.map { String(localized: $0) }.joined(separator: " · "))
                 .font(.headline)
-                .foregroundStyle(.accent)
+                .foregroundStyle(.ink)
             if recipe.labels.allergens.isEmpty {
                 Text(.Recipes.noAllergens).foregroundStyle(.ink)
             }
@@ -135,7 +133,7 @@ struct RecipeDetailView: View {
             RecipeSection(title: title) {
                 ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text((first + index).formatted()).bold().foregroundStyle(.accent)
+                        Text((first + index).formatted()).bold().foregroundStyle(.inkSoft)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(step.text).foregroundStyle(.ink)
                             if let timer = step.timer { StepTimerLabel(timer: timer).foregroundStyle(.inkSoft) }

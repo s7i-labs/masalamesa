@@ -12,6 +12,12 @@ struct BuiltAppTests {
         #expect(!AppInfo.version.contains("?"))
     }
 
+    /// Without it iOS refuses alarms and never asks, so timers would be silent on a locked phone.
+    @Test func itSaysWhyItAsksForAlarms() {
+        let reason = Bundle.main.object(forInfoDictionaryKey: "NSAlarmKitUsageDescription") as? String
+        #expect(reason?.isEmpty == false)
+    }
+
     @Test func thePrivacyManifestIsInTheApp() throws {
         let url = try #require(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
         let manifest = try #require(NSDictionary(contentsOf: url))

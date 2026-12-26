@@ -13,11 +13,15 @@ final class CookingJourneyTests: Journey {
         swipe("Slice the green chiles", to: .right)
         find(card("Turn the oven on")).swipeRight()
         find(card("Grate the cheddar")).swipeRight()
-        // This one starts its timer, and iOS asks about alarms the first time.
+        // This one starts its timer, and iOS asks about alarms the first time. The simulator (iOS 27.2) can't
+        // show that question and refuses by itself, so only a real iPhone shows whether alarms ring.
         _ = find(card("Boil the macaroni"))
         app.buttons["Done"].tap()
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
         if allow.waitForExistence(timeout: 10) { allow.tap() }
+        _ = find(app.buttons["Cancel Macaroni"])
+        app.buttons["Close"].tap()
+        find(app.tabBars.buttons["Timers"]).tap()
         _ = find(app.buttons["Cancel Macaroni"])
 
         launch()

@@ -13,6 +13,7 @@ struct TimerBar: View {
     @Query(sort: \KitchenTimer.end) private var timers: [KitchenTimer]
     @State private var showsAll = false
     @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.verticalSizeClass) private var height
 
     var body: some View {
         if let first = timers.first {
@@ -21,17 +22,23 @@ struct TimerBar: View {
                     // One line, or the bar would cover the recipe. Its buttons are a tap away.
                     Button { showsAll = true } label: { TimerWords(timer: first) }.buttonStyle(.plain)
                 } else {
-                    TimerRow(timer: first)
-                    if timers.count > 1 {
-                        Button(.Timers.more(count: timers.count - 1)) { showsAll = true }
-                            .buttonStyle(QuietButtonStyle())
+                    // One row on an iPhone held sideways, where height is scarce.
+                    let layout = height == .compact
+                        ? AnyLayout(HStackLayout(spacing: 10))
+                        : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                    layout {
+                        TimerRow(timer: first)
+                        if timers.count > 1 {
+                            Button(.Timers.more(count: timers.count - 1)) { showsAll = true }
+                                .buttonStyle(QuietButtonStyle())
+                        }
                     }
                 }
             }
-            .padding(14)
+            .padding(height == .compact ? 8 : 14)
             .frame(maxWidth: 660)
-            .background(.paperRaised, in: .rect(cornerRadius: 20))
-            .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(.marigold, lineWidth: 2) }
+            .background(.paperRaised, in: .rect(cornerRadius: 16))
+            .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.hairline) }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity)
