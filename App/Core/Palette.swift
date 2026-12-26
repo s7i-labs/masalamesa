@@ -17,21 +17,31 @@ nonisolated struct ColorPair: Equatable {
 
 nonisolated enum Palette {
     /// Behind everything.
-    static let paper = ColorPair(light: 0xFBF4E6, dark: 0x1A1420)
+    static let paper = ColorPair(light: 0xFFF6E5, dark: 0x1B223D)
     /// Rows and cards.
-    static let paperRaised = ColorPair(light: 0xFFFDF8, dark: 0x271F30)
+    static let paperRaised = ColorPair(light: 0xFFFCF6, dark: 0x273052)
     /// Text on paper.
-    static let ink = ColorPair(light: 0x2A1B2E, dark: 0xF7EEDF)
-    static let inkSoft = ColorPair(light: 0x65525F, dark: 0xC9B8C0)
-    static let hairline = ColorPair(light: 0xE3D3B8, dark: 0x43374A)
+    static let ink = ColorPair(light: 0x1B223D, dark: 0xFFF6E5)
+    static let inkSoft = ColorPair(light: 0x525873, dark: 0xC5CADD)
+    static let hairline = ColorPair(light: 0xE8D9BC, dark: 0x3E4870)
     /// Large coloured areas, and the app's icon. Dark in both modes.
-    static let field = ColorPair(light: 0x2E2A72, dark: 0x2A2660)
-    static let onField = ColorPair(light: 0xFFFFFF, dark: 0xFBF4E6)
-    static let onFieldSoft = ColorPair(light: 0xF6D9A0, dark: 0xF0CF95)
+    static let field = ColorPair(light: 0x1B223D, dark: 0x36416B)
+    static let onField = ColorPair(light: 0xFFFFFF, dark: 0xFFF6E5)
+    static let onFieldSoft = ColorPair(light: 0xFFD98A, dark: 0xFFDC96)
     /// Buttons and links on paper.
-    static let accent = ColorPair(light: 0x37308A, dark: 0xF2B04C)
+    static let accent = ColorPair(light: 0x247545, dark: 0xFFB72B)
     /// Behind white: a switch's knob, or the chosen day in a date picker. The dark accent is too light for that.
     static let pickerTint = accent.mixed(with: field, by: 0.6)
+    // The brand's colours, from docs/brand.jpg. Marigold and saffron are too light for text on paper: only draw with
+    // them.
+    static let chile = ColorPair(light: 0xC8241B, dark: 0xC8241B)
+    static let coriander = ColorPair(light: 0x247545, dark: 0x247545)
+    static let marigold = ColorPair(light: 0xF28C1E, dark: 0xF28C1E)
+    static let saffron = ColorPair(light: 0xFFB72B, dark: 0xFFB72B)
+    static let masa = ColorPair(light: 0xFFF6E5, dark: 0xFFF6E5)
+    /// The molcajete, and nothing else.
+    static let stone = ColorPair(light: 0x5D6A92, dark: 0x5D6A92)
+    static let indigo = ColorPair(light: 0x1B223D, dark: 0x1B223D)
     /// Deleting.
-    static let danger = ColorPair(light: 0xB3261E, dark: 0xFF9A90)
+    static let danger = ColorPair(light: 0xB3261E, dark: 0xFFA79E)
 }

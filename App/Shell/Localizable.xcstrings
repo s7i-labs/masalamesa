@@ -68,7 +68,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing was deleted. Restart your iPhone and try again."
+            "value" : "Nothing was deleted. Restart this device and try again."
           }
         }
       }
@@ -176,7 +176,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It’s still on this iPhone, and nothing was deleted. Close the app and open it again. If this keeps happening, restart your iPhone."
+            "value" : "It’s still on this device, and nothing was deleted. Close the app and open it again. If this keeps happening, restart it."
           }
         }
       }
@@ -212,7 +212,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your iPhone may be out of storage. Make some room and try again."
+            "value" : "This device may be out of storage. Make some room and try again."
           }
         }
       }
@@ -260,7 +260,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your data is only on this iPhone. We can’t see it or bring it back."
+            "value" : "Your data is only on this device. We can’t see it or bring it back."
           }
         }
       }

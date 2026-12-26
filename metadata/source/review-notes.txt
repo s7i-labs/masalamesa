@@ -1,19 +1,20 @@
-FILL IN: what the app is, in two sentences. Say what it doesn't do, if someone might wonder.
+Masala Mesa is a recipe app. Its recipes are part of the app, and people go through them as cards that they swipe. It uses no network and no AI.
 
 SIGNING IN
 There is no account or sign-in, and nothing is for sale. Everything can be used right away.
 
 GETTING STARTED
-1. Tap + and type a title.
-2. Pick a date and tap Save. It appears in the list, with what's coming first.
+1. Tap a recipe, then Start cooking.
+2. Swipe a card right, or tap Done. Prep cards also go left, or tap Later.
+3. A card that shows a timer starts it when it's done. The timer appears at the bottom. The first one asks for permission to set alarms.
 
 MAIN SCREENS
-• List: tap something to change it, or swipe to delete it.
-• Settings: save a copy of everything as a text file, delete everything, and read the privacy policy.
-FILL IN: one line for each other screen, with the taps that lead to it. Mark the ones that wait for a feature.
+• Recipes: all recipes, or only favorites. Tap the heart on a recipe to add it.
+• Timers: the timers that are running, and a way to start one without a recipe.
+• Settings: save a copy of what's saved as a text file, delete everything, and read the privacy policy.
 
 PRIVACY
-What people enter is saved only on their iPhone. We have no server and collect no data. It leaves the iPhone only when they save a copy or back up the iPhone.
+Favorites, cooking progress and timers are saved only on the device. We have no server and collect no data.
 
 PERMISSIONS
-Nothing is asked for when the app opens.
+Nothing is asked for when the app opens. Alarms (AlarmKit) are asked for when the first timer starts, so that a kitchen timer rings while the device is locked or another app is open. To see it, start a 1-minute timer in Timers, allow alarms, and lock the device. Without permission, timers sound only while the app is open.

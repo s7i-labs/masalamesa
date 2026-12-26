@@ -213,6 +213,8 @@ class Lane:
         try:
             # Opened over another app, ours would have a link back to that one in the status bar. So close them all.
             for other in set(re.findall(r"UIKitApplication:([\w.-]+)", self.simctl("spawn", sim, "launchctl", "list"))): self.simctl("terminate", sim, other, check=False)
+            # The first launch after installing is slow, and its picture would be of an empty screen.
+            self.simctl("launch", sim, bundle, *scenes[0][1].split()); time.sleep(4)
             for name, words in scenes:
                 self.simctl("ui", sim, "appearance", "light"); self.simctl("ui", sim, "content_size", "large"); self.simctl("terminate", sim, bundle, check=False)
                 self.simctl("launch", sim, bundle, *words.split())

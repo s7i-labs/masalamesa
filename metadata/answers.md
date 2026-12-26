@@ -11,8 +11,9 @@ tool can see whether it was done.
 
 | What the code does | Where | Collected? |
 |---|---|---|
-| Saves each thing's title and date on the iPhone, with syncing off | `App/Features/Items/`, `App/Shell/Storage.swift` | No, never sent |
-| Saves the settings people change on the iPhone | `App/Core/SavedSettings.swift` | No, never sent |
+| Saves favorites, cooking progress and timers on the device, with syncing off | `App/Features/`, `App/Shell/Storage.swift` | No, never sent |
+| Gives iOS a timer's name and end, so that its alarm can ring | `App/Shell/World.swift` | No, it stays on the device |
+| Saves the settings people change on the device | `App/Core/SavedSettings.swift` | No, never sent |
 | Writes a copy to a file, where the person chooses | `App/Shell/SavedCopy.swift` | No. The person saves it, through Apple's screen |
 | Opens the privacy policy in the browser | `App/Shell/SettingsView.swift` | No. Nothing is added to the address |
 

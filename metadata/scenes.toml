@@ -5,15 +5,27 @@ medium = "iPhone 18 Pro"          # 1206 x 2622
 appearance = "light"
 
 [[scene]]
-name = "items"                    # also the picture's name on the website
-caption = "What's coming, and what's past"
-arguments = "-screen items"       # a preview scene in the app, with invented data
-site = true                       # the website uses it too: kit/store shots --site
+name = "recipes"
+caption = "Indian, Mexican and a bit of both"
+arguments = "-screen recipes"
+site = true
 
 [[scene]]
-name = "items-editor"
-caption = "A title and a date is all it takes"
-arguments = "-screen items-editor"
+name = "cooking"
+caption = "Swipe through the prep"
+arguments = "-screen cooking"
+site = true
+
+[[scene]]
+name = "cooking-timer"
+caption = "Timers start themselves"
+arguments = "-screen cooking-timer"
+site = true
+
+[[scene]]
+name = "recipe"
+caption = "See what's in it before you cook"
+arguments = "-screen recipe"
 site = true
 
 [[scene]]

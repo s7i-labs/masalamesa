@@ -2,16 +2,16 @@
    The colours are the app's, from app.toml. kit/site check measures each text colour against what it sits on. */
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#FBF4E6, #1A1420);
-  --paper-raised: light-dark(#FFFDF8, #271F30);
-  --ink: light-dark(#2A1B2E, #F7EEDF);
-  --ink-soft: light-dark(#65525F, #C9B8C0);
-  --hairline: light-dark(#E3D3B8, #43374A);
-  --field: light-dark(#2E2A72, #2A2660);
-  --on-field: light-dark(#FFFFFF, #FBF4E6);
-  --on-field-soft: light-dark(#F6D9A0, #F0CF95);
-  --accent: light-dark(#37308A, #F2B04C);
-  --danger: light-dark(#B3261E, #FF9A90);
+  --paper: light-dark(#FFF6E5, #1B223D);
+  --paper-raised: light-dark(#FFFCF6, #273052);
+  --ink: light-dark(#1B223D, #FFF6E5);
+  --ink-soft: light-dark(#525873, #C5CADD);
+  --hairline: light-dark(#E8D9BC, #3E4870);
+  --field: light-dark(#1B223D, #36416B);
+  --on-field: light-dark(#FFFFFF, #FFF6E5);
+  --on-field-soft: light-dark(#FFD98A, #FFDC96);
+  --accent: light-dark(#247545, #FFB72B);
+  --danger: light-dark(#B3261E, #FFA79E);
 }
 
 * { box-sizing: border-box; }

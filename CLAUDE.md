@@ -1,6 +1,6 @@
 # Masala Mesa: rules for every session and agent
 
-Indian-Mexican home cooking. An iPhone app (SwiftUI, SwiftData, iOS 26.0 and later) that keeps everything on the device: no account,
+Indian-Mexican home cooking. An iPhone and iPad app (SwiftUI, SwiftData, iOS 26.0 and later) that keeps everything on the device: no account,
 no server, no analytics, unless app.toml says otherwise.
 
 ## Start here
@@ -41,7 +41,8 @@ says. On a new clone, run `kit/setup-git` once.
 - Whatever is saved can be exported and deleted. New model properties have defaults. After the first release, never
   rename or remove anything saved: add a schema version.
 - An unfinished feature is `"building"` in app.toml. Take the flag out once the feature has been in a release.
-- All wording is in String Catalogs, with a comment for translators.
+- All wording is in String Catalogs, with a comment for translators. The recipes are files: docs/recipes.md.
+- The look follows docs/brand.jpg and docs/mood.jpg. Leave out what the app doesn't do, such as delivery and ratings.
 - Text has WCAG AA contrast, targets are 44 points, VoiceOver names everything, and the largest text works. Colour is
   never the only sign.
 

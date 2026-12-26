@@ -1,0 +1,522 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "addFavorite" : {
+      "comment" : "Button on a recipe. Only its heart shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to favorites"
+          }
+        }
+      }
+    },
+    "all" : {
+      "comment" : "Button that shows every recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        }
+      }
+    },
+    "allergenFrom" : {
+      "comment" : "An allergen and the ingredients it’s in, such as “Milk: paneer and plain yogurt”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(allergen)@: %(ingredients)@"
+          }
+        }
+      }
+    },
+    "allergenNote" : {
+      "comment" : "Under a recipe’s allergens. FDA is the US Food and Drug Administration.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worked out from the ingredients listed here, for the nine major food allergens named by the FDA. Brands differ, and traces aren’t covered, so check the label on everything you use."
+          }
+        }
+      }
+    },
+    "allergens" : {
+      "comment" : "Heading on a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergens and diet"
+          }
+        }
+      }
+    },
+    "contains" : {
+      "comment" : "A recipe’s allergens, such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains %(list)@"
+          }
+        }
+      }
+    },
+    "cook" : {
+      "comment" : "Heading on a recipe, above the cooking steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cook"
+          }
+        }
+      }
+    },
+    "favorite" : {
+      "comment" : "What VoiceOver says for the heart on a recipe’s card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite"
+          }
+        }
+      }
+    },
+    "favorites" : {
+      "comment" : "Button that shows only favorite recipes. Also a heading in the saved copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites"
+          }
+        }
+      }
+    },
+    "food.animal" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "animal products"
+          }
+        }
+      }
+    },
+    "food.beef" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "beef"
+          }
+        }
+      }
+    },
+    "food.eggs" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eggs"
+          }
+        }
+      }
+    },
+    "food.fish" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fish"
+          }
+        }
+      }
+    },
+    "food.gluten" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gluten"
+          }
+        }
+      }
+    },
+    "food.meat" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "meat"
+          }
+        }
+      }
+    },
+    "food.milk" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "milk"
+          }
+        }
+      }
+    },
+    "food.peanuts" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "peanuts"
+          }
+        }
+      }
+    },
+    "food.pork" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pork"
+          }
+        }
+      }
+    },
+    "food.sesame" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sesame"
+          }
+        }
+      }
+    },
+    "food.shellfish" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "crustacean shellfish"
+          }
+        }
+      }
+    },
+    "food.soybeans" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "soybeans"
+          }
+        }
+      }
+    },
+    "food.treeNuts" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tree nuts"
+          }
+        }
+      }
+    },
+    "food.wheat" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wheat"
+          }
+        }
+      }
+    },
+    "hasBeef" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has beef"
+          }
+        }
+      }
+    },
+    "hasGluten" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has gluten"
+          }
+        }
+      }
+    },
+    "hasPork" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has pork"
+          }
+        }
+      }
+    },
+    "ingredients" : {
+      "comment" : "Heading on a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredients"
+          }
+        }
+      }
+    },
+    "keepCooking" : {
+      "comment" : "Button that goes back to a recipe someone is in the middle of.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep cooking"
+          }
+        }
+      }
+    },
+    "noAllergens" : {
+      "comment" : "For a recipe with none of the nine allergens in its ingredients.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No major allergens listed"
+          }
+        }
+      }
+    },
+    "noFavorites" : {
+      "comment" : "Shown instead of the favorites, if there are none.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No favorites yet"
+          }
+        }
+      }
+    },
+    "noFavoritesText" : {
+      "comment" : "Under “No favorites yet”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a recipe and tap the heart to keep it here."
+          }
+        }
+      }
+    },
+    "noGluten" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”. Not “gluten-free”, which has a legal meaning.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No gluten ingredients"
+          }
+        }
+      }
+    },
+    "prep" : {
+      "comment" : "Heading on a recipe, above the steps that come before cooking.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prep"
+          }
+        }
+      }
+    },
+    "removeFavorite" : {
+      "comment" : "Button on a recipe that’s a favorite. Only its filled heart shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from favorites"
+          }
+        }
+      }
+    },
+    "sample" : {
+      "comment" : "Mark on a made-up recipe’s card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample"
+          }
+        }
+      }
+    },
+    "sampleNote" : {
+      "comment" : "Note on a made-up recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a sample recipe, here to show how the app works. Nobody has tested it in a kitchen."
+          }
+        }
+      }
+    },
+    "serves" : {
+      "comment" : "For how many people a recipe is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serves %(count)lld"
+          }
+        }
+      }
+    },
+    "startCooking" : {
+      "comment" : "Button on a recipe that opens its steps as cards.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start cooking"
+          }
+        }
+      }
+    },
+    "timer" : {
+      "comment" : "A timer that belongs to a step, such as “Paneer, 8 min”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@, %(time)@"
+          }
+        }
+      }
+    },
+    "title" : {
+      "comment" : "Title of the first tab, and of its screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipes"
+          }
+        }
+      }
+    },
+    "vegan" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegan"
+          }
+        }
+      }
+    },
+    "vegetarian" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian"
+          }
+        }
+      }
+    },
+    "vegetarianWithEggs" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”. Many vegetarians don’t eat eggs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian with eggs"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

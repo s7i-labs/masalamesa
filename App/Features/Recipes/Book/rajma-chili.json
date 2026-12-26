@@ -1,0 +1,87 @@
+{
+  "id": "rajma-chili",
+  "title": "Rajma Chili",
+  "summary": "Kidney beans, cumin and smoky chipotle in one pot.",
+  "sample": true,
+  "look": "chile",
+  "serves": 6,
+  "minutes": 50,
+  "ingredients": [
+    {
+      "amount": "2 cans",
+      "name": "kidney beans",
+      "contains": []
+    },
+    {
+      "amount": "1 can",
+      "name": "crushed tomatoes",
+      "contains": []
+    },
+    {
+      "amount": "1",
+      "name": "large onion",
+      "contains": []
+    },
+    {
+      "amount": "4 cloves",
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "amount": "1 tbsp",
+      "name": "fresh ginger",
+      "contains": []
+    },
+    {
+      "amount": "1",
+      "name": "chipotle in adobo",
+      "contains": []
+    },
+    {
+      "amount": "2 tsp",
+      "name": "cumin seeds",
+      "contains": []
+    },
+    {
+      "amount": "2 tbsp",
+      "name": "neutral oil",
+      "contains": []
+    }
+  ],
+  "prep": [
+    {
+      "text": "Drain and rinse the beans."
+    },
+    {
+      "text": "Dice the onion."
+    },
+    {
+      "text": "Mince the garlic, ginger and chipotle."
+    }
+  ],
+  "cook": [
+    {
+      "text": "Warm the oil and let the cumin seeds sizzle."
+    },
+    {
+      "text": "Add the onion and cook until golden, stirring now and then.",
+      "timer": {
+        "name": "Onions",
+        "minutes": 10
+      }
+    },
+    {
+      "text": "Stir in the garlic, ginger and chipotle."
+    },
+    {
+      "text": "Add the tomatoes and beans, and simmer with the lid half on.",
+      "timer": {
+        "name": "Chili",
+        "minutes": 25
+      }
+    },
+    {
+      "text": "Taste for salt, and serve."
+    }
+  ]
+}

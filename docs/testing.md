@@ -27,7 +27,7 @@ and an `excludes` line for the real one under `OnMac` in project.yml.
 
 ## Preview scenes
 
-`kit/lane run -screen items` opens a scene with invented data. Each feature lists its own in `<Name>Preview.swift`.
+`kit/lane run -screen recipes` opens a scene with invented data. Each feature lists its own in `<Name>Preview.swift`.
 `-screen list` names them all. `App/Core/LaunchOptions.swift` has the other launch arguments.
 
 ## When saved data changes

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 440 956">
+  <rect class="d-page" width="440" height="956"/>
+  <rect class="d-accent" x="24" y="110" width="392" height="170" rx="24"/>
+  <rect class="d-text" x="28" y="312" width="290" height="26" rx="13"/>
+  <rect class="d-soft" x="28" y="358" width="340" height="12" rx="6"/>
+  <rect class="d-soft" x="28" y="420" width="250" height="12" rx="6"/>
+  <rect class="d-soft" x="28" y="456" width="300" height="12" rx="6"/>
+  <rect class="d-soft" x="28" y="492" width="220" height="12" rx="6"/>
+  <rect class="d-soft" x="28" y="560" width="280" height="12" rx="6"/>
+  <rect class="d-soft" x="28" y="596" width="200" height="12" rx="6"/>
+  <rect class="d-soft" x="28" y="632" width="310" height="12" rx="6"/>
+  <rect class="d-accent" x="24" y="850" width="392" height="56" rx="18"/>
+</svg>

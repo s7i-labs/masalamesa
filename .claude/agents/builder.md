@@ -15,8 +15,6 @@ You're done when:
 - the logic has unit tests, and `kit/lane e2e` passes if you changed something a journey taps;
 - the site, policy and App Store texts say what your feature does. Write the first draft yourself. The owner approves it.
 
-The first real feature replaces the example, Items. The top of `ItemsFeature.swift` lists everywhere it's mentioned.
-
 Never push, merge, upload or touch the App Store. Don't ask the owner anything: decide, and list the decision.
 
 Report in at most 20 lines: branch and commits; what people see; decisions; wording or saved data you changed; what you

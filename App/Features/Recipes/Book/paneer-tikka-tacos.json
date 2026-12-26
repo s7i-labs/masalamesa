@@ -1,0 +1,88 @@
+{
+  "id": "paneer-tikka-tacos",
+  "title": "Paneer Tikka Tacos",
+  "summary": "Smoky paneer in warm corn tortillas, with a quick lime slaw.",
+  "sample": true,
+  "look": "marigold",
+  "serves": 4,
+  "minutes": 45,
+  "ingredients": [
+    {
+      "amount": "12 oz",
+      "name": "paneer",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "1/2 cup",
+      "name": "plain yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "2 tsp",
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "amount": "1 tsp",
+      "name": "chile powder",
+      "contains": []
+    },
+    {
+      "amount": "2 cups",
+      "name": "shredded cabbage",
+      "contains": []
+    },
+    {
+      "amount": "2",
+      "name": "limes",
+      "contains": []
+    },
+    {
+      "amount": "12",
+      "name": "corn tortillas",
+      "contains": []
+    },
+    {
+      "amount": "1/2 cup",
+      "name": "cilantro leaves",
+      "contains": []
+    }
+  ],
+  "prep": [
+    {
+      "text": "Cut the paneer into bite-size cubes."
+    },
+    {
+      "text": "Shred the cabbage and chop the cilantro."
+    },
+    {
+      "text": "Stir the yogurt and spices together, and coat the paneer.",
+      "timer": {
+        "name": "Marinade",
+        "minutes": 15
+      }
+    },
+    {
+      "text": "Toss the cabbage with lime juice and salt."
+    }
+  ],
+  "cook": [
+    {
+      "text": "Spread the paneer on a tray and put it under a hot broiler.",
+      "timer": {
+        "name": "Paneer",
+        "minutes": 8
+      }
+    },
+    {
+      "text": "Warm the tortillas on a dry tawa or comal."
+    },
+    {
+      "text": "Fill the tortillas with paneer and slaw."
+    }
+  ]
+}

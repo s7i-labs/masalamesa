@@ -1,162 +1,162 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "add" : {
-      "comment" : "Button that opens a screen for a new item. Only its plus sign shows.",
+    "close" : {
+      "comment" : "Button that leaves the cards. Only its cross shows. Nothing is lost.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add an item"
+            "value" : "Close"
           }
         }
       }
     },
-    "coming" : {
-      "comment" : "Heading above items for today and later.",
+    "cookStep" : {
+      "comment" : "On a card with a cooking step.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coming up"
+            "value" : "Cook · %(done)lld of %(total)lld done"
           }
         }
       }
     },
-    "day" : {
-      "comment" : "Label of the date in the editor.",
+    "done" : {
+      "comment" : "Button for a step that’s done. Also a mark on a card that’s being swiped to the right.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Day"
+            "value" : "Done"
           }
         }
       }
     },
-    "editTitle" : {
-      "comment" : "Title of the editor for something already saved.",
+    "finish" : {
+      "comment" : "Button after the last card, which closes the recipe’s cards.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit item"
+            "value" : "Finish"
           }
         }
       }
     },
-    "emptyText" : {
-      "comment" : "Under “Nothing here yet”.",
+    "finished" : {
+      "comment" : "After the last card.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the plus sign to add your first one."
+            "value" : "Come to the table!"
           }
         }
       }
     },
-    "emptyTitle" : {
-      "comment" : "Shown when nothing was ever added.",
+    "finishedText" : {
+      "comment" : "Under “Come to the table!”.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing here yet"
+            "value" : "That was the last step. Timers that are still running will keep going."
           }
         }
       }
     },
-    "itemTitle" : {
-      "comment" : "Label and placeholder of the text field in the editor.",
+    "later" : {
+      "comment" : "Button that puts a prep step off. Also a mark on a card that’s being swiped to the left.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Title"
+            "value" : "Later"
           }
         }
       }
     },
-    "newTitle" : {
-      "comment" : "Title of the editor for something new.",
+    "prepStep" : {
+      "comment" : "On a card with a step that comes before cooking.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New item"
+            "value" : "Prep · %(done)lld of %(total)lld done"
           }
         }
       }
     },
-    "onlyPastText" : {
-      "comment" : "Under “Nothing coming up”.",
+    "swipeBoth" : {
+      "comment" : "At the bottom of a card.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Past items are hidden. You can show them in Settings."
+            "value" : "Swipe right when it’s done, or left for later."
           }
         }
       }
     },
-    "onlyPastTitle" : {
-      "comment" : "Shown when there are only past items and they are hidden.",
+    "swipeDone" : {
+      "comment" : "At the bottom of a card that can’t be put off.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing coming up"
+            "value" : "Swipe right when it’s done."
           }
         }
       }
     },
-    "past" : {
-      "comment" : "Heading above items for earlier days.",
+    "timerStarts" : {
+      "comment" : "Under the timer on a card.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Past"
-          }
-        }
-      }
-    },
-    "showPast" : {
-      "comment" : "Switch in Settings.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show past items"
+            "value" : "Starts by itself when this step is done."
           }
         }
       }
     },
     "title" : {
-      "comment" : "Title of the list, its tab, and a heading in the saved copy.",
+      "comment" : "Heading in the saved copy, above the recipes someone is in the middle of.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Items"
+            "value" : "Cooking now"
+          }
+        }
+      }
+    },
+    "undo" : {
+      "comment" : "Button that brings the last card back. Only its arrow shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
           }
         }
       }
     }
   },
-  "version" : "1.1"
+  "version" : "1.0"
 }

@@ -16,6 +16,9 @@ struct PaletteTests {
         ("danger on paperRaised", [Palette.danger, Palette.paperRaised]),
         ("onField on field", [Palette.onField, Palette.field]),
         ("onFieldSoft on field", [Palette.onFieldSoft, Palette.field]),
+        ("masa on chile", [Palette.masa, Palette.chile]),
+        ("masa on coriander", [Palette.masa, Palette.coriander]),
+        ("masa on indigo", [Palette.masa, Palette.indigo]),
         ("white on pickerTint", [ColorPair(light: 0xFFFFFF, dark: 0xFFFFFF), Palette.pickerTint]),
     ]
 

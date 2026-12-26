@@ -8,10 +8,12 @@ nonisolated enum AppEvent: Equatable {
     case saved
     case copyMade
     case deletedEverything
+    case timerStarted(minutes: Int)
+    case alarmsChanged(added: Int, removed: Int)
     case failed(Task, domain: String, code: Int)
 
     enum Task {
-        case openStore, save, export, deleteEverything
+        case openStore, save, export, deleteEverything, askForAlarms, setAlarm, removeAlarm, readRecipes
     }
 
     /// Leaves out the error's message, which can quote what was saved.

@@ -1,5 +1,9 @@
+import AudioToolbox
 import OSLog
 import SwiftUI
+#if !targetEnvironment(macCatalyst)
+    import AlarmKit
+#endif
 
 /// Everything outside the app that it reads or changes. No other file may name the system's own: `kit/rules` checks.
 /// Unit tests and screenshots use `World.isolated` instead, which touches nothing.
@@ -9,6 +13,11 @@ struct World {
     var settings: any KeyValueStorage
     /// Where the database is. Nil keeps it in memory.
     var storeFile: URL?
+    var alarms: any Alarms
+    /// Whether the screen stays on while nobody touches it.
+    var keepAwake: (Bool) -> Void
+    /// One short sound, for a timer that iOS may not ring for.
+    var chime: () -> Void
     var record: (AppEvent) -> Void
 
     /// The real one, for the app on a phone or in a simulator.
@@ -21,11 +30,81 @@ struct World {
                 calendar: { .autoupdatingCurrent },
                 settings: UserDefaults.standard,
                 storeFile: .applicationSupportDirectory.appending(path: "Saved.store"),
+                alarms: SystemAlarms(),
+                keepAwake: { UIApplication.shared.isIdleTimerDisabled = $0 },
+                chime: { AudioServicesPlayAlertSound(1005) },
                 record: EventLog.record
             )
         #endif
     }
 }
+
+/// The alarms iOS rings for the app, even when the phone is locked or another app is open.
+protocol Alarms: AnyObject {
+    var permission: AlarmPermission { get }
+    /// Shows iOS's question, which it asks only once.
+    func ask() async throws -> AlarmPermission
+    /// Those still to ring, and those ringing.
+    func all() throws -> Set<UUID>
+    func set(_ id: UUID, name: String, end: Date) async throws
+    /// Also silences it.
+    func remove(_ id: UUID) throws
+}
+
+nonisolated enum AlarmPermission {
+    case notAsked, allowed, refused
+}
+
+#if !targetEnvironment(macCatalyst)
+    final class SystemAlarms: Alarms {
+        private nonisolated struct NoMetadata: AlarmMetadata {}
+
+        /// Apple hasn't marked it as safe to share, though it's one for the whole app.
+        private nonisolated(unsafe) let manager = AlarmManager.shared
+
+        var permission: AlarmPermission {
+            AlarmPermission(manager.authorizationState)
+        }
+
+        func ask() async throws -> AlarmPermission {
+            try await AlarmPermission(manager.requestAuthorization())
+        }
+
+        func all() throws -> Set<UUID> {
+            try Set(manager.alarms.map(\.id))
+        }
+
+        /// At a fixed time, not as AlarmKit's own countdown: that one needs a widget for the Lock Screen.
+        func set(_ id: UUID, name: String, end: Date) async throws {
+            let alert = if #available(iOS 26.1, *) {
+                AlarmPresentation.Alert(title: "\(name)")
+            } else {
+                AlarmPresentation.Alert(title: "\(name)", stopButton: AlarmButton(
+                    text: .Timers.stop, textColor: .white, systemImageName: "stop.fill"
+                ))
+            }
+            let attributes = AlarmAttributes<NoMetadata>(
+                presentation: AlarmPresentation(alert: alert), tintColor: .marigold
+            )
+            _ = try await manager.schedule(id: id, configuration: .alarm(schedule: .fixed(end), attributes: attributes))
+        }
+
+        func remove(_ id: UUID) throws {
+            let isRinging = try manager.alarms.contains { $0.id == id && $0.state == .alerting }
+            if isRinging { try manager.stop(id: id) } else { try manager.cancel(id: id) }
+        }
+    }
+
+    private extension AlarmPermission {
+        nonisolated init(_ state: AlarmManager.AuthorizationState) {
+            self = switch state {
+            case .authorized: .allowed
+            case .denied: .refused
+            default: .notAsked
+            }
+        }
+    }
+#endif
 
 extension UserDefaults: KeyValueStorage {
     var allKeys: [String] {

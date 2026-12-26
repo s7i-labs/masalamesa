@@ -16,8 +16,40 @@
                 calendar: { [calendar] in calendar },
                 settings: InMemoryStorage(),
                 storeFile: storeFile,
+                alarms: PretendAlarms(),
+                keepAwake: { _ in },
+                chime: {},
                 record: record
             )
+        }
+    }
+
+    /// Rings for nobody. Tests read what's set.
+    final class PretendAlarms: Alarms {
+        var permission = AlarmPermission.notAsked
+        /// What the person says when they're asked.
+        var answer = AlarmPermission.allowed
+        var timesAsked = 0
+        var ringing: [UUID: Date] = [:]
+        var failure: (any Error)?
+
+        func ask() async throws -> AlarmPermission {
+            timesAsked += 1
+            permission = answer
+            return answer
+        }
+
+        func all() throws -> Set<UUID> {
+            Set(ringing.keys)
+        }
+
+        func set(_ id: UUID, name _: String, end: Date) async throws {
+            if let failure { throw failure }
+            ringing[id] = end
+        }
+
+        func remove(_ id: UUID) throws {
+            ringing[id] = nil
         }
     }
 

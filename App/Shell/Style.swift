@@ -55,6 +55,35 @@ extension ShapeStyle where Self == Color {
     static var danger: Color {
         Color(Palette.danger)
     }
+
+    static var chile: Color {
+        Color(Palette.chile)
+    }
+
+    static var coriander: Color {
+        Color(Palette.coriander)
+    }
+
+    static var marigold: Color {
+        Color(Palette.marigold)
+    }
+
+    static var saffron: Color {
+        Color(Palette.saffron)
+    }
+
+    static var stone: Color {
+        Color(Palette.stone)
+    }
+
+    static var masa: Color {
+        Color(Palette.masa)
+    }
+
+    /// Not `indigo`, which is iOS's own.
+    static var deepIndigo: Color {
+        Color(Palette.indigo)
+    }
 }
 
 extension SavedSettings {
@@ -126,5 +155,42 @@ struct Placeholder: View {
         } description: {
             Text(text).foregroundStyle(.inkSoft)
         }
+    }
+}
+
+/// The one thing most people came to the screen to do.
+struct MainButtonStyle: ButtonStyle {
+    var fill = Color.chile
+    @Environment(\.dynamicTypeSize) private var size
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.masa)
+            .padding(.horizontal, size.isAccessibilitySize ? 8 : 20)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(fill, in: .rect(cornerRadius: 18))
+            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(.saffron, lineWidth: 1.5) }
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .contentShape(.rect)
+    }
+}
+
+/// Anything else there is to do beside it.
+struct QuietButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.accent)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(minWidth: 44, minHeight: 44)
+            .background(.paperRaised, in: .rect(cornerRadius: 14))
+            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(.hairline) }
+            .opacity(configuration.isPressed ? 0.7 : 1)
+            .contentShape(.rect)
     }
 }

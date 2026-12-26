@@ -1,11 +1,18 @@
-FILL IN: one or two sentences. What it's for, and what someone sees when they open it.
+Masala Mesa is a recipe app for families who cook Indian, Mexican and American food together. Open it, pick a recipe, and swipe through it card by card.
+
+FILL IN: the app still has only sample recipes. Replace them (docs/recipes.md), then say here what's in it.
 
 WHAT IT DOES
-• Add something with a title and a date
-• See what's coming first, and look back at what's past
-FILL IN: one line for each feature, most useful first. Mark the ones that wait for a feature.
+• Swipe through the prep: right when a step is done, left to do it later
+• Timers start by themselves when you finish the step that needs one
+• Run several timers at once, each with its own name
+• With your permission, timers ring even when your device is locked
+• See the nine major food allergens the FDA names, and which ingredients they're in
+• See what's vegetarian or vegan
+• Keep your favorites one tap away
+• Works without a connection, on iPhone and iPad
 
 PRIVATE BY DESIGN
 • No account, ads, analytics or tracking
-• We can't see what you enter. It leaves your iPhone only if you send it or back it up.
-• Save a copy of everything, or delete it all, whenever you like
+• We can't see your favorites or timers. They leave your device only if you save a copy or back it up.
+• Save a copy of what's saved, or delete it all, whenever you like
