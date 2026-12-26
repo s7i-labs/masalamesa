@@ -17,6 +17,11 @@ class Journey: XCTestCase {
         app.launch()
     }
 
+    /// One of the app's tabs. An iPad has them at the top, and doesn't call that a tab bar.
+    func tab(_ name: String) -> XCUIElement {
+        app.buttons[name].firstMatch
+    }
+
     /// Waits rather than sleeps. A failure prints what was on screen.
     func find(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         // Looks first, because waiting takes a second even for what's already there.

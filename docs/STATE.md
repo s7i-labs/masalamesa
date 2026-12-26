@@ -3,6 +3,7 @@
 ## The owner decided
 Newest first: the date, their words, and what it replaces. The day-one answers are in app.toml under [decisions].
 
+- 26 December 2026: "just get private testflight running", with a second internal tester.
 - 26 December 2026: "It's okay to have annotations like is my meat ready, and open a modal with temperature". A button on
   the card after the cooking. It replaces the temperatures inside the steps.
 - 26 December 2026: "Remove these patronizing screens. We're a recipe app". No cards about washing hands or checking with a
@@ -26,7 +27,8 @@ Newest first: the date, their words, and what it replaces. The day-one answers a
 - 25 December 2026: "Let's get started on Masala Mesa", with the ID dev.s7i.masalamesa.
 
 ## Now
-- 25 December 2026: made from the app kit. Nothing is on GitHub, at Apple or on the website yet: `kit/doctor` lists what's next.
+- 26 December 2026: the app is in App Store Connect, with an internal group and two testers. No build yet. Nothing is on
+  GitHub or on the website yet: `kit/doctor` lists what's next.
 
 - The first round is built: recipes, swiping, timers, favorites, on iPhone and iPad.
 
@@ -39,3 +41,4 @@ Newest first: the date, their words, and what it replaces. The day-one answers a
   now, with a test. The simulator (iOS 27.2) can't show Apple's question, so ringing is unproven until a real iPhone does.
 - 26 December 2026: cards list their amounts. The accessibility check failed now and then on the recipe list: text showed
   between the timer bar and the tab bar (fixed), and the check couldn't name rows below the edge (contrast is now checked first).
+- 26 December 2026: looked at on iPad, and the journeys work there too: they looked for the tabs where an iPhone has them.

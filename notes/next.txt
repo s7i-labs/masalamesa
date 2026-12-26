@@ -1,4 +1,8 @@
-FILL IN: what's new in this build, in a line or two.
+The first build of Masala Mesa: Indian-Mexican home cooking. Pick a recipe and swipe through it, card by card. Timers start themselves. The six recipes are samples that nobody has cooked yet.
 
 Please try:
-FILL IN: one thing to do for each risk, such as "Add something, close the app, and see that it's still there."
+- Cook Masala Mac and Cheese. Swipe the macaroni card away as done, and allow alarms when iOS asks. Lock the phone: does it ring after 7 minutes? The simulator can't show this, so it matters most.
+- Swipe left to put a prep step off, and see that it comes back before the cooking.
+- Open the Chicken Tikka Quesadillas, go to the step after the chicken, and tap "Is the meat ready?".
+- Turn the phone sideways while cooking, and try your usual text size.
+- Close the app halfway through a recipe, and see that it's still there.

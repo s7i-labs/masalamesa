@@ -23,7 +23,7 @@ final class CookingJourneyTests: Journey {
         if allow.waitForExistence(timeout: 10) { allow.tap() }
         _ = find(app.buttons["Cancel Macaroni"])
         app.buttons["Close"].tap()
-        find(app.tabBars.buttons["Timers"]).tap()
+        find(tab("Timers")).tap()
         _ = find(app.buttons["Cancel Macaroni"])
 
         launch()
@@ -35,10 +35,10 @@ final class CookingJourneyTests: Journey {
         XCTAssertTrue(app.buttons["Cancel Macaroni"].waitForNonExistence(timeout: 5))
         app.buttons["Close"].tap()
 
-        find(app.tabBars.buttons["Settings"]).tap()
+        find(tab("Settings")).tap()
         find(app.buttons["Delete all data"]).tap()
         find(app.alerts.buttons["Delete"]).tap()
-        app.tabBars.buttons["Recipes"].tap()
+        tab("Recipes").tap()
         find(app.buttons["Favorites"]).tap()
         _ = find(app.staticTexts["No favorites yet"])
     }
