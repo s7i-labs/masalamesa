@@ -3,6 +3,8 @@
 ## The owner decided
 Newest first: the date, their words, and what it replaces. The day-one answers are in app.toml under [decisions].
 
+- 26 December 2026: "Update to newer logo", with a molcajete on fire, on cream. It's the icon and on the website, and replaces
+  the seal. Only the grain of the paper behind it was evened out.
 - 26 December 2026: "just get private testflight running", with a second internal tester.
 - 26 December 2026: "It's okay to have annotations like is my meat ready, and open a modal with temperature". A button on
   the card after the cooking. It replaces the temperatures inside the steps.
