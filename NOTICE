@@ -1,0 +1,23 @@
+Masala Mesa
+Copyright 2026 S7I Labs LLC
+
+Three kinds of things are in here, each with its own terms.
+
+The code
+  Licensed under the Apache License, Version 2.0. See LICENSE.
+  That's everything not named below.
+
+The recipes
+  The files in App/Features/Recipes/Book, by S7I Labs LLC and the people who
+  sent them, are licensed under the Creative Commons Attribution 4.0
+  International License. See LICENSE-recipes.
+
+The name and the artwork
+  Not licensed. The name Masala Mesa, its icon and logo, and Sherito the
+  tiger stand for this app. All rights are reserved in:
+    App/AppIcon.icon
+    App/Shell/Pictures.xcassets
+    site/og.svg, site/public/icon.svg, site/public/og.png,
+    site/public/apple-touch-icon.png, site/public/screens
+  You may build and run the app with them to work on it. If you publish a
+  version of your own, give it another name and other pictures.

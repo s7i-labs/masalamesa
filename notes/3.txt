@@ -1,0 +1,7 @@
+You can always read ahead now, and it no longer starts timers for steps you haven't cooked. The timers on the Lock Screen and in the Dynamic Island have a new look, with the time they're done. The recipes are still samples that nobody has cooked.
+
+Please try:
+- In Masala Mac and Cheese, start the macaroni, then tap Next all the way to the end. The screen should say you're looking ahead, and the bake's timer should not start. "Go to step 7" takes you back.
+- Cancel the macaroni's timer as if it were done early, and go on. Now the bake's timer should start.
+- Lock the phone with two timers running. Can you read the name, the time left and the time it's done, from where you'd stand in the kitchen?
+- Leave one timer to finish on a locked phone. Does it ring? Our tests can't show this, so it matters most.

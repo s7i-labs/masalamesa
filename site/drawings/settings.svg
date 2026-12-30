@@ -1,0 +1,13 @@
+<svg viewBox="0 0 440 956">
+  <rect class="d-page" width="440" height="956"/>
+  <rect class="d-text" x="28" y="104" width="148" height="26" rx="13"/>
+  <g class="d-card">
+    <rect x="24" y="176" width="392" height="268" rx="20"/>
+    <rect x="24" y="468" width="392" height="84" rx="20"/>
+  </g>
+  <path class="d-page" d="M172 212h64l32 32v88a12 12 0 0 1-12 12h-84a12 12 0 0 1-12-12V224a12 12 0 0 1 12-12z"/>
+  <path class="d-arrow" d="M214 312v-52M192 280l22-22 22 22"/>
+  <rect class="d-text" x="130" y="372" width="168" height="14" rx="7"/>
+  <rect class="d-soft" x="106" y="402" width="216" height="10" rx="5"/>
+  <rect class="d-danger" x="140" y="503" width="150" height="14" rx="7"/>
+</svg>

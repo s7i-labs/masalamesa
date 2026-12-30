@@ -1,0 +1,8 @@
+You can make half of a recipe or double it, tick off ingredients as you get them out, and add a minute or cancel a timer from the Lock Screen and the Dynamic Island. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Start a 2-minute timer in Timers and lock the phone. Tap +1 min on the Lock Screen, then leave it. Does it ring at the new time? Our tests can't show this, so it matters most.
+- Start another timer, swipe the app away, and tap Cancel on the Lock Screen or in the Dynamic Island. The timer should be gone there, and in the app.
+- Open Masala Mac and Cheese and tap 1/2×, then 2×. Do the amounts make sense, in the list and in the steps while you cook?
+- Tick off a few ingredients, start cooking, close it and come back. The ticks should still be there, and gone once you finish the recipe.
+- If you had favorites or were halfway through a recipe in the last build, are they still there?

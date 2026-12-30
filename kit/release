@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Sends this commit to TestFlight. Without --go it only says what it would do, and asks Apple nothing but questions.
+
+    kit/release                  every check, and the plan
+    kit/release --go             archive, upload, wait until Apple is done with it, add the notes, check the group
+    kit/release --go --finish 12    build 12 is uploaded already: wait, add the notes, check the group
+    --hours 3                    how long to wait for Apple. One upload takes 2 to 20 minutes, many close together take hours
+
+It starts only from a clean commit that `kit/lane check` passed, with notes for testers in notes/next.txt, the website
+published, the Mac unlocked and no other upload being processed. The build number is Apple's highest plus one.
+Afterwards the notes are in notes/<number>.txt and docs/STATE.md has a line. Commit the notes: git ignores STATE.md.
+Exit 75 means Apple is still busy. Don't upload again: run --go --finish.
+"""
+import argparse
+import re
+import shutil
+import time
+from pathlib import Path
+
+import apple
+import config
+import marked
+import turns
+
+XCODEBUILD = "/usr/bin/xcodebuild"
+POLL = 60  # seconds between questions to Apple
+BUSY = {"PROCESSING", "UPLOADING"}
+# What Xcode says when it can't reach the signing account. It exits 70 for these and for much else.
+SIGNED_OUT = ("User interaction is not allowed", "Failed to Use Accounts", "Cloud signing permission error", "No signing certificate")
+
+
+def checked(root, commit, name="checked"):
+    """kit/lane writes the commit that passed: `checked` for check, `journeys` for e2e. Notes and docs may have changed since."""
+    stamp = root / "build" / name
+    passed = stamp.read_text().split()[:1] if stamp.exists() else []
+    if not passed: return False
+    if passed[0] == commit: return True
+    code, _, _ = apple.run("git", "-C", root, "diff", "--quiet", passed[0], commit, "--", ".", ":!docs", ":!notes")
+    return code == 0
+
+
+def notes(root):
+    path = root / "notes/next.txt"
+    text = path.read_text().strip() if path.exists() else ""
+    if not text: return None, "notes/next.txt is empty. Write what's new, then \"Please try\" and one thing to do for each risk"
+    if marked.to_fill(text, "notes"): return None, "notes/next.txt still has places to fill in"
+    if len(text) > 4000: return None, f"notes/next.txt has {len(text)} characters, and Apple takes 4000"
+    return text, None
+
+
+def refusals(app, asc):
+    """Every reason not to start, each with its fix, and the next build number."""
+    root = app["root"]
+    commit = apple.git(root, "rev-parse", "HEAD")
+    problems = []
+    if apple.git(root, "status", "--porcelain"): problems.append("There are changes that aren't committed. Commit them, or put them aside")
+    if not checked(root, commit): problems.append(f"kit/lane check hasn't passed on {commit[:9]}. Run it")
+    if not checked(root, commit, "journeys"): problems.append(f"kit/lane e2e hasn't passed on {commit[:9]}. Run it")
+    if not apple.run("git", "-C", root, "remote", "get-url", "origin")[0] and apple.run("git", "-C", root, "merge-base", "--is-ancestor", commit, "origin/main")[0]:
+        problems.append("This commit isn't on origin/main, so nobody else has what testers would get. Merge and push it first")
+    problem = notes(root)[1]
+    if problem: problems.append(problem)
+    if apple.locked(): problems.append(apple.UNLOCK)
+
+    builds, uploads = asc.builds(), asc.uploads()
+    busy = sorted({item["number"] for item in uploads if item["state"] in BUSY} | {item["number"] for item in builds if item["state"] == "PROCESSING"})
+    if busy: problems.append(f"Apple is still processing build {', '.join(map(str, busy))}. Another upload would slow both down. Run kit/release --go --finish {busy[-1]}")
+    following = max([item["number"] for item in builds + uploads], default=0) + 1
+
+    site = apple.command("site")
+    wrong, _ = site.check(app)
+    if wrong: problems.append(f"The website has {len(wrong)} things to fix. Run kit/site check")
+    wanted = (root / "build/site/version.txt").read_text().strip()
+    live = apple.published(app["domain"], wanted)
+    if live != wanted:
+        if live or builds: problems.append(f"https://{app['domain']} isn't this commit's website and policy. Push to main, wait for Cloudflare, then try again")
+        else: print("  note: the website isn't online yet. This is the first build, so it may go ahead of it")
+    return problems, following, commit
+
+
+def export_options(app, path):
+    path.unlink(missing_ok=True)
+    values = [("method", "-string", "app-store-connect"), ("destination", "-string", "upload"), ("teamID", "-string", app["team_id"]),
+              ("signingStyle", "-string", "automatic"), ("manageAppVersionAndBuildNumber", "-bool", "NO")]
+    commands = [["-create", "xml1", path]] + [["-insert", name, kind, value, path] for name, kind, value in values]
+    for command in commands:
+        code, out, error = apple.run("plutil", *command)
+        if code: raise apple.Stop(f"plutil: {(error or out).strip()}", 2)
+
+
+def why(text):
+    """What went wrong in Xcode's log. "Your session has expired" is in the log of every good upload too, so it's left out."""
+    lines = [line.strip() for line in text.splitlines()]
+    found = [f"{line} {after}".strip() for line, after in zip(lines, lines[1:] + [""]) if re.match(r"(\S+: )?(fatal )?error: ", line)]
+    found = [line for line in found if "session has expired" not in line]
+    return list(dict.fromkeys(line[:300] for line in found))[:5] or ["Xcode didn't say why"]
+
+
+def upload(app, commit, following):
+    root, work = app["root"], app["root"] / "build/release"
+    copy, archive = work / "copy", work / f"{following}.xcarchive"
+    shutil.rmtree(copy, ignore_errors=True)
+    copy.mkdir(parents=True)
+    apple.git(root, "archive", "-o", work / "copy.tar", commit)
+    if apple.run("tar", "-xf", work / "copy.tar", "-C", copy)[0]: raise apple.Stop("couldn't unpack the clean copy", 2)
+    (work / "copy.tar").unlink()
+
+    def step(name, *command):
+        log = work / f"{following}-{name}.log"
+        return config.run(command, log, timeout=3600, saying=name, cwd=copy, started=turns.started), log, log.read_text(errors="replace")
+
+    code, log, _ = step("project", "xcodegen", "generate")
+    if code: raise apple.Stop(f"xcodegen failed: {log}", 2)
+    try: turn, _ = turns.take("turn to build", [turns.XCODE], {"worktree": str(root), "mode": "release"}, time.monotonic() + 3600)
+    except turns.Ended as ended: raise apple.Stop(f"{ended}. Nothing was sent", ended.code)
+    try: code, log, text = step("archive", XCODEBUILD, "archive", "-project", f"{app['module']}.xcodeproj", "-scheme", "App",
+                                "-configuration", "Release", "-destination", "generic/platform=iOS", "-derivedDataPath", work / "derived",
+                                "-archivePath", archive, "-jobs", "5", "-allowProvisioningUpdates", f"CURRENT_PROJECT_VERSION={following}")
+    finally: turn.free()
+    if code or not archive.exists():
+        raise apple.Stop("\n  ".join([f"it didn't archive, and nothing was sent. The log: {log}", *why(text)]), 75 if code == 75 else 1)
+    if apple.locked(): raise apple.Stop(f"{apple.UNLOCK} Nothing was sent.")
+
+    export_options(app, work / "export.plist")
+    code, log, text = step("upload", XCODEBUILD, "-exportArchive", "-archivePath", archive, "-exportPath", work / "export",
+                           "-exportOptionsPlist", work / "export.plist", "-allowProvisioningUpdates")
+    # The exit code has been wrong both ways, so only Apple's own words count.
+    if "Upload succeeded" in text:
+        shutil.rmtree(archive, ignore_errors=True)
+        return
+    if any(sign in text for sign in SIGNED_OUT):
+        raise apple.Stop(f"Xcode couldn't use the team's account, and nothing was sent.\n  {apple.UNLOCK}\n"
+                         f"  If it isn't locked: Xcode, Settings, Accounts, and sign in to team {app['team_id']} again. Don't make a new certificate.")
+    raise apple.Stop("\n  ".join([f'Xcode never said "Upload succeeded" (exit {code}). The log: {log}', *why(text),
+                                 "Run kit/release again before another try: it shows whether Apple got something."]))
+
+
+def wait(asc, wanted, hours):
+    """Until Apple has processed it. A question that fails is asked again."""
+    end, said = time.monotonic() + hours * 3600, time.monotonic()
+    while True:
+        try:
+            build = next((item for item in asc.builds() if item["number"] == wanted), None)
+            sent = next((item for item in asc.uploads() if item["number"] == wanted), None)
+        except apple.Stop as problem:
+            print(f"  asking again: {str(problem).splitlines()[0]}", flush=True)
+            build = sent = None
+        if build and build["state"] == "VALID": return build["id"]
+        if (build and build["state"] in ("FAILED", "INVALID")) or (sent and sent["state"] == "FAILED"):
+            raise apple.Stop(f"Apple refused build {wanted}. It emails the reason to the account holder, and App Store Connect shows it under TestFlight")
+        if time.monotonic() >= end:
+            raise apple.Stop(f"Apple hasn't finished build {wanted} after {hours:g} hours. Don't upload again. Run kit/release --go --finish {wanted}", 75)
+        if time.monotonic() - said > 600:
+            print("  Apple is still processing it", flush=True)
+            said = time.monotonic()
+        time.sleep(POLL)
+
+
+def finish(app, asc, wanted, hours):
+    root = app["root"]
+    if (root / f"notes/{wanted}.txt").exists(): raise apple.Stop(f"build {wanted} has its notes already, in notes/{wanted}.txt")
+    text, problem = notes(root)
+    if problem: raise apple.Stop(problem)
+    build = wait(asc, wanted, hours)
+    there = asc.read("builds", "test-notes", "list", "--build-id", build)["data"]
+    asc.change("builds", "test-notes", "update" if there else "create", "--build-id", build, "--locale", "en-US", "--whats-new", text)
+    groups = [item for item in asc.read("testflight", "groups", "list", "--app", asc.app(), "--paginate")["data"] if item["attributes"]["isInternalGroup"]]
+    if not groups:
+        raise apple.Stop(f"build {wanted} is ready, but there's no internal group, so nobody has it. Once: env -u ASC_READ_ONLY asc --profile {app['asc_profile']} "
+                         f"testflight groups create --app {asc.app()} --name Internal --internal --access-all-builds")
+    for turn in range(10):  # it joins the group a little after it's ready
+        having = [group["attributes"]["name"] for group in groups
+                  if wanted in [apple.number(item["attributes"]["version"]) for item in
+                                asc.read("testflight", "groups", "builds", "list", "--group-id", group["id"], "--paginate")["data"]]]
+        if having: break
+        time.sleep(min(POLL, 30))
+    else: raise apple.Stop(f"build {wanted} is ready, but it isn't in the internal group. Check the group's access to all builds in App Store Connect")
+    (root / "notes/next.txt").rename(root / f"notes/{wanted}.txt")
+    apple.log(root, f"Build {wanted} is with testers ({', '.join(having)}), notes added.")
+    return f"build {wanted} is with {', '.join(having)}. Commit notes/"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--go", action="store_true")
+    parser.add_argument("--finish", type=int, metavar="BUILD")
+    parser.add_argument("--hours", type=float, default=3)
+    options = parser.parse_args()
+    config.dev_shell("asc", "xcodegen")
+    app = config.load()
+
+    def work():
+        asc = apple.Asc(app, go=options.go)
+        if options.finish and options.go: return finish(app, asc, options.finish, options.hours)
+        if options.finish:
+            state = next((item["state"] for item in asc.builds() if item["number"] == options.finish), "not listed yet")
+            return f"build {options.finish} is {state}. Add --go to wait for it, add its notes and check the group"
+        problems, following, commit = refusals(app, asc)
+        waiting = marked.building(app["features"])
+        if waiting: print(f"  still being built, and left out: {', '.join(waiting)}")
+        for problem in problems: print(f"  {problem}.")
+        if problems: raise apple.Stop(f"{len(problems)} to fix first")
+        version = apple.marketing_version(app["root"])
+        print(f"  {app['name']} {version}, build {following}, from {commit[:9]}, signed by team {app['team_id']}, to the internal testers")
+        if not options.go: return "nothing was sent. Add --go to do it"
+        upload(app, commit, following)
+        apple.log(app["root"], f"Uploaded build {following} of {version} ({commit[:9]}) to TestFlight.")
+        print("  uploaded. Waiting for Apple", flush=True)
+        return finish(app, asc, following, options.hours)
+
+    apple.main(work, "release")
+
+
+if __name__ == "__main__":
+    main()

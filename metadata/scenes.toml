@@ -1,0 +1,41 @@
+# The App Store pictures, in the order people see them. The first three show in search results. Apple takes 10 at most.
+# `kit/store shots` starts each one from a fresh install, and leaves out a scene while its feature is being built.
+large = "iPhone 18 Pro Max"       # 1320 x 2868. Apple scales these down for older iPhones
+medium = "iPhone 18 Pro"          # 1206 x 2622
+appearance = "light"
+
+[[scene]]
+name = "recipes"
+caption = "Indian, Mexican and a bit of both"
+arguments = "-screen recipes"
+site = true
+
+[[scene]]
+name = "cooking"
+caption = "One step at a time"
+arguments = "-screen cooking"
+site = true
+
+[[scene]]
+name = "cooking-timer"
+caption = "Timers start themselves"
+arguments = "-screen cooking-timer"
+site = true
+
+[[scene]]
+name = "recipe"
+caption = "See what's in it before you cook"
+arguments = "-screen recipe"
+site = true
+
+[[scene]]
+name = "settings"
+caption = "Keep a copy, or delete it all"
+arguments = "-screen settings"
+site = true
+
+# [[scene]]
+# name = "timer"
+# caption = "Time it with one tap"
+# arguments = "-screen timer"
+# feature = "timer"               # waits until app.toml says timer = "ready"

@@ -1,0 +1,88 @@
+{
+  "id": "mango-lassi-paletas",
+  "title": "Mango Lassi Paletas",
+  "summary": "Frozen mango and yogurt with cardamom and pistachios.",
+  "sample": true,
+  "look": "coriander",
+  "serves": 8,
+  "minutes": 375,
+  "ingredients": [
+    {
+      "amount": "2 cups",
+      "name": "ripe mango",
+      "contains": []
+    },
+    {
+      "amount": "1 1/2 cups",
+      "name": "plain yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "3 tbsp",
+      "name": "honey",
+      "contains": [
+        "animal"
+      ]
+    },
+    {
+      "amount": "1/2 tsp",
+      "name": "ground cardamom",
+      "contains": []
+    },
+    {
+      "amount": "1/4 cup",
+      "name": "pistachios",
+      "contains": [
+        "treeNuts"
+      ]
+    }
+  ],
+  "prep": [
+    {
+      "text": "Chop the pistachios.",
+      "uses": [
+        "pistachios"
+      ]
+    },
+    {
+      "text": "Peel and cube the mango.",
+      "uses": [
+        "ripe mango"
+      ]
+    }
+  ],
+  "cook": [
+    {
+      "text": "Blend the mango, yogurt, honey and cardamom until smooth.",
+      "uses": [
+        "ripe mango",
+        "plain yogurt",
+        "honey",
+        "ground cardamom"
+      ]
+    },
+    {
+      "text": "Stir in the pistachios and pour into molds.",
+      "uses": [
+        "pistachios"
+      ]
+    },
+    {
+      "text": "Put the molds in the freezer.",
+      "uses": [],
+      "timer": {
+        "name": "Paletas",
+        "minutes": 360
+      }
+    },
+    {
+      "text": "Dip each mold in warm water to loosen it.",
+      "uses": [],
+      "after": [
+        "Paletas"
+      ]
+    }
+  ]
+}

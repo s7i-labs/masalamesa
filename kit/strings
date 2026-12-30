@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Edits String Catalogs in our format, so nobody rewrites one by hand.
+
+    kit/strings add timer.start "Start" --comment "Button on the timer screen" --table Timer
+    kit/strings add timer.count "%(count)lld laps" --one "%(count)lld lap" --comment "Under the timer" --table Timer
+    kit/strings set timer.start "Go" --table Timer        new text, a new comment, or both
+    kit/strings remove timer.start --table Timer
+    kit/strings check [--fix]                             every catalog: format, comments, state. --fix sorts and formats
+
+A table is a catalog's file name. --table can be left out when there is only one. `add` makes App/Features/Timer/Timer.xcstrings
+if the folder is there and the catalog isn't. --lang fr edits a translation.
+Format: sorted keys, two spaces, " : ", extractionState manual, and a comment for whoever translates it.
+"""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+from config import CANNOT, FAILED, OK, catalog, load, read_json, stop
+
+
+def catalogs(root):
+    found = []
+    for folder, inside, files in os.walk(root):
+        inside[:] = sorted(d for d in inside if d not in ("build", "node_modules", "kit") and not d.startswith("."))
+        found += [Path(folder) / f for f in sorted(files) if f.endswith(".xcstrings")]
+    return found
+
+
+def unit(text):
+    return {"stringUnit": {"state": "translated", "value": text}}
+
+
+def wording(text, one=None):
+    return {"variations": {"plural": {"one": unit(one), "other": unit(text)}}} if one is not None else unit(text)
+
+
+def add(data, key, text, comment, one=None, lang=None):
+    if key in data["strings"]: raise ValueError(f"{key} is already there. Use `set`")
+    if not (comment or "").strip(): raise ValueError("--comment is needed: say where it's shown, for whoever translates it")
+    if not text: raise ValueError("the text is empty")
+    data["strings"][key] = {"comment": comment.strip(), "extractionState": "manual", "localizations": {lang or data["sourceLanguage"]: wording(text, one)}}
+
+
+def change(data, key, text=None, comment=None, one=None, lang=None):
+    entry = data["strings"].get(key)
+    if entry is None: raise ValueError(f"there is no {key}. Use `add`")
+    if text is None and comment is None: raise ValueError("give a new text, a new --comment, or both")
+    if comment is not None and not comment.strip(): raise ValueError("the comment is empty")
+    if one is not None and not text: raise ValueError("--one needs the text for other numbers too")
+    lang = lang or data["sourceLanguage"]
+    if text is not None:
+        old = entry.setdefault("localizations", {}).get(lang, {})
+        # Plain text over a plural would quietly lose "1 lap".
+        if "variations" in old and one is None: raise ValueError(f"{key} has other forms, such as a plural. Give --one too, or edit the file")
+        if not text: raise ValueError("the text is empty")
+        entry["localizations"][lang] = wording(text, one)
+    if comment is not None: entry["comment"] = comment.strip()
+
+
+def remove(data, key):
+    if key not in data["strings"]: raise ValueError(f"there is no {key}")
+    del data["strings"][key]
+
+
+def problems(text):
+    """What is wrong with a catalog, as a list, and its text in our format."""
+    try: data = read_json(text)
+    except ValueError as problem: return [f"not readable: {problem}. Mend it by hand, or finish the merge"], None
+    found, tidy = [], catalog(data)
+    for key, entry in data.get("strings", {}).items():
+        if not entry.get("comment", "").strip(): found.append(f'"{key}" has no comment. Fix: kit/strings set "{key}" --comment "where it\'s shown"')
+        if entry.get("extractionState") != "manual" and entry.get("shouldTranslate") is not False:
+            found.append(f'"{key}" isn\'t manual: Xcode took it from the code. Give it a key of its own and use the generated name')
+    if text.rstrip("\n") != tidy: found.append("isn't in our format (an editor may have rewritten it). Fix: kit/strings check --fix")
+    return found, tidy
+
+
+def check(root, fix):
+    bad, files = 0, catalogs(root)
+    for path in files:
+        text = path.read_text(encoding="utf-8"); found, tidy = problems(text)
+        if fix and tidy is not None and text.rstrip("\n") != tidy:
+            path.write_text(tidy + "\n" * text.endswith("\n"), encoding="utf-8"); found, _ = problems(tidy)
+        for problem in found: print(f"{path.relative_to(root)}: {problem}")
+        bad += len(found)
+    print(f"strings: {len(files)} catalog{'s' * (len(files) != 1)}, " + (f"{bad} problem{'s' * (bad != 1)}" if bad else "fine"))
+    return FAILED if bad else OK
+
+
+def pick(root, table, adding):
+    files = catalogs(root)
+    found = [f for f in files if table is None or f.stem == table]
+    if len(found) == 1: return found[0]
+    names = ", ".join(sorted({f.stem for f in files})) or "none"
+    if table is None: stop(f"which catalog? Add --table with one of: {names}")
+    if found: stop(f"two catalogs are called {table}: {', '.join(str(f.relative_to(root)) for f in found)}")
+    if adding and (root / "App/Features" / table).is_dir(): return root / "App/Features" / table / f"{table}.xcstrings"
+    stop(f"no catalog is called {table}. There are: {names}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="kit/strings", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("action", choices=["add", "set", "remove", "check"])
+    parser.add_argument("key", nargs="?"); parser.add_argument("text", nargs="?")
+    for flag in ("--comment", "--one", "--table", "--lang"): parser.add_argument(flag)
+    parser.add_argument("--fix", action="store_true")
+    given = parser.parse_args(); root = load()["root"]
+    if given.action == "check": return check(root, given.fix)
+    if not given.key: stop("which key? See --help")
+    path = pick(root, given.table, given.action == "add")
+    old = path.read_text(encoding="utf-8") if path.exists() else '{"sourceLanguage": "en", "strings": {}, "version": "1.1"}'
+    try:
+        data = read_json(old)
+        if given.action == "add": add(data, given.key, given.text, given.comment, given.one, given.lang)
+        elif given.action == "set": change(data, given.key, given.text, given.comment, given.one, given.lang)
+        else: remove(data, given.key)
+    except ValueError as problem: stop(f"{path.relative_to(root)}: {problem}")
+    path.write_text(catalog(data) + "\n" * old.endswith("\n"), encoding="utf-8")
+    print(f"{path.relative_to(root)}: {given.action} {given.key}")
+    return OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())

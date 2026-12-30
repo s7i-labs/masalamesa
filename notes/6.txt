@@ -1,0 +1,7 @@
+Write yourself a note on a recipe, and if the app is closed while you cook, it opens on your step again. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Did your favorites, timers and the recipe you were cooking survive the update?
+- Cook a recipe to the end and tap Add a note for next time. Turn the phone sideways while you type. Is the note at the top of the recipe afterwards?
+- Start cooking, go to the third step, and swipe the app away. Open it again: you should be on that step. Close the steps with the X, swipe the app away and open it: now you should see the recipes.
+- Write a note, tap Cancel, and see that it asks before throwing it away.

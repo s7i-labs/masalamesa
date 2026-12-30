@@ -1,0 +1,32 @@
+Masala Mesa is a recipe app for families who cook Indian, Mexican and American food together. Open it, pick a recipe, and swipe through it one step at a time.
+
+FILL IN: the app still has only sample recipes. Replace them (docs/recipes.md), then say here what's in it.
+
+WHAT IT DOES
+• The step you're on in large type, with how much of each ingredient it takes, and the next ones in sight
+• Make half, double, triple or one and a half times as much, and every amount follows
+• Cups, ounces and °F, or milliliters, grams and °C
+• Tick off the ingredients as you get them out, and send the rest to someone as a shopping list
+• All the ingredients are one tap away while you cook
+• Timers start by themselves when you go on to the next step
+• See what you can do while a timer runs, and what has to wait for it
+• Food done early? Say so and go on. Or start a timer again.
+• Get a reminder partway, such as when to flip the quesadillas
+• Hands full? Ask Siri: “Next step in Masala Mesa”. It goes on, reads the step out and starts its timer.
+• Close the steps, and the recipe shows where you are. If the app is quit while you cook, it opens on your step again.
+• Run several timers at once, and name your own
+• Cook two dishes, and turn from one to the other. Each stays on its step.
+• With your permission, timers ring even when your device is locked, and count down on the Lock Screen and in the Dynamic Island, where you can add a minute or cancel
+• See the nine major food allergens the FDA names, and which ingredients they're in
+• See what's vegetarian or vegan
+• See how often you've cooked a recipe, and when you last did
+• Write a note on a recipe for next time, such as less chile for the kids
+• Send a recipe to anyone as plain text, with its allergens, or print it. They don't need the app.
+• Keep your favorites one tap away, and the vegetarian recipes too
+• New recipes arrive by themselves, and the ones you have work without a connection
+• Made for iPhone and iPad
+
+PRIVATE BY DESIGN
+• No account, ads, analytics or tracking. The app downloads recipes from our website, and tells it nothing about you.
+• We can't see your favorites, notes, ingredients or timers. They leave your device only if you send a shopping list or a recipe, save a copy or back it up.
+• Save a copy of what's saved, or delete it all, whenever you like

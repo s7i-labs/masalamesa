@@ -1,0 +1,107 @@
+{
+  "id": "chorizo-keema-sliders",
+  "title": "Chorizo Keema Sliders",
+  "summary": "Pork chorizo and beef with peas, on soft buns.",
+  "sample": true,
+  "look": "molcajete",
+  "serves": 6,
+  "minutes": 35,
+  "ingredients": [
+    {
+      "amount": "1/2 lb",
+      "name": "fresh pork chorizo",
+      "contains": [
+        "pork"
+      ]
+    },
+    {
+      "amount": "1/2 lb",
+      "name": "ground beef",
+      "contains": [
+        "beef"
+      ]
+    },
+    {
+      "amount": "1 cup",
+      "name": "peas",
+      "contains": []
+    },
+    {
+      "amount": "1",
+      "name": "onion",
+      "contains": []
+    },
+    {
+      "amount": "2 tsp",
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "amount": "12",
+      "name": "slider buns",
+      "contains": [
+        "wheat",
+        "milk",
+        "eggs",
+        "sesame"
+      ]
+    }
+  ],
+  "prep": [
+    {
+      "text": "Dice the onion.",
+      "uses": [
+        "onion"
+      ]
+    }
+  ],
+  "cook": [
+    {
+      "text": "Cook the onion until soft.",
+      "uses": [
+        "onion"
+      ],
+      "timer": {
+        "name": "Onion",
+        "minutes": 6
+      }
+    },
+    {
+      "text": "Add the chorizo, beef and garam masala, and break it all up as it browns.",
+      "uses": [
+        "fresh pork chorizo",
+        "ground beef",
+        "garam masala"
+      ],
+      "timer": {
+        "name": "Keema",
+        "minutes": 12
+      },
+      "after": [
+        "Onion"
+      ]
+    },
+    {
+      "text": "Split the buns.",
+      "uses": [
+        "slider buns"
+      ]
+    },
+    {
+      "text": "Stir in the peas.",
+      "uses": [
+        "peas"
+      ],
+      "ready": "groundMeat",
+      "after": [
+        "Keema"
+      ]
+    },
+    {
+      "text": "Pile it onto the buns.",
+      "uses": [
+        "slider buns"
+      ]
+    }
+  ]
+}

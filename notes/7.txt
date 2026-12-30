@@ -1,0 +1,8 @@
+Food is sometimes done before its timer: now you can say so, or start a timer again. You can also name your own timers, send a recipe to someone who doesn't have the app, and see how often you've cooked one. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Cook Rajma Chili to the step that waits for the onions. Tap Done early, then Next, Next. Does the Chili timer start by itself?
+- Cancel a timer, go back to its step and tap Start again.
+- While cooking, tap the timer button at the top and start one called Rice. Is the name on the Lock Screen and in the Dynamic Island?
+- Share a recipe with the button at its top right. Does it read well in Messages or Notes, with the allergens at the end? Tap 2x and share it again: are the amounts doubled?
+- Finish a recipe. It should say Cooked once. Your favorites and notes should still be there after the update.

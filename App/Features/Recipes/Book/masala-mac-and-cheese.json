@@ -1,0 +1,140 @@
+{
+  "id": "masala-mac-and-cheese",
+  "title": "Masala Mac and Cheese",
+  "summary": "The American classic, with turmeric, green chile and a crunchy top.",
+  "sample": true,
+  "look": "samosa",
+  "serves": 6,
+  "minutes": 55,
+  "ingredients": [
+    {
+      "amount": "1 lb",
+      "name": "elbow macaroni",
+      "contains": [
+        "wheat"
+      ]
+    },
+    {
+      "amount": "3 cups",
+      "name": "whole milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "3 cups (12 oz)",
+      "name": "grated cheddar",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "3 tbsp",
+      "name": "butter",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "3 tbsp",
+      "name": "all-purpose flour",
+      "contains": [
+        "wheat"
+      ]
+    },
+    {
+      "amount": "1/2 tsp",
+      "name": "turmeric",
+      "contains": []
+    },
+    {
+      "amount": "2",
+      "name": "green chiles",
+      "contains": []
+    },
+    {
+      "amount": "1/2 cup",
+      "name": "breadcrumbs",
+      "contains": [
+        "wheat"
+      ]
+    }
+  ],
+  "prep": [
+    {
+      "text": "Grate the cheddar.",
+      "uses": [
+        "grated cheddar"
+      ]
+    },
+    {
+      "text": "Slice the green chiles thinly.",
+      "uses": [
+        "green chiles"
+      ]
+    },
+    {
+      "text": "Turn the oven on to 375°F.",
+      "uses": []
+    }
+  ],
+  "cook": [
+    {
+      "text": "Boil the macaroni in salted water, and stop just before it’s soft.",
+      "uses": [
+        "elbow macaroni"
+      ],
+      "timer": {
+        "name": "Macaroni",
+        "minutes": 7
+      }
+    },
+    {
+      "text": "Melt the butter, then stir in the flour and turmeric.",
+      "uses": [
+        "butter",
+        "all-purpose flour",
+        "turmeric"
+      ],
+      "reminder": "Is the oven heating up?"
+    },
+    {
+      "text": "Whisk in the milk and simmer until it thickens.",
+      "uses": [
+        "whole milk"
+      ],
+      "timer": {
+        "name": "Sauce",
+        "minutes": 5
+      }
+    },
+    {
+      "text": "Take it off the heat. Stir in the cheese, chiles and macaroni.",
+      "uses": [
+        "grated cheddar",
+        "green chiles",
+        "elbow macaroni"
+      ],
+      "after": [
+        "Macaroni",
+        "Sauce"
+      ]
+    },
+    {
+      "text": "Top with breadcrumbs and put it in the oven.",
+      "uses": [
+        "breadcrumbs"
+      ],
+      "timer": {
+        "name": "Bake",
+        "minutes": 20,
+        "checks": [
+          {
+            "name": "Check on the bake",
+            "minutes": 15
+          }
+        ]
+      }
+    }
+  ]
+}

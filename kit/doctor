@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Says whether this Mac can build, upload and publish, and what only the owner can do. Takes about 20 seconds.
+
+    kit/doctor
+
+It changes nothing and types nothing. Each check gets a few seconds, then counts as no answer. If the password manager is
+locked, trying the git key may make it ask to be unlocked.
+    ok        works
+    FIX       doesn't, with what to do about it
+    ask       the owner has to do or decide it
+    can't see only Apple's or Cloudflare's website shows it
+Exit 1 if anything needs fixing. The owner's list doesn't count: it's for one sitting, best done on the first day.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import apple
+import config
+
+OK, FIX, ASK, UNSEEN = "ok", "FIX", "ask", "can't see"
+QUIET = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GH_PROMPT_DISABLED": "1", "WRANGLER_SEND_METRICS": "false", "CI": "1",
+         "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=6"}
+
+
+def run(*command, timeout=12, **options): return apple.run(*command, timeout=timeout, env={**QUIET, **options.pop("env", {})}, **options)
+
+
+def xcode(app):
+    code, out, _ = run("/usr/bin/xcodebuild", "-version")
+    if code: return FIX, "Xcode isn't installed or selected: install it, then `sudo xcode-select -s /Applications/Xcode.app`"
+    return OK, out.splitlines()[0]
+
+
+def simulators(app):
+    code, out, _ = run("/usr/bin/xcrun", "simctl", "list", "-j", "devicetypes", "runtimes")
+    if code: return FIX, "simctl doesn't answer: open Xcode once and let it finish installing"
+    found = json.loads(out)
+    for on, name in config.devices(app).items():
+        setting = "simulator" if on == "iphone" else f"{on}_simulator"
+        if name not in [kind["name"] for kind in found["devicetypes"]]: return FIX, f"there's no simulator called {name}: change `{setting}` in app.toml"
+    least = [int(part) for part in str(app["min_ios"]).split(".")]
+    if not any(item["isAvailable"] and item["name"].startswith("iOS") and [int(p) for p in item["version"].split(".")] >= least for item in found["runtimes"]):
+        return FIX, f"no simulator has iOS {app['min_ios']} or later: Xcode, Settings, Components"
+    return OK, " and ".join(config.devices(app).values())
+
+
+def signing_account(app):
+    # Xcode remembers the teams of its accounts here. Whether the password still works only shows at the next upload.
+    code, out, _ = run("defaults", "read", "com.apple.dt.Xcode", "IDEProvisioningTeamByIdentifier")
+    if code or not re.search(rf"\b{re.escape(app['team_id'])}\b", out):
+        return FIX, f"Xcode has no account for team {app['team_id']}: Xcode, Settings, Accounts, +"
+    return OK, f"Xcode has team {app['team_id']}. A password that ran out shows only when uploading"
+
+
+def mac(app):
+    locked = apple.locked()
+    if locked: return FIX, apple.UNLOCK
+    code, out, _ = run("pmset", "-g", "assertions")
+    if re.search(r"PreventUserIdleSystemSleep\s+1", out): return OK, "unlocked, and kept awake"
+    return FIX, "it may fall asleep during an upload: run `caffeinate -di &`, and leave it open and plugged in"
+
+
+def asc_key(app):
+    code, out, _ = run("asc", "auth", "status", "--output", "json")
+    if code == 127: return FIX, "asc isn't here: run this inside the dev shell, `nix develop`"
+    try: names = [item["name"] for item in json.loads(out)["credentials"]]
+    except (ValueError, KeyError): names = []
+    if app["asc_profile"] in names: return OK, f"signed in as {app['asc_profile']}"
+    return FIX, f"no key called {app['asc_profile']}. The owner runs `asc auth login --network --name {app['asc_profile']}`, with the key's file and numbers, which stay in the keychain"
+
+
+def github(app):
+    code, _, _ = run("gh", "auth", "status")
+    if code == 127: return ASK, "gh isn't installed. Only needed to make the repo from here: https://cli.github.com"
+    return (OK, "signed in") if code == 0 else (ASK, "gh isn't signed in. Only needed to make the repo from here: gh auth login")
+
+
+def git_push(app):
+    if run("git", "-C", app["root"], "remote", "get-url", "origin")[0]:
+        return ASK, f"there's no GitHub repo yet. With the owner's yes: gh repo create {app['github']} --private --source . --remote origin --push"
+    code, _, error = run("git", "-C", app["root"], "push", "--dry-run", "--no-verify", "origin", "HEAD")
+    if code == 0: return OK, "GitHub answers"
+    if "rejected" in error: return OK, "GitHub answers. It has commits that aren't here: git fetch"
+    return FIX, "no answer from GitHub: unlock the password manager that has the SSH key, or `gh auth setup-git` and an https remote"
+
+
+def git_signing(app):
+    root = app["root"]
+    code, on, _ = run("git", "-C", root, "config", "--type=bool", "commit.gpgsign")
+    if on.strip() != "true": return OK, "commits aren't signed here"
+    tree = run("git", "-C", root, "rev-parse", "HEAD^{tree}")[1].strip()
+    objects = run("git", "-C", root, "rev-parse", "--path-format=absolute", "--git-path", "objects")[1].strip()
+    if not tree: return OK, "nothing committed yet to try it on"
+    # The trial commit goes into a folder that's thrown away, so the repo stays as it is.
+    with tempfile.TemporaryDirectory() as away:
+        code, _, _ = run("git", "-C", root, "commit-tree", "-S", "-m", "trial", tree, timeout=10,
+                         env={"GIT_OBJECT_DIRECTORY": away, "GIT_ALTERNATE_OBJECT_DIRECTORIES": objects})
+    return (OK, "signing answers") if code == 0 else (FIX, "signing doesn't answer: unlock the password manager. Or the owner says commits may go unsigned")
+
+
+def clone(app):
+    code, out, _ = run(str(app["root"] / "kit/setup-git"), "--check")
+    if code: return FIX, out.strip() or "kit/setup-git doesn't answer"
+    if apple.command("scan").private_words() is None: return ASK, "set up. No list of private words yet: put the names of testers and family in ~/.config/app-kit/private-words, one a line"
+    return OK, "secrets are looked for before each commit"
+
+
+def cloudflare(app):
+    tool = app["root"] / "site/node_modules/.bin/wrangler"
+    if not tool.exists(): return ASK, "Wrangler isn't installed. Only needed to publish from this Mac: cd site && npm ci"
+    code, out, _ = run(tool, "whoami", timeout=18, cwd=app["root"] / "site")
+    if code == 0 and "not authenticated" not in out.lower(): return OK, "signed in"
+    return ASK, "Wrangler isn't signed in. Only needed to publish from this Mac: cd site && npx wrangler login"
+
+
+def room(app):
+    free = shutil.disk_usage(app["root"]).free / 1e9
+    if free < 20: return FIX, f"only {free:.0f} GB free, and builds need about 20. Delete old folders in ~/Library/Developer/Xcode/DerivedData and unused simulators"
+    code, out, _ = run("memory_pressure", "-Q")
+    left = re.search(r"free percentage: (\d+)%", out)
+    if left and int(left[1]) < 15: return FIX, f"only {left[1]}% of the memory is free: close other apps and unused simulators"
+    return OK, f"{free:.0f} GB of disk" + (f", {left[1]}% of memory" if left else "") + " free"
+
+
+def website(app):
+    live = apple.live_site(app["domain"])
+    if live is None: return ASK, f"https://{app['domain']} doesn't answer. The owner connects the repo at Cloudflare: site/README.md has what to paste"
+    if not live: return FIX, f"https://{app['domain']} answers, but not with this site. Push a commit that changes site/, or retry the build at Cloudflare"
+    with tempfile.TemporaryDirectory() as away: here = apple.command("site").build(app, Path(away) / "site")
+    return OK, "live, and the same as here" if live == here else "live, but older or newer than what's here"
+
+
+CHECKS = {"Xcode": xcode, "simulators": simulators, "signing account": signing_account, "this Mac": mac, "App Store Connect": asc_key,
+          "this clone": clone, "GitHub": github, "git push": git_push, "commit signing": git_signing, "Cloudflare": cloudflare, "disk and memory": room, "website": website}
+
+
+def at_apple(app):
+    """The app and its testers, asked once the key is known to be there."""
+    asc = apple.Asc(app)
+    try: number = asc.app()
+    except apple.Stop as problem:
+        missing = "has 0 apps" in str(problem)
+        return [(ASK if missing else UNSEEN, "the app's record in App Store Connect" + (": New App, with the name, bundle ID and SKU" if missing else ": no answer"))]
+    try: groups = asc.read("testflight", "groups", "list", "--app", number, "--paginate")["data"]
+    except apple.Stop: return [(OK, "the app's record in App Store Connect"), (UNSEEN, "the internal testers: no answer")]
+    inside = any(group["attributes"]["isInternalGroup"] for group in groups)
+    return [(OK, "the app's record in App Store Connect"),
+            (OK, "a group of internal testers") if inside else (ASK, "who tests first. They join the team on Apple's website, then an agent makes the group")]
+
+
+def owners_list(app, seen):
+    decisions = app["decisions"]
+    lines = [(ASK, f"`{name}` under [decisions] in app.toml is still empty") for name in ("who", "top_features") if not decisions.get(name)]
+    if "third_party_content" not in decisions: lines.append((ASK, "whether the app uses anyone else's text, pictures or music: third_party_content = false under [decisions]"))
+    lines += at_apple(app) if seen["App Store Connect"][0] == OK and seen["this Mac"][1] != apple.UNLOCK else [(UNSEEN, "the app's record and testers: asc has to work first")]
+    lines += [(UNSEEN, "agreements waiting to be accepted: App Store Connect, Business"),
+              (UNSEEN, "App Privacy answered and published: metadata/answers.md has the answers"),
+              (UNSEEN, "the medical device question: App Information, App Compliance"),
+              (UNSEEN, "the contact for App Review and for beta review: typed there, never kept here")]
+    lines += [seen[name] for name in ("git push", "website") if seen[name][0] == ASK]
+    return lines
+
+
+def main():
+    if len(sys.argv) > 1:
+        print(__doc__)
+        sys.exit(0 if sys.argv[1] in ("-h", "--help") else 2)
+    config.dev_shell("asc")
+    app = config.load()
+
+    def work():
+        with ThreadPoolExecutor(len(CHECKS)) as pool:
+            waiting = {name: pool.submit(check, app) for name, check in CHECKS.items()}
+            seen = {name: answer.result() for name, answer in waiting.items()}
+        for name, (state, words) in seen.items(): print(f"  {state:9} {name}: {words}")
+        print("\nFor the owner, best in one sitting:")
+        for state, words in owners_list(app, seen): print(f"  {state:9} {words}")
+        wrong = [name for name, (state, _) in seen.items() if state == FIX]
+        if wrong: raise apple.Stop(f"{len(wrong)} to fix: {', '.join(wrong)}")
+
+    apple.main(work, "doctor")
+
+
+if __name__ == "__main__":
+    main()

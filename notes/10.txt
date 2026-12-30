@@ -1,0 +1,8 @@
+On an iPad, the ingredients stay beside the steps. You can print a recipe, and make one and a half or three times as much. The recipes are still samples that nobody has cooked.
+
+Please try:
+- On an iPad, start cooking and tick off ingredients beside the steps. Hold it both ways, and with another app next to it. With a keyboard, use the up and down arrows.
+- Tap the share button on a recipe, then Print. Does the preview look good? Send as text is there too.
+- Tap 1½x and 3x on a recipe you know. Would you measure it out the way it says?
+- Start cooking, close it with the X and tap a step further down. You should only be reading ahead: no timer may start.
+- With the largest text (Settings, Accessibility), let a 1-minute timer ring. Can you stop it right there?

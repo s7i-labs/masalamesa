@@ -1,0 +1,59 @@
+# This app's settings. The scripts in kit/ read them. Nothing secret goes here.
+# Names, IDs and colours were also written into files when the app was made: changing them here isn't enough.
+# Set released = true once a version is on sale. Price and countries are only sent to Apple the first time.
+
+name = "Masala Mesa"
+module = "MasalaMesa"
+slug = "masalamesa"
+tagline = "Indian-Mexican home cooking"
+bundle_id = "dev.s7i.masalamesa"
+team_id = "AU6U6DSQK8"
+company = "S7I Labs LLC"
+domain = "masalamesa.s7i.dev"
+support_email = "admin@s7i.dev"
+github = "s7i-labs/masalamesa"
+min_ios = "26.0"
+ipad = true
+simulator = "iPhone 18 Pro"
+ipad_simulator = "iPad Pro 13-inch (M5)"
+asc_profile = "s7i"
+category = "FOOD_AND_DRINK"
+price = "free"
+territories = ["USA"]
+modules = []
+released = false
+
+# What the owner decided. Read it before you build. Change one here, without quoting anyone.
+[decisions]
+who = "Families who cook Indian, Mexican and American food together, and mix them"
+tester = "internal group"
+data = "on this device only: favorites, notes on recipes, how often each was finished, the cooking step, how much they make, ticked ingredients and running timers. No accounts, sync or AI. Recipes are downloaded from our website, and nothing is sent"
+network = true
+packages = []
+permissions = ["alarms: so that kitchen timers ring when the phone is locked. Asked at the first timer"]
+fact_sources = ["fda.gov"]
+third_party_content = false
+regulated = false
+adults_only = false
+languages = ["en"]
+roles = []
+quiet_states = []
+never_hidden = []
+top_features = ["recipes that just work", "built-in timers", "swipe through the steps", "timers that start themselves", "favorites"]
+imports = []
+release = "automatic after approval"
+
+# "building" (debug builds only, mentioned nowhere) or "ready". The app, listing, pictures and website all go by this.
+[features]
+
+[colors]
+paper = ["FFF6E5", "1B223D"]
+paper_raised = ["FFFCF6", "273052"]
+ink = ["1B223D", "FFF6E5"]
+ink_soft = ["525873", "C5CADD"]
+hairline = ["E8D9BC", "3E4870"]
+field = ["1B223D", "36416B"]
+on_field = ["FFFFFF", "FFF6E5"]
+on_field_soft = ["FFD98A", "FFDC96"]
+accent = ["247545", "FFB72B"]
+danger = ["B3261E", "FFA79E"]

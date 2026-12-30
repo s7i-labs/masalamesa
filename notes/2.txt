@@ -1,0 +1,8 @@
+Swiping works now, and cooking is new: the steps are one list, like the lyrics of a song. The one you're on is in the middle. Swipe up for the next, or tap Next. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Swipe through Masala Mac and Cheese, forward and back. Does it always do what you meant?
+- Go past the macaroni step, allow alarms when iOS asks, and leave the app. Does the timer count down in the Dynamic Island and on the Lock Screen, and ring after 7 minutes? Our tests can't show this, so it matters most.
+- Tap the X in the middle of a recipe. You should see where you are, and Keep cooking takes you back.
+- Turn the phone sideways while a timer runs, or use an iPad: the timers go beside the step.
+- Change the text size while you cook. The step should stay in the middle.

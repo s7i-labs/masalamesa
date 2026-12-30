@@ -1,0 +1,9 @@
+{
+  "name": "masalamesa-site",
+  "private": true,
+  "description": "masalamesa.s7i.dev: put together by kit/site, deployed with this Wrangler",
+  "packageManager": "npm@10.9.9",
+  "devDependencies": {
+    "wrangler": "4.176.2"
+  }
+}

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Checks every recipe with the app's own rules, without building the app. It needs only Python and Swift 6.2 or later.
+
+    kit/recipes            every file in App/Features/Recipes/Book
+    kit/recipes FILE ...   only these
+
+Prints what's wrong with each one. Exit 1 if anything is. `kit/lane quick` runs the same rules.
+"""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RULES = [ROOT / "App/Core" / name for name in ("Text.swift", "Recipe.swift", "Units.swift", "Amount.swift",
+                                        "RecipeCheck.swift")]
+MAIN = '''
+import Foundation
+
+var bad = 0
+for path in CommandLine.arguments.dropFirst() {
+    let file = URL(fileURLWithPath: path)
+    var problems: [String]
+    do {
+        let recipe = try JSONDecoder().decode(Recipe.self, from: Data(contentsOf: file))
+        problems = recipe.problems
+        if recipe.id != file.deletingPathExtension().lastPathComponent { problems.append("`id` isn't the file's name") }
+        let labels = Labels(recipe.ingredients)
+        let allergens = labels.allergens.map(\\.content.rawValue).joined(separator: ", ")
+        print("\\(file.lastPathComponent): allergens: \\(allergens.isEmpty ? "none" : allergens)")
+    } catch let DecodingError.keyNotFound(key, context) {
+        problems = ["`\\(key.stringValue)` is missing \\(place(context))"]
+    } catch let DecodingError.dataCorrupted(context) {
+        problems = ["\\(context.debugDescription) \\(place(context))"]
+    } catch let DecodingError.typeMismatch(_, context) {
+        problems = ["\\(context.debugDescription) \\(place(context))"]
+    } catch { problems = ["\\(error)"] }
+    problems.forEach { print("  PROBLEM: \\($0)") }
+    bad += problems.isEmpty ? 0 : 1
+}
+print(bad == 0 ? "recipes: all fine" : "recipes: \\(bad) to fix. docs/recipes.md explains the format")
+exit(bad == 0 ? 0 : 1)
+
+func place(_ context: DecodingError.Context) -> String {
+    let path = context.codingPath.map { $0.intValue.map { "number \\($0 + 1)" } ?? $0.stringValue }
+    return path.isEmpty ? "" : "in \\(path.joined(separator: ", "))"
+}
+'''
+
+
+def main():
+    if set(sys.argv[1:]) & {"-h", "--help"}: return print(__doc__)
+    files = sys.argv[1:] or sorted(map(str, (ROOT / "App/Features/Recipes/Book").glob("*.json")))
+    with tempfile.TemporaryDirectory() as folder:
+        start = Path(folder) / "main.swift"
+        start.write_text(MAIN)
+        built = subprocess.run(["swiftc", "-swift-version", "6", "-o", f"{folder}/check", *RULES, start])
+        if built.returncode: sys.exit(2)
+        sys.exit(subprocess.run([f"{folder}/check", *files]).returncode)
+
+
+if __name__ == "__main__":
+    main()

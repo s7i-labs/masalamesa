@@ -1,0 +1,25 @@
+Masala Mesa is a recipe app. It comes with recipes, and people go through them one step at a time. It uses no AI.
+
+SIGNING IN
+There is no account or sign-in, and nothing is for sale. Everything can be used right away.
+
+GETTING STARTED
+1. Tap a recipe. ½×, 1×, 1½×, 2× and 3× change the amounts, and tapping an ingredient ticks it off. Send shopping list opens the share sheet with the others. Then tap Start cooking. The button with the list at the top, or the column beside the steps on an iPad, shows the ingredients and amounts again, and the amounts can be changed there too.
+2. Swipe up or tap Next for the next step, and swipe down or tap Back for the one before.
+3. A step that shows a timer starts it when you go on to the next step. If the step you are on still waits for an earlier timer, going on only looks ahead and starts nothing. The timer appears at the bottom, or beside the steps on an iPad. The first one asks for permission to set alarms.
+4. With a recipe started, ask Siri: "Next step in Masala Mesa", or "Read the step in Masala Mesa". The same two are in the Shortcuts app.
+5. With two recipes started, tap the recipe's name at the top of the steps to turn to the other one.
+
+MAIN SCREENS
+• Recipes: all recipes, only favorites or only vegetarian ones. Tap the heart on a recipe to add it. Add a note is at the end of each recipe, and the button at the top shares the recipe as text or prints it.
+• Timers: the timers that are running, and a way to start one without a recipe.
+• Settings: US or metric units, save a copy of what's saved as a text file, delete everything, and read the privacy policy.
+
+PRIVACY
+Favorites, notes, cooking progress, how often a recipe was finished, ticked ingredients and timers are saved only on the device. We collect no data.
+
+NETWORK
+When it is opened or comes back to the front, and with the refresh button in Recipes, the app asks our website (masalamesa.s7i.dev) whether its copy of the recipes is the latest. If it isn't, or if there is no copy yet, it downloads one file with all of them. It is only text and numbers, such as ingredients and steps: no code, and nothing that changes what the app does. We check every recipe before it goes there. The request says nothing about the person. Without a connection, the app has the recipes it came with.
+
+PERMISSIONS
+Nothing is asked for when the app opens. Alarms (AlarmKit) are asked for when the first timer starts, so that a kitchen timer rings while the device is locked or another app is open. To see it, start a 1-minute timer in Timers, allow alarms, and lock the device. It counts down on the Lock Screen, and in the Dynamic Island where there is one, with buttons that add a minute or cancel it. When it rings, the alarm offers one more minute too. Without permission, timers sound only while the app is open.

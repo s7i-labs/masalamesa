@@ -1,0 +1,7 @@
+Long recipe names are no longer cut off at the top while you cook, and long hints in text fields show in full. Most of this build is behind the scenes. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Cook the Chicken Tikka Quesadillas. Does the whole name show at the top, in upright and sideways?
+- Cook two dishes at once and tap the name at the top. Can you still switch between them?
+- Add a note to a recipe. Does typing, tapping in the middle of a word, and Save work as you'd expect?
+Still open from before, on a real iPhone: start a 1-minute timer and lock the phone. Does it ring, and do Stop and +1 min work?

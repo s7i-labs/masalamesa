@@ -1,0 +1,26 @@
+# Made by XcodeGen from project.yml
+*.xcodeproj/
+
+/build/
+.build/
+DerivedData/
+xcuserdata/
+.DS_Store
+__pycache__/
+
+node_modules/
+.wrangler/
+
+.direnv/
+/result
+/result-*
+
+# The owner's own log and questions. They quote people, so they stay on the owner's Mac
+/docs/STATE.md
+/docs/questions.md
+
+# Signing files and keys never belong here
+.asc/config.json
+*.p8
+*.p12
+*.mobileprovision

@@ -1,0 +1,12 @@
+{
+  "how": "Limits on the slow tests, checked by kit/rules. To raise one, change the number and say why beside it.",
+  "unit_seconds": 10,
+  "simulator": {
+    "max_tests": 10,
+    "why": "What only the built app in iOS can show: its Info.plist, and files as iOS lays them out."
+  },
+  "end_to_end": {
+    "max_tests": 5,
+    "why": "Whether the screens are joined up. The slowest and least steady tests there are."
+  }
+}

@@ -1,0 +1,8 @@
+For VoiceOver and Voice Control: the app now says when a timer is done and when dinner is ready, and buttons answer to the words on them. The recipes are still samples that nobody has cooked.
+
+Please try, if you use VoiceOver or can turn it on for a minute (Settings, Accessibility):
+- Cook the mac and cheese to the end. When the last timer is done, does it say "Come to the table!" by itself?
+- Go to the last step and tap Next. Does VoiceOver go to the end of the recipe?
+- Refuse alarms and let a 1-minute timer end with the app open. Does it say which one is done?
+- With Voice Control, say "Tap Next", or "Tap Stop" when a timer rings.
+Without them: with alarms refused, is it clear that nothing sounds on silent?

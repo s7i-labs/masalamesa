@@ -1,0 +1,474 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "ahead" : {
+      "comment" : "In place of “Cook · 8 of 8” at the largest text sizes, while someone only reads ahead.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking ahead"
+          }
+        }
+      }
+    },
+    "almost" : {
+      "comment" : "After the last step, while one of the recipe’s timers still runs",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almost ready"
+          }
+        }
+      }
+    },
+    "almostText" : {
+      "comment" : "Under “Almost ready”. The name of a timer, such as Bake",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ is still going, and keeps going if you finish here."
+          }
+        }
+      }
+    },
+    "alsoCooking" : {
+      "comment" : "Heading in the menu under the recipe's name, above other recipes someone has started",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also cooking"
+          }
+        }
+      }
+    },
+    "back" : {
+      "comment" : "Button that turns back to the step before.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "close" : {
+      "comment" : "Button that leaves the recipe’s steps. Only its cross shows. Nothing is lost.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "cookStep" : {
+      "comment" : "Above the steps, at a cooking step: which step it is, of how many.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cook · Step %(number)lld of %(total)lld"
+          }
+        }
+      }
+    },
+    "doneEarly" : {
+      "comment" : "Button beside Wait for Onions, when they are ready before their timer ends",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s ready"
+          }
+        }
+      }
+    },
+    "doneEarlySpoken" : {
+      "comment" : "What VoiceOver says for that button. The names are of timers",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(names)@: it’s ready"
+          }
+        }
+      }
+    },
+    "finish" : {
+      "comment" : "Button after the last step, which closes the recipe’s steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish"
+          }
+        }
+      }
+    },
+    "finished" : {
+      "comment" : "After the last step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come to the table!"
+          }
+        }
+      }
+    },
+    "finishedText" : {
+      "comment" : "Under “Come to the table!”, the first time they make a recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was the last step."
+          }
+        }
+      }
+    },
+    "goToStep" : {
+      "comment" : "Button at the end of looking ahead. Goes back to the step the cooking is at.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to step %(number)lld"
+          }
+        }
+      }
+    },
+    "lookingAhead" : {
+      "comment" : "Above a step that someone reads while an earlier one still waits for a timer. The number is the step the cooking is at.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking ahead. You’re on step %(number)lld."
+          }
+        }
+      }
+    },
+    "meanwhile" : {
+      "comment" : "Above a step to do while these timers run, such as “Macaroni”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do this while the %(names)@ timer runs."
+          }
+        }
+      }
+    },
+    "next" : {
+      "comment" : "Button that turns to the next step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "prepStep" : {
+      "comment" : "Above the steps, at one that comes before cooking: which step it is, of how many.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prep · Step %(number)lld of %(total)lld"
+          }
+        }
+      }
+    },
+    "startAgain" : {
+      "comment" : "Button beside a timer such as Bake, 20 min, that was canceled or has ended",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start again"
+          }
+        }
+      }
+    },
+    "startAgainSpoken" : {
+      "comment" : "What VoiceOver says for that button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %(name)@ again"
+          }
+        }
+      }
+    },
+    "stepOf" : {
+      "comment" : "Above the steps at the largest text sizes, in place of “Cook · Step 7 of 8”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %(number)lld of %(total)lld"
+          }
+        }
+      }
+    },
+    "swipe" : {
+      "comment" : "Under the first step, while cooking.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe up for the next step."
+          }
+        }
+      }
+    },
+    "timerStarted" : {
+      "comment" : "Under a step’s timer, when they turn back to it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Started when you went on."
+          }
+        }
+      }
+    },
+    "timerStarts" : {
+      "comment" : "Under the timer on a step, while cooking.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts by itself when you go on."
+          }
+        }
+      }
+    },
+    "timerWaits" : {
+      "comment" : "Under a step’s timer, while someone only reads ahead.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts once you cook this step."
+          }
+        }
+      }
+    },
+    "timers" : {
+      "comment" : "Button that opens the timers. Only its symbol shows",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timers"
+          }
+        }
+      }
+    },
+    "timesNow" : {
+      "comment" : "Under “Come to the table!”, from the second time on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’ve made this %(count)lld times now."
+          }
+        }
+      }
+    },
+    "title" : {
+      "comment" : "Heading in the saved copy, above the recipes someone is in the middle of.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking now"
+          }
+        }
+      }
+    },
+    "voiceAhead" : {
+      "comment" : "Siri says it, and then the step itself, when someone asks for the next step while the screen shows one further on that they haven’t cooked yet. Nothing was started.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You were reading ahead. You’re on step %(number)lld."
+          }
+        }
+      }
+    },
+    "voiceDone" : {
+      "comment" : "Said by Siri after the last step",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was the last step. Come to the table!"
+          }
+        }
+      }
+    },
+    "voiceFailed" : {
+      "comment" : "Said by Siri when going on failed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That couldn’t be saved, so you’re still on the same step."
+          }
+        }
+      }
+    },
+    "voiceLast" : {
+      "comment" : "Said by Siri after the last step, while a timer still runs. The time is such as 20 minutes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was the last step. %(name)@ needs %(time)@ more."
+          }
+        }
+      }
+    },
+    "voiceLocked" : {
+      "comment" : "Said by Siri when nothing saved can be read, such as before the first unlock",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I can’t open your recipes. Unlock your device and open the app first."
+          }
+        }
+      }
+    },
+    "voiceNext" : {
+      "comment" : "Name of the action in Siri and Shortcuts that goes on to the next step of the recipe and reads it out",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next step"
+          }
+        }
+      }
+    },
+    "voiceNothing" : {
+      "comment" : "Said by Siri when someone asks for the next step but no recipe is started",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re not cooking anything. Open a recipe and tap Start cooking first."
+          }
+        }
+      }
+    },
+    "voiceQuiet" : {
+      "comment" : "Said by Siri after a timer has started, if iOS doesn’t let it ring",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It won’t ring. Open the app and allow alarms."
+          }
+        }
+      }
+    },
+    "voiceRepeat" : {
+      "comment" : "Name of the action in Siri and Shortcuts that reads out the step someone is on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the step"
+          }
+        }
+      }
+    },
+    "voiceStarted" : {
+      "comment" : "Said by Siri after a timer has started by itself",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I started the %(name)@ timer."
+          }
+        }
+      }
+    },
+    "voiceWait" : {
+      "comment" : "Said by Siri when the next step waits for a timer. The time is such as 3 minutes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not yet. %(name)@ needs %(time)@ more."
+          }
+        }
+      }
+    },
+    "waitFor" : {
+      "comment" : "Above a step that can’t start before these timers are done, such as “Macaroni and Sauce”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait for %(names)@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

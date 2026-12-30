@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""Builds, tests and simulators, shared by every repo on this Mac. It queues, so call it and wait: don't poll.
+
+    kit/lane quick                       format, lint, rules and the Mac unit tests. Seconds. Before every hand-in
+    kit/lane check                       quick, then the simulator tests. Marks a clean commit as checked
+    kit/lane shots [today settings]      each scene in light, dark and the largest text, on one sheet. Without names, every one
+                                         in the code. Other launch arguments: long="-screen today -flag.timer NO"
+    kit/lane e2e [today settings]        the journeys through the running app, and the accessibility check of every scene. Before a
+                                         release. With names, only the check of those scenes
+    kit/lane run [-screen today]         build, then open the app in a simulator that stays yours for 15 minutes
+    kit/lane hold / release-hold         keep a simulator for tapping by hand, and give it back
+    kit/lane events                      what the app logged in the simulator you hold or used last
+    kit/lane status                      who has what, who waits, how long things took today, and today's totals for this worktree
+
+    --minutes N      run, hold: how long it stays yours (15)
+    --timeout N      give up after N minutes, waiting included (20)
+    --only T         tests: only this one, such as UnitTests/ClockTests. May be repeated
+    --on ipad        only the iPad, or iphone. Without it, check, shots and e2e use both, and run and hold the iPhone.
+                     Only for apps with ipad = true in app.toml
+    --priority       go to the front of the queue. For a release
+
+What the iPad did is in build/shots-ipad, test-ipad.log and e2e-ipad.log.
+Exit: 0 passed, 1 failed (also "no tests ran"), 2 couldn't run, 75 out of time. Full logs are in build/.
+One xcodebuild runs at a time on the whole Mac, and each simulator is used by one run at a time, whichever repo asks.
+The simulators are called "app-kit <device> 0", 1 and so on. They're made when missing, and left on for the next run.
+How many goes by this Mac's memory, or by `simulators = 2` under [lanes] in app.toml. LANE_SIMS=<id,id> uses others,
+with --on if the app is for iPad too.
+"""
+import argparse
+import hashlib
+import json
+import os
+import plistlib
+import re
+import shutil
+import signal
+import statistics
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import screen
+import turns
+from config import CANNOT, FAILED, OK, TIMEOUT, dev_shell, devices, done, load, run, stop
+from turns import Ended
+
+XCODEBUILD = "/usr/bin/xcodebuild"
+
+
+# MARK: - One run
+
+class Lane:
+    def __init__(self, app, options):
+        self.app, self.options, self.root, self.build = app, options, app["root"], app["root"] / "build"
+        self.build.mkdir(exist_ok=True)
+        self.project = f"{app['module']}.xcodeproj"
+        self.deadline = time.monotonic() + options.timeout * 60
+        self.waited = self.built = self.tested = 0
+        self.about = {"worktree": str(self.root), "mode": options.mode}
+
+    def take(self, kind, names):
+        lock, waited = turns.take(kind, names, self.about.copy(), self.deadline, self.options.priority)
+        self.waited += waited
+        return lock
+
+    def run(self, cmd, log, saying, **more):
+        return run(cmd, self.build / log, timeout=max(1, self.deadline - time.monotonic()), cwd=self.root, saying=saying, started=turns.started, **more)
+
+    # Before building
+
+    def folders(self):
+        """The folders project.yml names."""
+        text = "\n".join(p.read_text() for p in self.root.glob("*.yml"))
+        return sorted(p for p in self.root.iterdir() if p.is_dir() and p.suffix == "" and p.name not in ("build", "kit") and not p.name.startswith(".")
+                      and re.search(rf"(?<![\w.-]){re.escape(p.name)}(?![\w.-])", re.sub(r"#.*", "", text)))
+
+    def generate(self):
+        """The Xcode project isn't checked in. It's made again only when project.yml or the list of files changed."""
+        names = [p.name + p.read_text() for p in sorted(self.root.glob("*.yml"))]
+        for folder in self.folders():
+            for path, inside, files in os.walk(folder):
+                inside[:] = sorted(d for d in inside if "." not in d)
+                names += [f"{path}/{name}" for name in [*inside, *sorted(files)] if name != ".DS_Store"]
+                names += [f"{path}/{d}" for d in sorted(os.listdir(path)) if "." in d and os.path.isdir(f"{path}/{d}")]
+        stamp, now = self.build / "project.stamp", hashlib.sha256("\n".join(names).encode()).hexdigest()
+        if (self.root / self.project / "project.pbxproj").exists() and stamp.exists() and stamp.read_text() == now: return
+        if self.run(["xcodegen", "generate", "--quiet"], "xcodegen.log", "making the project"):
+            print((self.build / "xcodegen.log").read_text()[-1500:]); raise Ended(CANNOT, "xcodegen couldn't make the project")
+        if not (self.root / self.project).exists(): raise Ended(CANNOT, f"project.yml didn't make {self.project}: its name must be {self.app['module']}")
+        stamp.write_text(now)
+
+    def lint(self):
+        """Everything that needs no build. Returns whether it passed, after showing all the problems at once."""
+        swift = [str(f.relative_to(self.root)) for f in self.folders()]
+        if self.run(["swiftformat", *swift, "--quiet"], "format.log", "formatting"): print((self.build / "format.log").read_text()[-1500:]); return False
+        fine = True
+        for name, cmd in [("swiftlint", ["swiftlint", "lint", "--strict", "--quiet", *swift]), ("rules", [self.root / "kit/rules"]),
+                          ("strings", [self.root / "kit/strings", "check"])]:
+            if name != "swiftlint" and not cmd[0].exists(): continue
+            code = self.run(cmd, f"{name}.log", name)
+            if code == TIMEOUT: raise Ended(TIMEOUT, f"in {name}")
+            if code: fine = False; self.show([line for line in (self.build / f"{name}.log").read_text().splitlines() if line.strip()])
+        return fine
+
+    # Building and testing
+
+    def show(self, lines, most=30):
+        # Swift writes /tmp for /private/tmp.
+        short = lambda line: line.replace(f"{self.root}/", "").replace(f"{str(self.root).removeprefix('/private')}/", "").strip()[:300]
+        lines = list(dict.fromkeys(map(short, lines)))
+        for line in lines[:most]: print(line)
+        if len(lines) > most: print(f"... and {len(lines) - most} more")
+        sys.stdout.flush()
+
+    def problems(self, log):
+        text = (self.build / log).read_text(errors="replace")
+        self.show([line for line in text.splitlines() if "CoreData: error" not in line and not line.lstrip().startswith("|") and
+                   re.search(r"\.(swift|xcstrings|yml|plist|json)\b.*(error|warning):|(^|\s)(xcodebuild: |fatal )?error:|Test .*recorded an issue", line)])
+
+    def xcodebuild(self, action, log, saying, *more):
+        only = [f"-only-testing:{name}" for name in self.options.only] if "test" in action else []
+        # No test clones of the simulator, and no two minutes of diagnostics after a failure.
+        tests = ["-parallel-testing-enabled", "NO", "-collect-test-diagnostics", "never"] if action.startswith("test") else []
+        # Tests that are already built need little memory, so a long journey doesn't make everyone's quick checks wait.
+        turn = None if action == "test-without-building" else self.take("turn to build", [turns.XCODE])
+        begin = time.monotonic()
+        try: return self.run([XCODEBUILD, action, "-jobs", "5", *more, *tests, *(only if action != "build-for-testing" else [])], log, saying, echo="scene: ")
+        finally:
+            if turn: turn.free()
+            took = time.monotonic() - begin
+            if action == "build-for-testing": self.built += took
+            else: self.tested += took
+
+    def compile(self, scheme):
+        """Builds the app and its tests once, for any simulator, so that no lane compiles them again for its own.
+        build/main/commit says what was built: a commit, or "changed". There's none after a failed build."""
+        built, commit = self.build / "main/commit", clean_commit(self.root)
+        built.unlink(missing_ok=True)
+        code = self.xcodebuild("build-for-testing", "main.log", f"building {scheme}", "-project", self.project, "-scheme", scheme, "-derivedDataPath", "build/main",
+                               "-destination", "generic/platform=iOS Simulator", "ARCHS=arm64")
+        if code == TIMEOUT: raise Ended(TIMEOUT, "while building")
+        if code: self.problems("main.log"); raise Ended(FAILED, "it doesn't build: build/main.log")
+        built.parent.mkdir(exist_ok=True); built.write_text((commit or "changed") + "\n")
+
+    def test(self, log, saying, *where):
+        """Runs tests and returns how many ran. The count comes from Xcode's result file, so none can't look like success."""
+        result = self.build / (log.replace(".log", ".xcresult")); shutil.rmtree(result, ignore_errors=True)
+        code = self.xcodebuild("test-without-building" if "-xctestrun" in where else "test", log, saying, *where, "-resultBundlePath", result)
+        if code == TIMEOUT: raise Ended(TIMEOUT, f"while {saying}")
+        read = subprocess.run(["/usr/bin/xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result), "--compact"], capture_output=True, text=True)
+        try: found = json.loads(read.stdout)
+        except ValueError: found = {}
+        passed, failed = found.get("passedTests", 0) + found.get("expectedFailures", 0), found.get("failedTests", 0)
+        if code or failed:
+            self.problems(log)
+            self.show([f"failed: {t.get('targetName', '')}/{t.get('testIdentifierString') or t.get('testName')}: {t.get('failureText', '')}".replace("\n", " ") for t in found.get("testFailures", [])])
+            raise Ended(FAILED, f"{failed} of {many(passed + failed, 'test')} failed: build/{log}" if failed else f"it didn't build or didn't finish: build/{log}")
+        if not passed: raise Ended(FAILED, "no tests ran")
+        return passed
+
+    def quick(self):
+        fine = self.lint()
+        try: count = self.test("unit.log", "running the unit tests", "-project", self.project, "-scheme", "Unit", "-derivedDataPath", "build/unit",
+                               "-destination", "platform=macOS,variant=Mac Catalyst")
+        except Ended as ended:
+            if not fine and ended.code == FAILED: ended.note += ", and lint failed"
+            raise
+        took = re.findall(r"Test run with \d+ tests?.* after ([\d.]+) seconds", (self.build / "unit.log").read_text(errors="replace"))
+        limits = self.root / "Tests/pyramid.json"
+        most = json.loads(limits.read_text()).get("unit_seconds") if limits.exists() else None
+        if took and most and float(took[-1]) > most: print(f"warning: the unit tests took {took[-1]} s, and Tests/pyramid.json hopes for {most} s. One of them may be waiting or showing a screen")
+        if not fine: raise Ended(FAILED, f"lint failed, and {many(count, 'unit test')} passed")
+        return count
+
+    def simulator_tests(self, sim, scheme, log):
+        runs = sorted((self.build / "main/Build/Products").glob(f"{scheme}_*.xctestrun"), key=lambda p: p.stat().st_mtime)
+        if not runs: raise Ended(CANNOT, f"the scheme {scheme} has no tests")
+        # Starting from this file instead of the project saves two or three seconds.
+        return self.test(log, f"running {scheme} in the simulator", "-xctestrun", runs[-1], "-destination", f"platform=iOS Simulator,id={sim}",
+                         *(["-test-timeouts-enabled", "YES", "-maximum-test-execution-time-allowance", "180"] if scheme == "EndToEnd" else []))
+
+    # Simulators
+
+    def simctl(self, *words, check=True):
+        """A stuck simulator must not outlast the time limit."""
+        return turns.simctl(*words, check=check, timeout=max(5, min(180, self.deadline - time.monotonic())))
+
+    def simulator(self, on):
+        """Waits for a simulator, "iphone" or "ipad", and turns it on. Returns (Lock, its ID)."""
+        lock = self.take("simulator", turns.simulators(self.app, self.deadline, devices(self.app)[on])); sim = lock.name
+        lock.write(sim=sim, on=on)
+        self.simctl("bootstatus", sim, "-b")
+        (self.build / "last-sim").write_text(sim)
+        return lock, sim
+
+    def built_app(self):
+        products = self.build / "main/Build/Products/Debug-iphonesimulator"
+        for path in products.glob("*.app"):
+            found = subprocess.run(["/usr/bin/plutil", "-extract", "CFBundleIdentifier", "raw", str(path / "Info.plist")], capture_output=True, text=True)
+            if found.stdout.strip() == self.app["bundle_id"]: return path
+        raise Ended(CANNOT, f"no app with the ID {self.app['bundle_id']} was built")
+
+    def check_plist(self):
+        """What the app was built for, and with. XcodeGen makes a target for iPad too unless it says otherwise, and an app that's
+        on sale for iPad has to stay so."""
+        app = self.built_app()
+        there = plistlib.loads((app / "Info.plist").read_bytes()).get("UIDeviceFamily", [])
+        wanted = [1, 2] if self.app.get("ipad") else [1]
+        if there != wanted:
+            raise Ended(FAILED, f"`ipad` in app.toml is {str(wanted == [1, 2]).lower()}, but the app was built for {' and '.join({1: 'iPhone', 2: 'iPad'}.get(kind, str(kind)) for kind in there) or 'nothing'}. "
+                        f"Set TARGETED_DEVICE_FAMILY: \"{','.join(map(str, wanted))}\" on the app's own target in project.yml. The wording has to agree: look for iPhone in App, site, policy and metadata")
+        self.check_keys(app)
+
+    def check_keys(self, app):
+        """Xcode ignores an INFOPLIST_KEY_ it doesn't know without a word. An app then never asked for a permission."""
+        wanted = [name for path in sorted(self.root.glob("*.yml")) for name, value in re.findall(r"(?m)^[^#\n]*?\bINFOPLIST_KEY_(\w+)[\"']?:[ \t]*(.*)", path.read_text())
+                  if not re.fullmatch(r"(?i)(false|no|[\"']{2})", value.strip())]
+        if not wanted: return
+        there = {key.partition("~")[0] for path in [app / "Info.plist", *app.glob("PlugIns/*.appex/Info.plist")] for key in plistlib.loads(path.read_bytes())}
+        # What follows the _ isn't in the app: UILaunchScreen_Generation makes UILaunchScreen.
+        if lost := sorted({name for name in wanted if name.partition("_")[0] not in there}):
+            raise Ended(FAILED, f"Xcode ignored INFOPLIST_KEY_{' and INFOPLIST_KEY_'.join(lost)} in project.yml, so it isn't in the app. Put it in a file, Info.plist, and add INFOPLIST_FILE: Info.plist to the target")
+
+    def shots(self, sim, scenes, folder):
+        bundle = self.app["bundle_id"]
+        shutil.rmtree(folder, ignore_errors=True); folder.mkdir()
+        def snap(look, unlike=None):
+            """Something that moves, such as a text cursor, is no reason to stop."""
+            picture, fine = screen.take(sim, bundle, folder / f"{name}-{look}.png", unlike=unlike, patience=10)
+            if not fine: print(f"warning: {name}-{look}.png was still moving{', or looks the same as in light' if picture == unlike else ''}")
+            return picture
+        size = self.simctl("ui", sim, "content_size").strip()
+        self.simctl("uninstall", sim, bundle, check=False); self.simctl("install", sim, self.built_app())
+        # A clock that ticks over between two pictures would look like movement.
+        self.simctl("status_bar", sim, "override", "--time", "9:41", "--batteryState", "charged", "--batteryLevel", "100")
+        try:
+            # Opened over another app, ours would have a link back to that one in the status bar. So close them all.
+            for other in set(re.findall(r"UIKitApplication:([\w.-]+)", self.simctl("spawn", sim, "launchctl", "list"))): self.simctl("terminate", sim, other, check=False)
+            for name, words in scenes:
+                self.simctl("ui", sim, "appearance", "light"); self.simctl("ui", sim, "content_size", "large"); self.simctl("terminate", sim, bundle, check=False)
+                self.simctl("launch", sim, bundle, *words.split())
+                light = snap("light")
+                self.simctl("ui", sim, "appearance", "dark"); snap("dark", light)
+                self.simctl("ui", sim, "appearance", "light"); self.simctl("ui", sim, "content_size", "accessibility-extra-extra-extra-large")
+                snap("largest", light)
+        finally:
+            for words in (("terminate", sim, bundle), ("ui", sim, "appearance", "light"), ("ui", sim, "content_size", size), ("status_bar", sim, "clear")):
+                self.simctl(*words, check=False)
+        if self.run([self.root / "kit/sheet", folder / "sheet.png", *(folder / f"{name}-{look}.png" for name, _ in scenes for look in ("light", "dark", "largest"))], "sheet.log", "joining the pictures"):
+            print((self.build / "sheet.log").read_text()[-600:]); raise Ended(FAILED, f"the pictures are in build/{folder.name}, but not the sheet")
+        print(folder / "sheet.png")
+
+    def keep(self, lock):
+        """Gives the lock to a process that only sleeps, so it stays held after this one ends."""
+        minutes = self.options.minutes
+        holder = subprocess.Popen(["/bin/sleep", str(round(minutes * 60))], pass_fds=[lock.file.fileno()], start_new_session=True,
+                                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        lock.about.pop("child", None)
+        lock.write(mode="hold", holder=holder.pid, until=time.time() + minutes * 60)
+        turns.HELD.remove(lock)
+        print(f"{lock.about['sim']} is yours for {minutes:g} minutes. Give it back with kit/lane release-hold")
+
+
+# MARK: - Commands
+
+def minutes_left(about):
+    return f"{max(0, about['until'] - time.time()) / 60:.0f} min left"
+
+
+def held_here(lane):
+    return [(name, about) for name, about in turns.holders() if about.get("mode") == "hold" and about.get("worktree") == str(lane.root)]
+
+
+def status(lane):
+    for name, about in turns.holders():
+        left = f", {minutes_left(about)}" if about.get("until") else f" for {time.time() - about.get('since', time.time()):.0f} s"
+        print(f"{name}: {about.get('mode')} in {about.get('worktree')}{left}")
+    for queue in sorted(turns.home().glob("queue-*")):
+        count = turns.ahead(queue)
+        if count: print(f"{count} waiting for a {queue.name[6:-13]}")
+    today, runs, here = time.strftime("%Y-%m-%d"), {}, []
+    log = turns.home() / "lane.tsv"
+    for line in log.read_text().splitlines() if log.exists() else []:
+        when, where, mode, *numbers, code = line.split("\t")
+        if not when.startswith(today): continue
+        runs.setdefault(mode, []).append([*map(float, numbers), int(code)])
+        if where == str(lane.root): here.append([*map(float, numbers)])
+    for mode, rows in sorted(runs.items()):
+        waited, built, tested = (statistics.median(r[i] for r in rows) for i in range(3))
+        print(f"today {mode}: {len(rows)} runs, {sum(r[3] != 0 for r in rows)} not passed; usually waited {waited:.0f} s, built {built:.0f} s, tested {tested:.0f} s")
+    if not runs: print("Nothing ran today.")
+    if here:
+        waited, built, tested = (sum(row[i] for row in here) / 60 for i in range(3))
+        print(f"today in this worktree: {many(len(here), 'run')}, {waited:.1f} min waiting, {built:.1f} min building, {tested:.1f} min testing")
+
+
+def events(lane):
+    held, last = held_here(lane), lane.build / "last-sim"
+    sim = held[0][1]["sim"] if held else last.read_text() if last.exists() else stop("no simulator was used from here yet. Try kit/lane run.")
+    home = subprocess.run(["/usr/bin/xcrun", "simctl", "get_app_container", sim, lane.app["bundle_id"], "data"], capture_output=True, text=True)
+    if home.returncode: stop(f"the app isn't installed in {sim}. Try kit/lane run.")
+    path = Path(home.stdout.strip()) / "Library/Caches/events.log"
+    if not path.exists(): stop(f"the app has logged nothing in {sim}. Only debug builds do.")
+    print(path.read_text(), end="")
+
+
+def release_hold(lane):
+    held = held_here(lane)
+    for name, about in held:
+        if "sleep" in subprocess.run(["ps", "-o", "comm=", "-p", str(about["holder"])], capture_output=True, text=True).stdout:
+            os.kill(about["holder"], signal.SIGTERM); print(f"gave back {name}")
+    if not held: print("This worktree holds no simulator.")
+
+
+def clean_commit(root):
+    git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
+    changed, head = git("status", "--porcelain"), git("rev-parse", "--verify", "HEAD")
+    return head.stdout.strip() if not changed.returncode and not changed.stdout.strip() and not head.returncode else None
+
+
+def listed_scenes(root):
+    """Every preview scene the code has, so that no screen is forgotten."""
+    names = [name for path in sorted((root / "App").rglob("*.swift")) for name in re.findall(r'PreviewScene\(\s*name: "([\w-]+)"', path.read_text())]
+    if not names: raise Ended(CANNOT, "there are no preview scenes in App/. Name what to show, such as start=\"-startFresh YES\"")
+    return [(name, f"-screen {name}") for name in names]
+
+
+def many(count, thing):
+    return f"{count} {thing}{'' if count == 1 else 's'}"
+
+
+def work(lane):
+    """Does the run and returns the note for its last line."""
+    mode, options, every = lane.options.mode, lane.options, list(devices(lane.app))
+    if options.on and options.on not in every: raise Ended(CANNOT, "this app isn't for iPad: `ipad` in app.toml")
+    where = [options.on] if options.on else every
+    mine = [held for held in held_here(lane) if held[1].get("on", "iphone") == where[0]][:1] if mode in ("hold", "run") else []
+    if mode == "hold":
+        if mine: return f"{mine[0][1]['sim']} is already yours, {minutes_left(mine[0][1])}"
+        lane.keep(lane.simulator(where[0])[0]); return "held"
+    if mode == "shots" and not options.scenes: options.scenes = listed_scenes(lane.root)
+    os.environ.pop("TEST_RUNNER_SCENES", None)
+    if mode == "e2e" and options.scenes:
+        known = [name for name, _ in listed_scenes(lane.root)]
+        if wrong := [name for name in options.scenes if name not in known]: raise Ended(CANNOT, f"there's no scene {wrong[0]}. There are {', '.join(known)}")
+        # xcodebuild takes TEST_RUNNER_ off and gives the rest to the tests.
+        os.environ["TEST_RUNNER_SCENES"] = " ".join(options.scenes); options.only = ["EndToEndTests/ScenesTests"]
+    commit = clean_commit(lane.root)
+    # Two runs in one worktree would share build/, and Xcode refuses that.
+    lane.take("turn in this worktree", [turns.worktree(lane.root)])
+    lane.generate()
+    if mode in ("quick", "check"): count = lane.quick()
+    if mode == "quick": return many(count, "unit test")
+    if mode == "check": (lane.build / "checked").unlink(missing_ok=True)
+    full = mode == "e2e" and not options.only and where == every
+    if full: (lane.build / "journeys").unlink(missing_ok=True)
+    scheme = "EndToEnd" if mode == "e2e" else "App"
+    lane.compile(scheme); lane.check_plist()
+    if mode == "run":
+        # Running again goes to the simulator this worktree holds, where the app's data is.
+        lock, sim = (None, mine[0][1]["sim"]) if mine else lane.simulator(where[0])
+        lane.simctl("install", sim, lane.built_app()); lane.simctl("terminate", sim, lane.app["bundle_id"], check=False)
+        lane.simctl("launch", sim, lane.app["bundle_id"], *options.words)
+        if lock: lane.keep(lock); return "running"
+        return f"running in {sim}, still yours, {minutes_left(mine[0][1])}"
+    tests = 0
+    for on in where:
+        end = "" if on == "iphone" else f"-{on}"
+        if len(where) > 1: print(f"on {devices(lane.app)[on]}:", flush=True)
+        lock, sim = lane.simulator(on)
+        try:
+            if mode == "shots":
+                begin = time.monotonic()
+                try: lane.shots(sim, options.scenes, lane.build / f"shots{end}")
+                finally: lane.tested += time.monotonic() - begin
+            else: tests += lane.simulator_tests(sim, scheme, f"e2e{end}.log" if mode == "e2e" else f"test{end}.log")
+        except Ended as ended:
+            if len(where) > 1: ended.note += f" (on {devices(lane.app)[on]})"
+            raise
+        finally:
+            if lock: lock.free()
+    both = " on iPhone and iPad" if len(where) > 1 else ""
+    if mode == "shots": return many(len(options.scenes), "scene") + both
+    if full and commit and clean_commit(lane.root) == commit: (lane.build / "journeys").write_text(commit + "\n")
+    if mode == "e2e": return (many(len(options.scenes), "scene") if options.scenes else many(tests // len(where), "journey")) + both
+    note = f"{many(count, 'unit test')}, {many(tests // len(where), 'simulator test')}{both}"
+    if options.only or where != every: return note
+    if commit and clean_commit(lane.root) == commit:
+        (lane.build / "checked").write_text(commit + "\n"); return f"{note}, {commit[:9]} is checked"
+    return f"{note}, not marked as checked because there are changes to commit"
+
+
+def arguments(words):
+    parser = argparse.ArgumentParser(prog="kit/lane", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS, allow_abbrev=False)
+    parser.add_argument("mode", choices=["quick", "check", "shots", "e2e", "run", "hold", "release-hold", "events", "status"], help=argparse.SUPPRESS)
+    for flag, kind, usual in (("--minutes", float, 15), ("--timeout", float, 20)):
+        parser.add_argument(flag, type=kind, default=usual, help=argparse.SUPPRESS)
+    parser.add_argument("--only", action="append", default=[], help=argparse.SUPPRESS)
+    parser.add_argument("--on", choices=["iphone", "ipad"], help=argparse.SUPPRESS)
+    parser.add_argument("--priority", action="store_true", help=argparse.SUPPRESS)
+    options, options.words = parser.parse_known_args(words)
+    if options.words and (options.mode not in ("run", "shots", "e2e") or options.mode == "e2e" and options.words[0].startswith("-")): parser.exit(CANNOT, f"error: kit/lane {options.mode} doesn't know {' '.join(options.words)}. See --help.\n")
+    options.scenes = options.words if options.mode == "e2e" else []
+    if options.mode == "shots":
+        options.scenes = [tuple(word.split("=", 1)) if "=" in word else (word, f"-screen {word}") for word in options.words]
+        wrong = [name for name, _ in options.scenes if not re.fullmatch(r"\w[\w-]*", name)]
+        if wrong: parser.exit(CANNOT, f'error: {wrong[0]} can\'t be a scene\'s name. Use kit/lane shots today, or long="-screen today -flag.timer NO"\n')
+    return options
+
+
+def main():
+    options = arguments(sys.argv[1:])
+    if options.mode in ("quick", "check", "shots", "e2e", "run"): dev_shell("xcodegen", "swiftformat", "swiftlint")
+    lane = Lane(load(), options)
+    simple = {"status": status, "events": events, "release-hold": release_hold}.get(options.mode)
+    if simple: simple(lane); return OK
+    # So that being stopped also stops xcodebuild, and says so.
+    def stopped(number, _): raise Ended(128 + number, "stopped")
+    for number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP): signal.signal(number, stopped)
+    begin = time.monotonic()
+    try: code, note = OK, work(lane)
+    except Ended as ended: code, note = ended.code, ended.note
+    finally:
+        for lock in list(turns.HELD): lock.free()
+    row = [time.strftime("%Y-%m-%d %H:%M:%S"), lane.root, options.mode, f"{lane.waited:.1f}", f"{lane.built:.1f}", f"{lane.tested:.1f}", code]
+    with open(turns.home() / "lane.tsv", "a") as log: log.write("\t".join(map(str, row)) + "\n")
+    return done(f"lane {options.mode}", code, lane.waited, time.monotonic() - begin - lane.waited, note)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

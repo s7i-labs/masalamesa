@@ -1,0 +1,123 @@
+{
+  "id": "chicken-tikka-quesadillas",
+  "title": "Chicken Tikka Quesadillas",
+  "summary": "Spiced chicken and melted cheese, crisp on both sides.",
+  "sample": true,
+  "look": "taco",
+  "serves": 4,
+  "minutes": 40,
+  "ingredients": [
+    {
+      "amount": "1 lb",
+      "name": "boneless chicken thighs",
+      "contains": [
+        "meat"
+      ]
+    },
+    {
+      "amount": "1/3 cup",
+      "name": "plain yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "1 tbsp",
+      "name": "tikka spice mix",
+      "contains": []
+    },
+    {
+      "amount": "2 cups (8 oz)",
+      "name": "grated Monterey Jack",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "8",
+      "name": "flour tortillas",
+      "contains": [
+        "wheat"
+      ]
+    },
+    {
+      "amount": "1/2",
+      "name": "red onion",
+      "contains": []
+    }
+  ],
+  "prep": [
+    {
+      "text": "Mix the chicken with the yogurt and spices, and put it in the refrigerator.",
+      "uses": [
+        "boneless chicken thighs",
+        "plain yogurt",
+        "tikka spice mix"
+      ],
+      "timer": {
+        "name": "Marinade",
+        "minutes": 15
+      }
+    },
+    {
+      "text": "Slice the red onion.",
+      "uses": [
+        "red onion"
+      ]
+    },
+    {
+      "text": "Grate the cheese.",
+      "uses": [
+        "grated Monterey Jack"
+      ]
+    }
+  ],
+  "cook": [
+    {
+      "text": "Cook the chicken in a hot pan, turning once.",
+      "uses": [
+        "boneless chicken thighs"
+      ],
+      "timer": {
+        "name": "Chicken",
+        "minutes": 12,
+        "checks": [
+          {
+            "name": "Turn the chicken",
+            "minutes": 6
+          }
+        ]
+      },
+      "after": [
+        "Marinade"
+      ]
+    },
+    {
+      "text": "Slice the chicken, and fill the tortillas with it, the cheese and the onion.",
+      "uses": [
+        "boneless chicken thighs",
+        "flour tortillas",
+        "grated Monterey Jack",
+        "red onion"
+      ],
+      "ready": "poultry",
+      "after": [
+        "Chicken"
+      ]
+    },
+    {
+      "text": "Crisp the quesadillas in a dry pan, turning once.",
+      "uses": [],
+      "timer": {
+        "name": "Quesadillas",
+        "minutes": 6,
+        "checks": [
+          {
+            "name": "Flip the quesadillas",
+            "minutes": 3
+          }
+        ]
+      }
+    }
+  ]
+}

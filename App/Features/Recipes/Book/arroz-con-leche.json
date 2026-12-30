@@ -1,0 +1,121 @@
+{
+  "id": "arroz-con-leche",
+  "title": "Arroz con Leche",
+  "summary": "Rice simmered with cinnamon and three kinds of milk.",
+  "sample": false,
+  "look": "marigold",
+  "serves": 8,
+  "minutes": 50,
+  "ingredients": [
+    {
+      "amount": "4 cups",
+      "name": "water",
+      "contains": []
+    },
+    {
+      "amount": "3",
+      "name": "cinnamon sticks",
+      "contains": []
+    },
+    {
+      "amount": "2 cups",
+      "name": "white long-grain rice",
+      "contains": []
+    },
+    {
+      "amount": "a pinch of",
+      "name": "salt",
+      "contains": []
+    },
+    {
+      "amount": "2 cups",
+      "name": "milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "1 can",
+      "name": "evaporated milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "1 cup",
+      "name": "sweetened condensed milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "amount": "2 tsp",
+      "name": "ground cinnamon",
+      "contains": []
+    }
+  ],
+  "prep": [
+    {
+      "text": "Wash and rinse the rice.",
+      "uses": [
+        "white long-grain rice"
+      ]
+    }
+  ],
+  "cook": [
+    {
+      "text": "Put the water and cinnamon sticks in a pot, and bring to a boil.",
+      "uses": [
+        "water",
+        "cinnamon sticks"
+      ]
+    },
+    {
+      "text": "Add the rice and salt, and bring back to a boil.",
+      "uses": [
+        "white long-grain rice",
+        "salt"
+      ]
+    },
+    {
+      "text": "Turn the heat down and simmer until the rice is soft and has taken in some of the water.",
+      "uses": [],
+      "timer": {
+        "name": "Rice",
+        "minutes": 15,
+        "checks": [
+          {
+            "name": "See if the rice is soft",
+            "minutes": 12
+          }
+        ]
+      }
+    },
+    {
+      "text": "Add the three kinds of milk and the ground cinnamon, and mix.",
+      "uses": [
+        "milk",
+        "evaporated milk",
+        "sweetened condensed milk",
+        "ground cinnamon"
+      ],
+      "after": [
+        "Rice"
+      ]
+    },
+    {
+      "text": "Cover with the lid and simmer until done.",
+      "uses": [],
+      "timer": {
+        "name": "Arroz con leche",
+        "minutes": 20,
+        "checks": [
+          {
+            "name": "See if it's done",
+            "minutes": 15
+          }
+        ]
+      }
+    }
+  ]
+}

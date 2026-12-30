@@ -1,0 +1,8 @@
+New recipes arrive sooner: the app looks for them every time you open it, not once a day, and also while a dish is still on. There's a refresh button at the top of Recipes too.
+
+Please try:
+- Open the app after we say there's a new recipe. Is it there within a few seconds?
+- Tap the refresh button. Does it say clearly what happened, also in airplane mode?
+- Start cooking, leave the app and come back. Are you still on your step?
+- Cook Arroz con Leche. Are the amounts, the 50 minutes and "Serves 8" right?
+Still open from before, on a real iPhone: start a 1-minute timer and lock the phone. Does it ring, and do Stop and +1 min work?

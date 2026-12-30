@@ -1,0 +1,7 @@
+Send yourself or someone else a shopping list with what you haven't ticked off yet, and see all the ingredients of a recipe while you cook. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Open a recipe, tick off what you have, and tap Send shopping list. Send it to Messages, Notes or Reminders. Is everything there, with the right amounts? Reminders may offer to split it into items, or make it one.
+- Tap 1/2x or 2x first, then send it again. Do the amounts follow?
+- Start cooking and tap the list button at the top right. Tick something off there and close it. You should be on the same step, and a running timer should go on.
+- Start a 2-minute timer in Timers and lock the phone. Tap +1 min on the Lock Screen, then leave it. Does it ring at the new time? Our tests can't show this, so it still matters most.

@@ -1,0 +1,1194 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "addFavorite" : {
+      "comment" : "Button on a recipe. Only its heart shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to favorites"
+          }
+        }
+      }
+    },
+    "all" : {
+      "comment" : "Button that shows every recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        }
+      }
+    },
+    "allergenFrom" : {
+      "comment" : "An allergen and the ingredients it’s in, such as “Milk: paneer and plain yogurt”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(allergen)@: %(ingredients)@"
+          }
+        }
+      }
+    },
+    "allergenNote" : {
+      "comment" : "Under a recipe’s allergens. FDA is the US Food and Drug Administration.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worked out from the ingredients listed here, for the nine major food allergens named by the FDA. Brands differ, and traces aren’t covered, so check the label on everything you use."
+          }
+        }
+      }
+    },
+    "allergens" : {
+      "comment" : "Heading on a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergens and diet"
+          }
+        }
+      }
+    },
+    "batchDouble" : {
+      "comment" : "Button that doubles the amounts of a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2×"
+          }
+        }
+      }
+    },
+    "batchDoubleSpoken" : {
+      "comment" : "What VoiceOver says for “2×”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double the recipe"
+          }
+        }
+      }
+    },
+    "batchHalf" : {
+      "comment" : "Button that halves the amounts of a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "½×"
+          }
+        }
+      }
+    },
+    "batchHalfSpoken" : {
+      "comment" : "What VoiceOver says for “1/2×”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Half the recipe"
+          }
+        }
+      }
+    },
+    "batchMore" : {
+      "comment" : "Button that makes the amounts of a recipe one and a half times as large.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1½×"
+          }
+        }
+      }
+    },
+    "batchMoreSpoken" : {
+      "comment" : "What VoiceOver says for “1½×”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One and a half times the recipe"
+          }
+        }
+      }
+    },
+    "batchNote" : {
+      "comment" : "Under the choice of ½×, 1½×, 2× or 3×, once it’s chosen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timers stay the same, so check when it’s done."
+          }
+        }
+      }
+    },
+    "batchTriple" : {
+      "comment" : "Button that triples the amounts of a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3×"
+          }
+        }
+      }
+    },
+    "batchTripleSpoken" : {
+      "comment" : "What VoiceOver says for “3×”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three times the recipe"
+          }
+        }
+      }
+    },
+    "batchWhole" : {
+      "comment" : "Button that shows the amounts of a recipe as it’s written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1×"
+          }
+        }
+      }
+    },
+    "batchWholeSpoken" : {
+      "comment" : "What VoiceOver says for “1×”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe as written"
+          }
+        }
+      }
+    },
+    "checkAfter" : {
+      "comment" : "In a shared recipe, a reminder partway: After 12 min: Stir the chili",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After %(time)@: %(name)@"
+          }
+        }
+      }
+    },
+    "contains" : {
+      "comment" : "A recipe’s allergens, such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains %(list)@"
+          }
+        }
+      }
+    },
+    "cook" : {
+      "comment" : "Heading on a recipe, above the cooking steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cook"
+          }
+        }
+      }
+    },
+    "cookedKind" : {
+      "comment" : "Heading in the saved copy, above the recipes they've finished",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooked"
+          }
+        }
+      }
+    },
+    "cookedOften" : {
+      "comment" : "On a recipe they have finished more than once",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooked %(count)lld times, last on %(day)@"
+          }
+        }
+      }
+    },
+    "cookedOnce" : {
+      "comment" : "On a recipe they have finished. The day is such as Dec 20, 2026",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooked once, on %(day)@"
+          }
+        }
+      }
+    },
+    "favorite" : {
+      "comment" : "What VoiceOver says for the heart on a recipe’s card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite"
+          }
+        }
+      }
+    },
+    "favorites" : {
+      "comment" : "Button that shows only favorite recipes. Also a heading in the saved copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites"
+          }
+        }
+      }
+    },
+    "food.animal" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "animal products"
+          }
+        }
+      }
+    },
+    "food.beef" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "beef"
+          }
+        }
+      }
+    },
+    "food.eggs" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eggs"
+          }
+        }
+      }
+    },
+    "food.fish" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fish"
+          }
+        }
+      }
+    },
+    "food.gluten" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gluten"
+          }
+        }
+      }
+    },
+    "food.meat" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "meat"
+          }
+        }
+      }
+    },
+    "food.milk" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "milk"
+          }
+        }
+      }
+    },
+    "food.peanuts" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "peanuts"
+          }
+        }
+      }
+    },
+    "food.pork" : {
+      "comment" : "Something in an ingredient.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pork"
+          }
+        }
+      }
+    },
+    "food.sesame" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sesame"
+          }
+        }
+      }
+    },
+    "food.shellfish" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "crustacean shellfish"
+          }
+        }
+      }
+    },
+    "food.soybeans" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "soybeans"
+          }
+        }
+      }
+    },
+    "food.treeNuts" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tree nuts"
+          }
+        }
+      }
+    },
+    "food.wheat" : {
+      "comment" : "Name of a food allergen, in the middle of a list such as “Contains milk and wheat”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wheat"
+          }
+        }
+      }
+    },
+    "gathering" : {
+      "comment" : "Heading in the saved copy, above the recipes someone has ticked off ingredients of, or makes more or less of.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting ready"
+          }
+        }
+      }
+    },
+    "gone" : {
+      "comment" : "In place of a recipe that was open when it was taken out of the app",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This recipe is gone"
+          }
+        }
+      }
+    },
+    "goneText" : {
+      "comment" : "Under gone",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's no longer in Masala Mesa. Go back to see the others."
+          }
+        }
+      }
+    },
+    "hasBeef" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has beef"
+          }
+        }
+      }
+    },
+    "hasGluten" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has gluten"
+          }
+        }
+      }
+    },
+    "hasPork" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has pork"
+          }
+        }
+      }
+    },
+    "ingredients" : {
+      "comment" : "Heading on a recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredients"
+          }
+        }
+      }
+    },
+    "keepCooking" : {
+      "comment" : "Button that goes back to a recipe someone is in the middle of.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep cooking"
+          }
+        }
+      }
+    },
+    "noAllergens" : {
+      "comment" : "For a recipe with none of the nine allergens in its ingredients.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No major allergens listed"
+          }
+        }
+      }
+    },
+    "noFavorites" : {
+      "comment" : "Shown instead of the favorites, if there are none.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No favorites yet"
+          }
+        }
+      }
+    },
+    "noFavoritesText" : {
+      "comment" : "Under “No favorites yet”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a recipe and tap the heart to keep it here."
+          }
+        }
+      }
+    },
+    "noGluten" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”. Not “gluten-free”, which has a legal meaning.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No gluten ingredients"
+          }
+        }
+      }
+    },
+    "note" : {
+      "comment" : "Heading over what someone wrote about a recipe, and title of the screen to write it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your note"
+          }
+        }
+      }
+    },
+    "noteAdd" : {
+      "comment" : "Button below a recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a note"
+          }
+        }
+      }
+    },
+    "noteEdit" : {
+      "comment" : "Button under what they wrote",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit note"
+          }
+        }
+      }
+    },
+    "noteExample" : {
+      "comment" : "Example under the field for a note",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Such as: less chile for the kids."
+          }
+        }
+      }
+    },
+    "noteKind" : {
+      "comment" : "Heading in the saved copy, above the notes on recipes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        }
+      }
+    },
+    "noteNextTime" : {
+      "comment" : "Button once the dish is finished",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a note for next time"
+          }
+        }
+      }
+    },
+    "onlyVegetarian" : {
+      "comment" : "Button that shows only vegetarian recipes, beside All and Favorites",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian"
+          }
+        }
+      }
+    },
+    "openStep" : {
+      "comment" : "What VoiceOver says a step in the overview does when it’s tapped, once someone has started cooking",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens this step"
+          }
+        }
+      }
+    },
+    "prep" : {
+      "comment" : "Heading on a recipe, above the steps that come before cooking.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prep"
+          }
+        }
+      }
+    },
+    "print" : {
+      "comment" : "In the menu of the share button on a recipe. Opens iOS’s print screen",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        }
+      }
+    },
+    "readyCelsius" : {
+      "comment" : "The temperature at which meat or fish is ready, for people who use metric units",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(celsius)ld°C (%(fahrenheit)ld°F)"
+          }
+        }
+      }
+    },
+    "readyClose" : {
+      "comment" : "Button that closes the sheet. Only its cross shows",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "readyFish" : {
+      "comment" : "Button under a step, and the title of the sheet it opens",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is the fish ready?"
+          }
+        }
+      }
+    },
+    "readyFishText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside. Or when it’s opaque and separates easily with a fork."
+          }
+        }
+      }
+    },
+    "readyGroundMeatText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside, for ground beef, pork or lamb."
+          }
+        }
+      }
+    },
+    "readyMeat" : {
+      "comment" : "Button under a step, and the title of the sheet it opens",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is the meat ready?"
+          }
+        }
+      }
+    },
+    "readyPoultryText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside, for chicken, turkey and other poultry, ground or not."
+          }
+        }
+      }
+    },
+    "readySource" : {
+      "comment" : "Small, at the end of the sheet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the FDA’s safe cooking temperatures."
+          }
+        }
+      }
+    },
+    "readyTemperature" : {
+      "comment" : "The temperature inside at which meat or fish is ready, large",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(degrees)lld°F"
+          }
+        }
+      }
+    },
+    "readyWholeCutText" : {
+      "comment" : "Under the temperature. From the FDA: see docs/recipes.md",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside, for steaks, chops and roasts. Then let the meat rest for 3 minutes."
+          }
+        }
+      }
+    },
+    "refresh" : {
+      "comment" : "Button at the top of the recipes, shown as an arrow",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for new recipes"
+          }
+        }
+      }
+    },
+    "refreshFailed" : {
+      "comment" : "Title of an alert after the refresh button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't check for new recipes"
+          }
+        }
+      }
+    },
+    "refreshFailedText" : {
+      "comment" : "Under refreshFailed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You still have the recipes in the app. Check your connection, then try again."
+          }
+        }
+      }
+    },
+    "refreshNew" : {
+      "comment" : "VoiceOver says it after the refresh button found some",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have new recipes"
+          }
+        }
+      }
+    },
+    "refreshSame" : {
+      "comment" : "VoiceOver says it after the refresh button found nothing new",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have the latest recipes"
+          }
+        }
+      }
+    },
+    "refreshWaits" : {
+      "comment" : "Title of an alert after the refresh button, while they cook a dish that changed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New recipes are waiting"
+          }
+        }
+      }
+    },
+    "refreshWaitsText" : {
+      "comment" : "Under refreshWaits",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One of them changes the dish you're cooking, so they'll come when you're done."
+          }
+        }
+      }
+    },
+    "removeFavorite" : {
+      "comment" : "Button on a recipe that’s a favorite. Only its filled heart shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from favorites"
+          }
+        }
+      }
+    },
+    "sample" : {
+      "comment" : "Mark on a made-up recipe’s card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample"
+          }
+        }
+      }
+    },
+    "sampleNote" : {
+      "comment" : "Note on a made-up recipe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a sample recipe, here to show how the app works. Nobody has tested it in a kitchen."
+          }
+        }
+      }
+    },
+    "sendList" : {
+      "comment" : "Button below the ingredients. Opens the share sheet with those that aren't ticked off",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send shopping list"
+          }
+        }
+      }
+    },
+    "sendNote" : {
+      "comment" : "Below the Send shopping list button, until something is ticked off",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tick what you have, and it’s left out."
+          }
+        }
+      }
+    },
+    "sendRest" : {
+      "comment" : "Button below the ingredients, once some are ticked off. Opens the share sheet with the others",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Send the one you still need"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Send the %(count)lld you still need"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "serves" : {
+      "comment" : "For how many people a recipe is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serves %(count)lld"
+          }
+        }
+      }
+    },
+    "share" : {
+      "comment" : "Button at the top of a recipe, only its symbol shows",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share recipe"
+          }
+        }
+      }
+    },
+    "shareText" : {
+      "comment" : "In the menu of the share button on a recipe. Opens the share sheet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send as text"
+          }
+        }
+      }
+    },
+    "startCooking" : {
+      "comment" : "Button on a recipe that opens its steps, page by page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start cooking"
+          }
+        }
+      }
+    },
+    "stepDone" : {
+      "comment" : "What VoiceOver says for the check mark beside a step that’s done.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "timer" : {
+      "comment" : "A timer that belongs to a step, such as “Paneer, 8 min”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@, %(time)@"
+          }
+        }
+      }
+    },
+    "title" : {
+      "comment" : "Title of the first tab, and of its screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipes"
+          }
+        }
+      }
+    },
+    "units" : {
+      "comment" : "Setting for how recipes show amounts and oven temperatures",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Units"
+          }
+        }
+      }
+    },
+    "unitsMetric" : {
+      "comment" : "Choice for the units of recipes, metric",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milliliters, grams and °C"
+          }
+        }
+      }
+    },
+    "unitsNote" : {
+      "comment" : "Under the setting for units",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipes are written in cups and ounces. Milliliters and grams are worked out from those, and rounded."
+          }
+        }
+      }
+    },
+    "unitsWritten" : {
+      "comment" : "Choice for the units of recipes, as Americans measure",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cups, ounces and °F"
+          }
+        }
+      }
+    },
+    "vegan" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegan"
+          }
+        }
+      }
+    },
+    "vegetarian" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian"
+          }
+        }
+      }
+    },
+    "vegetarianWithEggs" : {
+      "comment" : "Label of a recipe, in a line such as “Vegetarian · No gluten ingredients”. Many vegetarians don’t eat eggs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian with eggs"
+          }
+        }
+      }
+    },
+    "youAreHere" : {
+      "comment" : "In a recipe, above the step someone is on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re here"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

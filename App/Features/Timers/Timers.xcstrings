@@ -1,0 +1,354 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "addMinute" : {
+      "comment" : "Button on a timer. Short, because it’s beside the time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 min"
+          }
+        }
+      }
+    },
+    "addMinuteTo" : {
+      "comment" : "What VoiceOver says for “+1 min”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a minute to %(name)@"
+          }
+        }
+      }
+    },
+    "announceDone" : {
+      "comment" : "VoiceOver says it by itself when a timer ends that iOS does not ring for. The name is such as Rice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ is done."
+          }
+        }
+      }
+    },
+    "cancel" : {
+      "comment" : "Button on a timer that’s still running.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "cancelNamed" : {
+      "comment" : "What VoiceOver says for “Cancel” on a timer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel %(name)@"
+          }
+        }
+      }
+    },
+    "cannotRing" : {
+      "comment" : "Heading, if alarms aren’t allowed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timers only sound while the app is open"
+          }
+        }
+      }
+    },
+    "cannotRingText" : {
+      "comment" : "Under “Timers only sound while the app is open”. iOS’s own alarms also sound on silent, and the app’s sound doesn’t.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To hear them when this device is locked, on silent or showing another app, allow alarms for Masala Mesa in Settings."
+          }
+        }
+      }
+    },
+    "close" : {
+      "comment" : "Button that closes the list of timers. Only its cross shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "done" : {
+      "comment" : "On a timer that has ended.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "doneAgo" : {
+      "comment" : "What VoiceOver says for a timer that has ended.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done %(time)@ ago"
+          }
+        }
+      }
+    },
+    "doneFor" : {
+      "comment" : "A timer that ended a while ago. The time is such as 4 min",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done · %(time)@"
+          }
+        }
+      }
+    },
+    "left" : {
+      "comment" : "What VoiceOver says for a timer, such as “4 minutes, 5 seconds left”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(time)@ left"
+          }
+        }
+      }
+    },
+    "length" : {
+      "comment" : "Label of the choice of minutes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long"
+          }
+        }
+      }
+    },
+    "minutes" : {
+      "comment" : "A choice of how long a new timer runs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "more" : {
+      "comment" : "Button under the timer that ends first. It shows them all.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld more timer"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld more timers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "name" : {
+      "comment" : "In the empty field for a timer's name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name, such as Rice (optional)"
+          }
+        }
+      }
+    },
+    "new" : {
+      "comment" : "Heading above the choice of how long a new timer runs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New timer"
+          }
+        }
+      }
+    },
+    "none" : {
+      "comment" : "Shown instead of the timers, if there are none.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No timers yet. Recipes start them for you, or you can start one here."
+          }
+        }
+      }
+    },
+    "now" : {
+      "comment" : "On a reminder partway through a timer, such as “Flip the quesadillas”, when it’s time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now"
+          }
+        }
+      }
+    },
+    "onlyOpen" : {
+      "comment" : "Under a timer, when alarms are not allowed. Opens what to do about it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only rings while the app is open"
+          }
+        }
+      }
+    },
+    "openSettings" : {
+      "comment" : "Button that opens iOS’s settings for the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "running" : {
+      "comment" : "Heading above the timers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running"
+          }
+        }
+      }
+    },
+    "start" : {
+      "comment" : "Button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start timer"
+          }
+        }
+      }
+    },
+    "stop" : {
+      "comment" : "Button on a timer that’s done, in the app and on iOS’s alarm.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "stopNamed" : {
+      "comment" : "What VoiceOver says for “Stop” on a timer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop %(name)@"
+          }
+        }
+      }
+    },
+    "title" : {
+      "comment" : "Title of a tab, and of its screen. Also a heading in the saved copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timers"
+          }
+        }
+      }
+    },
+    "usualName" : {
+      "comment" : "Name of a timer that someone starts themselves.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld-minute timer"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

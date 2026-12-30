@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Checks our own rules, the ones that simple text can tell reliably. `kit/lane quick` runs it.
+
+    kit/rules
+
+App:     no network code or packages, unless [decisions] in app.toml allows them; App/Core knows nothing of screens;
+         only App/Shell/World.swift touches the system; each permission is explained in the policy.
+Tests:   no today's date, no sleeping, nothing of the Mac's own, and no more slow tests than Tests/pyramid.json allows.
+
+If a line is right as it is, end it with a comment that says why:    // rules:allow only shown in debug builds
+When a tester or Apple finds something a text check could have caught, add a line to CHECKS.
+Exit: 0 fine, 1 a rule is broken, 2 couldn't run.
+"""
+import json
+import re
+import subprocess
+import sys
+
+from config import CANNOT, FAILED, OK, load
+
+NOW = r"\bDate\(\)|\bDate\.now\b|(?<![\w)\]])\.now\b(?!\()"
+SLEEP = r"\b(?:Task|Thread)\.sleep|(?<![\w.])u?sleep\("
+# (files, except these, pattern, what to do about it)
+CHECKS = [
+    ("App/Core/", None, r"^\s*(?:@\w+\s+)?import (?:SwiftUI|UIKit)\b", "App/Core is for plain values, so that tests need no screen. Move what draws to App/Features or App/Shell"),
+    ("App/", "App/Shell/World.swift", r"UserDefaults\.standard|FileManager\.default|UNUserNotificationCenter\.current|UIApplication\.shared|UIPasteboard\.general|WidgetCenter\.shared",
+     "only App/Shell/World.swift touches the system. Add what you need to World and pass it in, so tests can replace it"),
+    ("App/", "App/Shell/World.swift", NOW, "ask the World for the time (world.now()), or take it as a parameter, so tests and pictures can choose the day"),
+    ("Tests/", None, NOW, "a test that uses today's date fails on some other day. Use a fixed one"),
+    ("Tests/", None, SLEEP, "don't sleep in tests: it's slow, and fails on a busy Mac. Test the decision as a plain value, or use waitForExistence in a journey"),
+    ("Tests/Unit/", None, r"UserDefaults\.standard|EKEventStore\(|CNContactStore\(|UNUserNotificationCenter\.current|UIApplication\.shared|UIPasteboard\.general",
+     "on the Mac this is the Mac's own. Use World.isolated, or move the test to Tests/Simulator"),
+    ("Tests/Unit/", None, r"\bUI(?:Window|HostingController)\(", "don't put a view on screen in a unit test. Test what the screen decides, as a plain value"),
+]
+NETWORK = ("App/", None, r"\bURLSession\b|\bURLRequest\b|\bNW(?:Connection|Listener|Browser)\b|^\s*import (?:Network|WebKit|CFNetwork)\b|\bAsyncImage\(|\bWKWebView\b",
+           "this app doesn't use the network. If the owner decided it may, set network = true under [decisions] in app.toml, and change the policy, the site and the App Privacy answers")
+# What the policy may call a permission. The rest go by the first word of their name: NSCameraUsageDescription is "camera".
+CALLED = {"faceid": "face id", "localnetwork": "local network", "usertracking": "track", "nfcreader": "nfc", "applemusic": "music", "appleevents": "other apps", "photolibrary": "photo"}
+LIMITS = {"simulator": {"max_tests": 10}, "end_to_end": {"max_tests": 5}}
+
+
+def code(line):
+    """A line without its comment. The // in a web address isn't one."""
+    return "" if "rules:allow" in line else re.sub(r"(?<!:)//.*", "", line)
+
+
+def swift(root, folder):
+    return [(str(path.relative_to(root)), path.read_text(encoding="utf-8")) for path in sorted((root / folder).rglob("*.swift"))]
+
+
+def broken(files, checks):
+    """Problems as text. `files` is a list of (path, text)."""
+    found = []
+    for path, text in files:
+        lines = [code(line) for line in text.split("\n")]
+        for start, other, pattern, advice in checks:
+            if not path.startswith(start) or path == other: continue
+            for number, line in enumerate(lines, 1):
+                # `today: Date = .now` in a function's parameters is how its callers in the app get the time.
+                if pattern is NOW and path.startswith("App/") and not re.match(r"\s*(?:@?\w+(?:\([^)]*\))? )*(?:var|let) ", line):
+                    line = re.sub(r"(: Date\??) = (?:Date)?\.now\b|(: Date\??) = Date\(\)", r"\1", line)
+                if match := re.search(pattern, line): found.append(f"{path}:{number}: {match.group(0).strip()}: {advice}")
+    return found
+
+
+def packages(project, allowed):
+    part = re.search(r"(?ms)^packages:[^\n]*\n(.*?)(?=^\S|\Z)", project)
+    names = re.findall(r"(?m)^  [\"']?([\w.-]+)[\"']?:", part.group(1)) if part else []
+    return [f"project.yml: the package {name} isn't in packages under [decisions] in app.toml. The owner decides on third-party code" for name in names if name not in allowed]
+
+
+def permissions(project, policy):
+    """Every permission the app can ask for has to be in the privacy policy, by a word people would look for."""
+    found, policy = [], " ".join(re.sub(r"<[^>]*>", " ", re.sub(r"(?s)<!--.*?-->", "", policy)).split()).lower()
+    for name in sorted(set(re.findall(r"(?m)^[^#\n]*(?<![A-Za-z])NS(\w+?)UsageDescription", project))):
+        word = next((said for start, said in CALLED.items() if name.lower().startswith(start)), re.match(r"[A-Z]+[a-z]*", name).group(0).lower())
+        if word not in policy and word.rstrip("s") not in policy: found.append(f'NS{name}UsageDescription asks for something the policy doesn\'t mention. Add a part to policy/ that says "{word}" and why')
+    return found
+
+
+def count(text):
+    text = "\n".join(map(code, text.split("\n")))
+    return len(re.findall(r"@Test\b", text)) + (len(re.findall(r"\bfunc test\w*\(", text)) if "XCTest" in text else 0)
+
+
+def pyramid(files, limits):
+    found, totals = [], {"Unit": 0, "Simulator": 0, "EndToEnd": 0}
+    for path, text in files:
+        layer = path.split("/")[1]
+        if layer not in totals: continue
+        totals[layer] += count(text)
+        if layer == "Simulator" and count(text) and not re.match(r"// Simulator: \S", text):
+            found.append(f"{path}:1: say why it needs an iPhone in the first line, as `// Simulator: why`. If it doesn't, move it to Tests/Unit")
+    for layer, key, instead in [("Simulator", "simulator", "Test the logic in Tests/Unit, or add to a test that's there"), ("EndToEnd", "end_to_end", "Add the steps to a journey that's there, or test the rule behind them in Tests/Unit")]:
+        most = {**LIMITS[key], **limits.get(key, {})}["max_tests"]
+        if totals[layer] > most: found.append(f"Tests/{layer}: {totals[layer]} tests, and Tests/pyramid.json allows {most}. {instead}. If it truly must be here, raise the limit there and say why")
+    return found, totals
+
+
+def main():
+    if len(sys.argv) > 1: print(__doc__); return OK if sys.argv[1] in ("-h", "--help") else CANNOT
+    app = load(); root, decided = app["root"], app["decisions"]
+    try: limits = json.loads((root / "Tests/pyramid.json").read_text()) if (root / "Tests/pyramid.json").exists() else {}
+    except ValueError as problem: print(f"error: Tests/pyramid.json: {problem}"); return CANNOT
+    project = "\n".join(path.read_text() for path in sorted(root.glob("*.yml")))
+    plists = "\n".join(path.read_text() for path in sorted([*root.glob("*.plist"), *root.glob("*/Info.plist")]))
+    policy = "\n".join(path.read_text() for folder in ("policy", "site/pages") for path in sorted((root / folder).glob("*.html")) if folder == "policy" or "privacy" in path.name)
+    ours, tests = swift(root, "App"), swift(root, "Tests")
+    found = broken(ours + tests, CHECKS + ([] if decided.get("network") else [NETWORK]))
+    found += packages(project, decided.get("packages", [])) + permissions(project + plists, policy)
+    slow, totals = pyramid(tests, limits); found += slow
+    if (root / "kit/features").exists():
+        fresh = subprocess.run([sys.executable, str(root / "kit/features"), "--check"], capture_output=True, text=True, cwd=root)
+        if fresh.returncode: found.append((fresh.stdout + fresh.stderr).strip()[-600:] or "kit/features --check failed")
+    if (root / ".git").exists() and (root / "kit/setup-git").exists():
+        ready = subprocess.run([sys.executable, str(root / "kit/setup-git"), "--check"], cwd=root, capture_output=True, text=True)
+        if ready.returncode: found.append((ready.stdout + ready.stderr).strip())
+    for problem in found: print(problem)
+    print(f"rules: {totals['Unit']} unit, {totals['Simulator']} simulator, {totals['EndToEnd']} end to end tests; " + (f"{len(found)} problem{'s' * (len(found) != 1)}" if found else "fine"))
+    return FAILED if found else OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())

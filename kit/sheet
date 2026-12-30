@@ -1,0 +1,97 @@
+#!/usr/bin/swift
+// Joins pictures into one labelled sheet, so that many screens can be looked at in one go.
+//
+//     kit/sheet build/sheet.png build/shots                a folder's pictures, by name
+//     kit/sheet build/icons.png a.png b.png c.jpg          these, in this order
+//
+// Any number and size. Each has its file name under it. The longest side is at most 2,000 pixels.
+// Prints the sheet's path once the file is complete. Exit: 0 made, 1 a picture can't be read, 2 wrong use.
+import AppKit
+import ImageIO
+import UniformTypeIdentifiers
+
+func stop(_ message: String, _ code: Int32) -> Never {
+    FileHandle.standardError.write(Data("error: \(message)\n".utf8))
+    exit(code)
+}
+
+let words = Array(CommandLine.arguments.dropFirst())
+if words.contains("--help") || words.contains("-h") {
+    print("kit/sheet <sheet.png> <pictures or folders...>\nJoins them into one labelled picture, at most 2,000 pixels on its longest side.\nExample: kit/sheet build/sheet.png build/shots")
+    exit(0)
+}
+guard words.count >= 2, words[0].lowercased().hasSuffix(".png") else { stop("use: kit/sheet <sheet.png> <pictures or folders...>", 2) }
+let target = URL(filePath: words[0]).standardizedFileURL
+var paths: [URL] = []
+for word in words.dropFirst() {
+    let url = URL(filePath: word).standardizedFileURL
+    if (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true {
+        let inside = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? []
+        paths += inside.filter { ["png", "jpg", "jpeg", "heic"].contains($0.pathExtension.lowercased()) && $0.standardizedFileURL.path != target.path }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+    } else {
+        paths.append(url)
+    }
+}
+if paths.isEmpty { stop("no pictures there", 1) }
+
+func size(_ url: URL) -> CGSize {
+    guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+          let facts = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+          let width = facts[kCGImagePropertyPixelWidth] as? CGFloat, let height = facts[kCGImagePropertyPixelHeight] as? CGFloat
+    else { stop("can't read \(url.path)", 1) }
+    let turned = (facts[kCGImagePropertyOrientation] as? Int ?? 1) > 4
+    return turned ? CGSize(width: height, height: width) : CGSize(width: width, height: height)
+}
+
+let most: CGFloat = 2000, gap: CGFloat = 12, label: CGFloat = 26
+let sizes = paths.map(size)
+let widest = sizes.map(\.width).max()!, tallest = sizes.map(\.height).max()!
+
+/// The number of columns that shows the pictures largest.
+var best = (columns: 1, scale: CGFloat(0))
+for columns in 1 ... paths.count {
+    let rows = CGFloat((paths.count + columns - 1) / columns)
+    let wide = ((most - gap) / CGFloat(columns) - gap) / widest
+    let high = ((most - gap) / rows - gap - label) / tallest
+    if min(wide, high, 1) > best.scale { best = (columns, min(wide, high, 1)) }
+}
+let cell = CGSize(width: max((widest * best.scale).rounded(.down), 60), height: (tallest * best.scale).rounded(.down))
+if max(cell.width, cell.height) < 60 && max(widest, tallest) >= 60 { stop("\(paths.count) pictures are too many to see on one sheet. Make several", 2) }
+let columns = best.columns, rows = (paths.count + columns - 1) / columns
+let width = min(gap + CGFloat(columns) * (cell.width + gap), most), height = min(gap + CGFloat(rows) * (cell.height + label + gap), most)
+
+guard let canvas = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8, bytesPerRow: 0,
+                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+else { stop("couldn't make the sheet", 2) }
+// Grey, so that the edges of light and dark pictures both show.
+canvas.setFillColor(CGColor(srgbRed: 0.55, green: 0.57, blue: 0.6, alpha: 1))
+canvas.fill(CGRect(x: 0, y: 0, width: width, height: height))
+canvas.interpolationQuality = .high
+NSGraphicsContext.current = NSGraphicsContext(cgContext: canvas, flipped: false)
+let style = NSMutableParagraphStyle()
+style.alignment = .center
+style.lineBreakMode = .byTruncatingMiddle
+let writing: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 15, weight: .medium), .foregroundColor: NSColor.black, .paragraphStyle: style]
+
+for (index, url) in paths.enumerated() {
+    let x = gap + CGFloat(index % columns) * (cell.width + gap)
+    let top = height - gap - CGFloat(index / columns) * (cell.height + label + gap)
+    let scale = min(cell.width / sizes[index].width, cell.height / sizes[index].height, 1)
+    let shown = CGSize(width: max(1, sizes[index].width * scale), height: max(1, sizes[index].height * scale))
+    // Read at the size it's shown, so that a hundred big screenshots don't fill the memory.
+    let asked: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
+                                  kCGImageSourceThumbnailMaxPixelSize: max(shown.width, shown.height).rounded(.up)]
+    guard let source = CGImageSourceCreateWithURL(url as CFURL, nil), let picture = CGImageSourceCreateThumbnailAtIndex(source, 0, asked as CFDictionary)
+    else { stop("can't read \(url.path)", 1) }
+    canvas.draw(picture, in: CGRect(x: x + (cell.width - shown.width) / 2, y: top - shown.height, width: shown.width, height: shown.height))
+    (url.lastPathComponent as NSString).draw(in: CGRect(x: x, y: top - cell.height - label + 3, width: cell.width, height: label - 4), withAttributes: writing)
+}
+
+// Written beside its place and then moved, so nobody opens half a picture.
+let draft = target.deletingLastPathComponent().appending(path: ".\(target.lastPathComponent).new")
+try? FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+guard let image = canvas.makeImage(), let file = CGImageDestinationCreateWithURL(draft as CFURL, UTType.png.identifier as CFString, 1, nil) else { stop("can't write \(target.path)", 2) }
+CGImageDestinationAddImage(file, image, nil)
+guard CGImageDestinationFinalize(file), rename(draft.path, target.path) == 0 else { stop("can't write \(target.path)", 2) }
+print(target.path)

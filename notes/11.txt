@@ -1,0 +1,7 @@
+Fixes for timers and amounts, found by reading the whole app again. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Delete the app and install it again. Start the sliders, and when iOS asks about alarms, don't answer until the first timer is done. The app should ring by itself while it's open.
+- With a timer running, tap +1 min three times quickly, then lock the phone. Does it still ring, at the new time?
+- While cooking, close it with the X, tap a later step, and say "Hey Siri, next step in Masala Mesa". Siri should take you back to your own step, and start no timer.
+- Choose 3x on a recipe and look again tomorrow. It should still say 3x, with nothing ticked.

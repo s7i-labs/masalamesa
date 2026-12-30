@@ -1,0 +1,9 @@
+Three things at once: timers to read from across the kitchen, two dishes at the same time, and milliliters, grams and °C. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Start two timers of 1 and 5 minutes and put the phone where you'd have it while cooking. Can you read them? When the first is done, you should still see the second.
+- Start cooking Rajma Chili, close it with the X, then start the mac and cheese. Tap its name at the top: can you turn to the chili, and is it still on its step?
+- Tap Vegetarian. Is anything there that shouldn't be, or missing?
+- Switch the units in Settings, then open a recipe you know. Do the amounts make sense? Tap 1/2x and 2x too. Outside the US it starts in metric.
+- Cook the quesadillas to the end and tap Is the meat ready?: 74°C, with °F beside it.
+- Refuse alarms in Settings, then start a timer. It should say that it only rings while the app is open.

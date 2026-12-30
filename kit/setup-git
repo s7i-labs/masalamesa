@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Sets this clone up: the merge driver for wording and JSON, and a check for secrets before each commit.
+
+    kit/setup-git              once per clone. Its worktrees share it. Safe to run again
+    kit/setup-git --check      says whether this clone has it, and changes nothing. kit/rules runs this
+
+It changes this clone only: one [merge "json"] entry in .git/config, and .git/hooks/pre-commit.
+.gitattributes, which is committed, says which files use the driver. It must hold:
+
+    *.xcstrings merge=json
+    *.json merge=json
+    App/Shell/AllFeatures.swift merge=union
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+LINES = ["*.xcstrings merge=json", "*.json merge=json", "App/Shell/AllFeatures.swift merge=union"]
+HOOK = """#!/bin/sh
+# From kit/setup-git. Looks for secrets and personal details in what is about to be committed.
+scan="$(git rev-parse --show-toplevel)/kit/scan"
+[ ! -x "$scan" ] || exec "$scan"
+"""
+
+
+def git(*words):
+    result = subprocess.run(["git", *words], cwd=Path(__file__).resolve().parent, capture_output=True, text=True)
+    if result.returncode: sys.exit(f"error: git {words[0]}: {result.stderr.strip()}")
+    return result.stdout.strip()
+
+
+def main():
+    if sys.argv[1:] == ["--check"]:
+        driver = subprocess.run(["git", "config", "merge.json.driver"], cwd=Path(__file__).resolve().parent, capture_output=True, text=True).stdout.strip()
+        hook = Path(git("rev-parse", "--path-format=absolute", "--git-path", "hooks")) / "pre-commit"
+        if driver and hook.exists() and "kit/scan" in hook.read_text(): return 0
+        print("this clone has no check for secrets before commits, or can't merge wording. Run kit/setup-git"); return 1
+    if len(sys.argv) > 1: print(__doc__); return 0 if sys.argv[1] in ("-h", "--help") else 2
+    root = Path(git("rev-parse", "--show-toplevel"))
+    git("config", "merge.json.name", "Merges JSON and String Catalogs by key")
+    git("config", "merge.json.driver", "kit/merge-json %O %A %B %P")
+    hook = Path(git("rev-parse", "--path-format=absolute", "--git-path", "hooks")) / "pre-commit"
+    if hook.exists() and "From kit/setup-git" not in hook.read_text():
+        print(f"error: {hook} is already there and isn't ours. Add this line to it: kit/scan", file=sys.stderr); return 1
+    hook.parent.mkdir(parents=True, exist_ok=True); hook.write_text(HOOK); hook.chmod(0o755)
+    attributes = root / ".gitattributes"
+    have = attributes.read_text().splitlines() if attributes.exists() else []
+    missing = [line for line in LINES if line not in have]
+    if missing: print("error: add these lines to .gitattributes:\n" + "\n".join(missing), file=sys.stderr); return 1
+    print("setup-git: the merge driver and the check before commits are in place")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

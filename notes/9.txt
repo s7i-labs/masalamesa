@@ -1,0 +1,9 @@
+Say "Hey Siri, next step in Masala Mesa" with your hands full, and stop a timer or add a minute right on iOS's alarm. Both can only be tried on a real iPhone, so this build matters most. The recipes are still samples that nobody has cooked.
+
+Please try:
+- Start a 1-minute timer, lock the phone and wait. Does it ring? Tap +1 min on the alarm: does it ring again a minute later? Then tap Stop: the timer should be gone in the app too.
+- The same with another app open, and with the phone on silent.
+- Start cooking and say "Hey Siri, next step in Masala Mesa". Does Siri understand the name, and read the step clearly? "Read the step in Masala Mesa" repeats it. Try it locked, too.
+- Start the tacos and the quesadillas, up to their marinades. Can you tell the two timers apart, in the app and on the Lock Screen?
+- Go through the mac and cheese to the end. While Bake runs it should say Almost ready, and change by itself when the timer is done.
+- While cooking, open the ingredients with the button at the top and tap 2x. Do the steps show the new amounts?
