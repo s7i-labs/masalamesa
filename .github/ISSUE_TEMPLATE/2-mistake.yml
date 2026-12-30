@@ -1,0 +1,21 @@
+name: Something wrong with a recipe
+description: A wrong allergen, amount, time or step.
+body:
+  - type: checkboxes
+    id: urgent
+    attributes:
+      label: Could it hurt someone?
+      options:
+        - label: It's an allergen, or could make someone ill. I've said so in the title
+  - type: input
+    id: recipe
+    attributes:
+      label: Which recipe?
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true

@@ -1,0 +1,39 @@
+name: Send a recipe
+description: Write it in your own words. You don't need to know the file format, and we'll make the file.
+title: "Recipe: "
+body:
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: Ingredients
+      description: One a line, with the amount. Say how many people it serves.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: In order, with how long each wait takes. How long does it all take, from start to finish?
+    validations:
+      required: true
+  - type: textarea
+    id: allergens
+    attributes:
+      label: Allergens
+      description: Read the packets. Which have milk, eggs, fish, shellfish, nuts, peanuts, wheat, soybeans, sesame or gluten?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Does it follow someone else's recipe?
+      description: If so, say whose. A link is fine.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send it
+      options:
+        - label: I cooked it, as written here
+          required: true
+        - label: This recipe is mine to share under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the words are my own
+          required: true

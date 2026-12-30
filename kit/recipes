@@ -6,6 +6,7 @@
 
 Prints what's wrong with each one. Exit 1 if anything is. `kit/lane quick` runs the same rules.
 """
+import json
 import subprocess
 import sys
 import tempfile
@@ -48,9 +49,35 @@ func place(_ context: DecodingError.Context) -> String {
 '''
 
 
+# Swift skips a field it doesn't know, so a misspelled `reminder` would be lost without a word.
+FIELDS = {"": "id title summary sample look serves minutes ingredients prep cook", "ingredients": "amount name contains",
+          "prep": "text uses timer ready after reminder", "cook": "text uses timer ready after reminder",
+          "timer": "name minutes checks", "checks": "name minutes"}
+
+
+def unknown(value, kind=""):
+    """The fields that docs/recipes.md doesn't have, anywhere in a recipe."""
+    if isinstance(value, list): return [name for item in value for name in unknown(item, kind)]
+    if not isinstance(value, dict): return []
+    known = FIELDS.get(kind, "").split()
+    return [name for name in value if name not in known] + [name for key in known if key in FIELDS for name in unknown(value.get(key), key)]
+
+
+def misspelled(files):
+    """Prints what Swift lets through: unknown fields, and commas that the website can't read."""
+    bad = 0
+    for file in files:
+        try: problems = [f"there's no field called `{name}`" for name in unknown(json.loads(Path(file).read_text(encoding="utf-8")))]
+        except (OSError, ValueError) as problem: problems = [f"it can't be read: {problem}"]
+        for problem in problems: print(f"{Path(file).name}\n  PROBLEM: {problem}", flush=True)
+        bad += bool(problems)
+    return bad
+
+
 def main():
     if set(sys.argv[1:]) & {"-h", "--help"}: return print(__doc__)
     files = sys.argv[1:] or sorted(map(str, (ROOT / "App/Features/Recipes/Book").glob("*.json")))
+    if misspelled(files): sys.exit("recipes: fix these first. docs/recipes.md explains the format")
     with tempfile.TemporaryDirectory() as folder:
         start = Path(folder) / "main.swift"
         start.write_text(MAIN)
